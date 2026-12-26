@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LookupTable1D - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Random numbers" href="RandomNumbers.html" /><link rel="prev" title="Data parsing" href="DataParser.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="LookupTable1D"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DataParser.html">Data parsing</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#inserting-data">Inserting data</a></li>
+<li><a class="reference internal" href="#data-modification">Data modification</a><ul>
+<li><a class="reference internal" href="#scaling">Scaling</a></li>
+<li><a class="reference internal" href="#column-swapping">Column swapping</a></li>
+<li><a class="reference internal" href="#range-truncation">Range truncation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#regularize-table">Regularize table</a></li>
+<li><a class="reference internal" href="#data-interpolation">Data interpolation</a></li>
+<li><a class="reference internal" href="#out-of-range-strategy">Out-of-range strategy</a></li>
+<li><a class="reference internal" href="#viewing-tables">Viewing tables</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">LookupTable1D</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="lookuptable1d">
+<span id="chap-lookuptable"></span><h1>LookupTable1D<a class="headerlink" href="#lookuptable1d" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">LookupTable1D</span></code> is a class for storing and interpolating structured data for lookup in one independent variable.
+It is used in order to easily retrieve input data that can be stored in table formats, such as transport coefficients as functions of the electric field.
+In a case file, the <code class="docutils literal notranslate"><span class="pre">table</span></code> kind of function setting builds one from a data file (see <a class="reference internal" href="../Cases/Functions.html#chap-casefunctions"><span class="std std-ref">Function settings</span></a>); this page describes the C++ class.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>LookupTable1D is used for data lookup <em>in one independent variable</em>.
+It does not support higher-dimensional data interpolation.</p>
+</div>
+<p>The class is documented in <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classLookupTable1D.html">LookupTable1D</a> (header <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/CD__LookupTable1D_8H.html">CD_LookupTable1D.H</a>), and is templated as</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Real</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="o">&gt;</span>
+</span><span data-line="2"><span class="k">class</span><span class="w"> </span><span class="nc">LookupTable1D</span><span class="p">;</span>
+</span></pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">T</span></code> is a floating-point type and the template parameter <code class="docutils literal notranslate"><span class="pre">N</span></code> indicates the number of dependent variables (<code class="docutils literal notranslate"><span class="pre">N=0</span></code> yields a compile-time error).
+Each row of the table holds <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">+</span> <span class="pre">1</span></code> values: the independent variable and the <code class="docutils literal notranslate"><span class="pre">N</span></code> dependent variables.
+The rows can be accessed through <code class="docutils literal notranslate"><span class="pre">getRawData()</span></code> and <code class="docutils literal notranslate"><span class="pre">getStructuredData()</span></code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The internal floating point representation defaults to <code class="docutils literal notranslate"><span class="pre">Real</span></code> and the number of dependent variables to 1.</p>
+</div>
+<p>For performance reasons, the <code class="docutils literal notranslate"><span class="pre">LookupTable1D</span></code> class is designed to only be used on regularly spaced data (either uniformly or logarithmically spaced).
+The user can still pass irregularly spaced data into <code class="docutils literal notranslate"><span class="pre">LookupTable1D</span></code>, and then regularize the data later (i.e., interpolate it onto a regularly spaced 1D grid).
+Usage of <code class="docutils literal notranslate"><span class="pre">LookupTable1D</span></code> will therefore consist of the following steps:</p>
+<ol class="arabic simple">
+<li><p>Add data rows into the table.</p></li>
+<li><p>Swap columns or scale data if necessary.</p></li>
+<li><p>Truncate data ranges if necessary, and specify what happens if the user tries to fetch data outside the valid range.</p></li>
+<li><p>Regularize the table with a specified number of grid points and specified grid spacing.</p></li>
+<li><p><em>Retrieve data</em>, i.e., interpolate data from the table.</p></li>
+</ol>
+<p>All of these steps are discussed below.</p>
+<section id="inserting-data">
+<h2>Inserting data<a class="headerlink" href="#inserting-data" title="Link to this heading">#</a></h2>
+<p>To add data to the table, use the member function</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Ts</span><span class="o">&gt;</span>
+</span><span data-line="2"><span class="kt">void</span><span class="w"> </span><span class="n">addData</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Ts</span><span class="o">&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+</span></pre></div>
+</div>
+<p>where the parameter pack must have <code class="docutils literal notranslate"><span class="pre">N+1</span></code> entries.
+An overload taking a <code class="docutils literal notranslate"><span class="pre">std::array&lt;T,</span> <span class="pre">N</span> <span class="pre">+</span> <span class="pre">1&gt;</span></code> also exists.
+For example, to add two rows of data to a table with two dependent variables:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">LookupTable1D</span><span class="o">&lt;</span><span class="n">Real</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">myTable</span><span class="p">;</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">myTable</span><span class="p">.</span><span class="n">addData</span><span class="p">(</span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">6.0</span><span class="p">);</span>
+</span><span data-line="4"><span class="n">myTable</span><span class="p">.</span><span class="n">addData</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>This will insert two new rows at the end of the table.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Input data points do not need to be uniformly spaced, or even sorted.
+While users will insert rows one by one; <code class="docutils literal notranslate"><span class="pre">LookupTable1D</span></code> has functions for sorting and regularizing the table later.</p>
+</div>
+</section>
+<section id="data-modification">
+<h2>Data modification<a class="headerlink" href="#data-modification" title="Link to this heading">#</a></h2>
+<section id="scaling">
+<h3>Scaling<a class="headerlink" href="#scaling" title="Link to this heading">#</a></h3>
+<p>To scale data in a particular column, use</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="kt">size_t</span><span class="w"> </span><span class="n">K</span><span class="o">&gt;</span>
+</span><span data-line="2"><span class="kt">void</span><span class="w"> </span><span class="n">scale</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_scale</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+</span></pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">K</span></code> is the column to be scaled (either the independent or a dependent variable).</p>
+</section>
+<section id="column-swapping">
+<h3>Column swapping<a class="headerlink" href="#column-swapping" title="Link to this heading">#</a></h3>
+<p>To swap two columns in the table, use</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kt">void</span><span class="w"> </span><span class="nf">swap</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">a_columnOne</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">a_columnTwo</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+</span></pre></div>
+</div>
+<p>For example, if the input data looked like</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">2.0  2.0  3.0
+</span><span data-line="2">1.0  5.0  6.0
+</span></pre></div>
+</div>
+<p>and one calls <code class="docutils literal notranslate"><span class="pre">swap(1,2)</span></code> the final table becomes</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">2.0  3.0  2.0
+</span><span data-line="2">1.0  6.0  5.0
+</span></pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The swapping function only swaps <em>raw</em> data.
+Usually, one must later re-regularize the table, especially if the independent variable was swapped.</p>
+</div>
+</section>
+<section id="range-truncation">
+<h3>Range truncation<a class="headerlink" href="#range-truncation" title="Link to this heading">#</a></h3>
+<p>One can restrict the data range of the table by calling</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kt">void</span><span class="w"> </span><span class="nf">truncate</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_min</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_max</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">a_column</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+</span></pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">a_min</span></code> and <code class="docutils literal notranslate"><span class="pre">a_max</span></code> are the permissible ranges for data in the input column (<code class="docutils literal notranslate"><span class="pre">a_column</span></code>).
+Data outside these ranges is discarded from the table.
+This applies regardless of whether or not <code class="docutils literal notranslate"><span class="pre">a_column</span></code> indicates the independent or dependent variables.
+Truncation acts on the raw data, so the table must be regularized afterwards for the change to take effect in interpolation.</p>
+</section>
+</section>
+<section id="regularize-table">
+<span id="chap-lookuptableregularize"></span><h2>Regularize table<a class="headerlink" href="#regularize-table" title="Link to this heading">#</a></h2>
+<p>When regularizing the table, the raw-data (which can be irregularly spaced) is interpolated onto a regular grid.
+The user must specify:</p>
+<ol class="arabic simple">
+<li><p>The independent variable in which one will later interpolate.</p></li>
+<li><p>Number of grid points in the regular grid.</p></li>
+<li><p>How to space the grid points.</p></li>
+</ol>
+<p>A <code class="docutils literal notranslate"><span class="pre">LookupTable1D</span></code> is regularized through</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kt">void</span><span class="w"> </span><span class="nf">prepareTable</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">&amp;</span><span class="w">               </span><span class="n">a_independentVariable</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                  </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="o">&amp;</span><span class="w">               </span><span class="n">a_numPoints</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">                  </span><span class="k">const</span><span class="w"> </span><span class="n">LookupTable</span><span class="o">::</span><span class="n">Spacing</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_spacing</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">a_independentVariable</span></code> is the independent variable and <code class="docutils literal notranslate"><span class="pre">a_numPoints</span></code> is the number of grid points in the regularized table.
+Two different spacings are supported: <code class="docutils literal notranslate"><span class="pre">LookupTable::Spacing::Uniform</span></code> and <code class="docutils literal notranslate"><span class="pre">LookupTable::Spacing::Exponential</span></code>.</p>
+<p><strong>Uniform spacing</strong></p>
+<p>With uniform spacing, grid points in the table are spaced as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[x_i = x_{\textrm{min}} + \frac{i}{N-1}\left(x_{\textrm{max}} - x_{\textrm{min}}\right),\quad i\in[0,N-1]\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(x_{\textrm{min}}\)</span> and <span class="math notranslate nohighlight">\(x_{\textrm{max}}\)</span> are the minimum and maximum values in the independent variable, and <span class="math notranslate nohighlight">\(N\)</span> is the number of grid points.</p>
+<p><strong>Exponential spacing</strong></p>
+<p>If grid points are exponentially spaced then the spacing follows a power law:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[x_i = x_{\textrm{min}}\left(\frac{x_{\textrm{max}}}{x_{\textrm{min}}}\right)^{\frac{i}{N-1}}, \quad i\in[0,N-1].\]</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>One must have <span class="math notranslate nohighlight">\(x_{\textrm{min}} &gt; 0\)</span> when using exponentially spaced points.</p>
+</div>
+<p>An example code for regularizing a table is given below:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">LookupTable1D</span><span class="o">&lt;</span><span class="n">Real</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">myTable</span><span class="p">;</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">myTable</span><span class="p">.</span><span class="n">prepareTable</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">LookupTable</span><span class="o">::</span><span class="n">Spacing</span><span class="o">::</span><span class="n">Exponential</span><span class="p">);</span>
+</span></pre></div>
+</div>
+</section>
+<section id="data-interpolation">
+<h2>Data interpolation<a class="headerlink" href="#data-interpolation" title="Link to this heading">#</a></h2>
+<p>To interpolate data from the table, one can fetch either a specific value in a row, or the entire row.
+In any case, the values that are returned are linearly interpolated between grid points (in the independent variable).
+The function signatures are</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="kt">size_t</span><span class="w"> </span><span class="n">K</span><span class="o">&gt;</span>
+</span><span data-line="2"><span class="n">T</span><span class="w"> </span><span class="n">interpolate</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_x</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span><span class="n">interpolate</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_x</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</span></pre></div>
+</div>
+<p>where the template parameter <code class="docutils literal notranslate"><span class="pre">K</span></code> is the column to retrieve and <code class="docutils literal notranslate"><span class="pre">a_x</span></code> is the value of the independent variable.
+The first version returns a single value and the second the whole interpolated row.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><code class="docutils literal notranslate"><span class="pre">LookupTable1D</span></code> will <em>always</em> use piecewise linear interpolation between two grid points.</p>
+</div>
+<p>For example, consider a table regularized and sorted along the middle column:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">2.0  1.0  3.0
+</span><span data-line="2">1.0  3.0  6.0
+</span><span data-line="3">1.0  5.0  4.0
+</span></pre></div>
+</div>
+<p>To retrieve an interpolated value for <code class="docutils literal notranslate"><span class="pre">x=2.0</span></code> in the third column we call</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">LookupTable1D</span><span class="o">&lt;</span><span class="n">Real</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">myTable</span><span class="p">;</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="k">const</span><span class="w"> </span><span class="n">Real</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">myTable</span><span class="p">.</span><span class="n">interpolate</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="p">(</span><span class="mf">2.0</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>which will return a value of 4.5 (linearly interpolated).</p>
+</section>
+<section id="out-of-range-strategy">
+<h2>Out-of-range strategy<a class="headerlink" href="#out-of-range-strategy" title="Link to this heading">#</a></h2>
+<p>Extrapolation outside the valid data range is determined by a user-specified strategy.
+I.e., when calling the <code class="docutils literal notranslate"><span class="pre">interpolate</span></code> function with an argument that exceeds the bounds of the raw or regular data, the range strategy is either:</p>
+<ul class="simple">
+<li><p>Return the value at the endpoint of the table.</p></li>
+<li><p>Extrapolate from the endpoint.</p></li>
+</ul>
+<p>The strategy is set separately for the low and high ends of the table:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kt">void</span><span class="w"> </span><span class="nf">setRangeStrategyLo</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">LookupTable</span><span class="o">::</span><span class="n">OutOfRangeStrategy</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_strategy</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+</span><span data-line="2"><span class="kt">void</span><span class="w"> </span><span class="nf">setRangeStrategyHi</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">LookupTable</span><span class="o">::</span><span class="n">OutOfRangeStrategy</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_strategy</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+</span></pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">a_strategy</span></code> must be either of</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LookupTable::OutOfRangeStrategy::Constant</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LookupTable::OutOfRangeStrategy::Interpolate</span></code>.</p></li>
+</ul>
+<p>The default behavior is <code class="docutils literal notranslate"><span class="pre">LookupTable::OutOfRangeStrategy::Constant</span></code> at both ends.</p>
+</section>
+<section id="viewing-tables">
+<h2>Viewing tables<a class="headerlink" href="#viewing-tables" title="Link to this heading">#</a></h2>
+<p>For debugging purposes, <code class="docutils literal notranslate"><span class="pre">LookupTable1D</span></code> can write its data to an output stream or a file through the member functions <code class="docutils literal notranslate"><span class="pre">writeRawData(a_file)</span></code>, <code class="docutils literal notranslate"><span class="pre">writeStructuredData(a_file)</span></code>, <code class="docutils literal notranslate"><span class="pre">outputRawData(a_ostream)</span></code> and <code class="docutils literal notranslate"><span class="pre">outputStructuredData(a_ostream)</span></code>.
+These functions will print the table (either raw or regularized) to an output stream or file, and the user can later plot the data in an external plotting tool.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="DataParser.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Data parsing</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="RandomNumbers.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Random numbers</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

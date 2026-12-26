@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Examples - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="AdvectionDiffusion" href="AdvectionDiffusion.html" /><link rel="prev" title="Functions and constants of expressions" href="../Reference/Operators.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Examples"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="#">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#running-an-example">Running an example</a></li>
+<li><a class="reference internal" href="#examples-with-their-own-program">Examples with their own program</a></li>
+<li><a class="reference internal" href="#examples-by-module">Examples by module</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Examples</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="examples">
+<span id="chap-examples"></span><h1>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> comes with example cases for most physics modules, in <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Examples</span></code>.
+The examples are set up so that they run on desktops, but scale to supercomputers.
+They are organized by physics module, with one directory per example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">Exec/Examples/
+</span><span data-line="2">  AdvectionDiffusion/     DiagonalFlowNoEB, PipeFlow
+</span><span data-line="3">  BrownianWalker/         ParticleMerge
+</span><span data-line="4">  CdrPlasma/              Bagheri2018, DeterministicAir, ProfiledSurface, Sprite, StochasticAir
+</span><span data-line="5">  DischargeInception/     MechanicalShaft, PartialDischarge, Vessel, WireWire
+</span><span data-line="6">  Electrostatics/         Armadillo, DielectricVoid, GECReferenceCell, MechShaft, PETSc, ProfiledSurface
+</span><span data-line="7">  ItoKMC/                 AirBasic, AirDBD, Bagheri2018, ComparisonCdrPlasma, PartialDischarge, WireWire
+</span><span data-line="8">  KineticMonteCarlo/      AirDischarge, Schlogl
+</span></pre></div>
+</div>
+<p>Each example directory is a case directory: one or more case files, usually an <code class="docutils literal notranslate"><span class="pre">.ebg</span></code> geometry file, and the data
+files that the cases read, such as transport tables.
+A case file is a JSON file whose <code class="docutils literal notranslate"><span class="pre">dim</span></code> key states whether it is a 2D (<code class="docutils literal notranslate"><span class="pre">&quot;2&quot;</span></code>), 3D (<code class="docutils literal notranslate"><span class="pre">&quot;3&quot;</span></code>) or axisymmetric
+(<code class="docutils literal notranslate"><span class="pre">&quot;RZ&quot;</span></code>) case; most directories have one case file per dimension, e.g. <code class="file docutils literal notranslate"><span class="pre">example2d.json</span></code> and
+<code class="file docutils literal notranslate"><span class="pre">example3d.json</span></code>.
+Each directory also contains a <code class="file docutils literal notranslate"><span class="pre">README.md</span></code> that describes the example, and some contain a chemistry file with
+comments (e.g. <code class="file docutils literal notranslate"><span class="pre">chemistry.json</span></code>).
+Unless a case names a chemistry file in <code class="docutils literal notranslate"><span class="pre">stepper.physics.chemistry_file</span></code>, these files are annotated copies of the
+chemistry in <code class="docutils literal notranslate"><span class="pre">stepper.physics.chemistry</span></code> and are not read when the case runs.</p>
+<section id="running-an-example">
+<h2>Running an example<a class="headerlink" href="#running-an-example" title="Link to this heading">#</a></h2>
+<p>Most examples run with the shared <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> binaries, through the <code class="docutils literal notranslate"><span class="pre">discharge</span></code> command (see
+<a class="reference internal" href="../GettingStarted/Installation.html#chap-install"><span class="std std-ref">Installing</span></a>).
+From the example directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nb">cd</span><span class="w"> </span><span class="nv">$DISCHARGE_HOME</span>/Exec/Examples/CdrPlasma/DeterministicAir
+</span><span data-line="2">discharge<span class="w"> </span>check<span class="w"> </span>positive2d.json
+</span><span data-line="3">discharge<span class="w"> </span>run<span class="w"> </span>positive2d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">check</span></code> reads and validates the case without taking any time steps, and <code class="docutils literal notranslate"><span class="pre">run</span></code> runs it, through <code class="docutils literal notranslate"><span class="pre">mpirun</span></code> when
+<code class="docutils literal notranslate"><span class="pre">-np</span></code> is given.
+Settings are overridden on the command line with dotted paths, which is useful for short test runs:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span>positive2d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span><span class="w"> </span>driver.max_steps<span class="o">=</span><span class="m">10</span><span class="w"> </span>driver.plot_interval<span class="o">=</span><span class="m">1</span>
+</span></pre></div>
+</div>
+<p>On a cluster, <code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">binary</span></code> prints the binary that runs a case, so that the job script can launch it directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="k">$(</span>discharge<span class="w"> </span>binary<span class="w"> </span>positive2d.json<span class="k">)</span><span class="w"> </span>run<span class="w"> </span>positive2d.json
+</span></pre></div>
+</div>
+<p>Without an installation, <code class="docutils literal notranslate"><span class="pre">discharge</span></code> is <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Bin/discharge</span></code>, and it runs the binaries in
+<code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Discharge</span></code>, which are built with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nb">cd</span><span class="w"> </span><span class="nv">$DISCHARGE_HOME</span>/Exec/Discharge
+</span><span data-line="2">make<span class="w"> </span>-j8<span class="w"> </span><span class="nv">DIM</span><span class="o">=</span><span class="m">2</span>
+</span><span data-line="3">make<span class="w"> </span>-j8<span class="w"> </span><span class="nv">DIM</span><span class="o">=</span><span class="m">3</span>
+</span><span data-line="4">make<span class="w"> </span>-j8<span class="w"> </span><span class="nv">DIM</span><span class="o">=</span>RZ
+</span></pre></div>
+</div>
+<p>The executables are named <code class="file docutils literal notranslate"><span class="pre">main2d.&lt;config&gt;.ex</span></code>, <code class="file docutils literal notranslate"><span class="pre">main3d.&lt;config&gt;.ex</span></code> and <code class="file docutils literal notranslate"><span class="pre">main2d.&lt;config&gt;.RZ.ex</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">&lt;config&gt;</span></code> encodes the build options.
+Cases that use <code class="docutils literal notranslate"><span class="pre">FieldSolverAMG</span></code> need binaries built with <code class="docutils literal notranslate"><span class="pre">USE_PETSC=TRUE</span></code>.</p>
+<p>Plot files are written to the <code class="file docutils literal notranslate"><span class="pre">plt</span></code> folder of the example directory when <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> is built with
+HDF5, and the progress of a run can be followed in <code class="file docutils literal notranslate"><span class="pre">pout/segment_&lt;s&gt;/pout.&lt;rank&gt;</span></code> (see <a class="reference internal" href="../Cases/Output.html#chap-pout"><span class="std std-ref">Process output</span></a>).</p>
+</section>
+<section id="examples-with-their-own-program">
+<h2>Examples with their own program<a class="headerlink" href="#examples-with-their-own-program" title="Link to this heading">#</a></h2>
+<p>Four examples add C++ code of their own, such as a time stepper that writes a report, or a program that does not use
+the <code class="docutils literal notranslate"><span class="pre">Driver</span></code> at all.
+These directories have a <code class="file docutils literal notranslate"><span class="pre">main.cpp</span></code> and a <code class="file docutils literal notranslate"><span class="pre">GNUmakefile</span></code>, and are compiled in place:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Example</p></th>
+<th class="head"><p>What <code class="file docutils literal notranslate"><span class="pre">main.cpp</span></code> adds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="file docutils literal notranslate"><span class="pre">BrownianWalker/ParticleMerge</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ParticleMergeStepper</span></code> and <code class="docutils literal notranslate"><span class="pre">ParticleMergeTagger</span></code>, which measure the super-particle merging of <code class="docutils literal notranslate"><span class="pre">ItoSolver</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="file docutils literal notranslate"><span class="pre">Electrostatics/DielectricVoid</span></code></p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">FieldStepper</span></code> that compares the solution with an exact solution after the solve.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="file docutils literal notranslate"><span class="pre">KineticMonteCarlo/AirDischarge</span></code></p></td>
+<td><p>A standalone program that advances the <code class="docutils literal notranslate"><span class="pre">ItoKMCJSON</span></code> chemistry in a uniform field.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="file docutils literal notranslate"><span class="pre">KineticMonteCarlo/Schlogl</span></code></p></td>
+<td><p>A standalone program that advances the Schlögl model.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The executable takes the case file and command-line overrides in the same way as the shared binaries (see
+<a class="reference internal" href="../Cases/Running.html#chap-control"><span class="std std-ref">Running cases</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nb">cd</span><span class="w"> </span><span class="nv">$DISCHARGE_HOME</span>/Exec/Examples/Electrostatics/DielectricVoid
+</span><span data-line="2">make<span class="w"> </span>-j8<span class="w"> </span><span class="nv">DIM</span><span class="o">=</span><span class="m">2</span>
+</span><span data-line="3">mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span><span class="w"> </span>./main2d.&lt;config&gt;.ex<span class="w"> </span>example2d.json
+</span></pre></div>
+</div>
+<p>Options that only these programs read are in the <code class="docutils literal notranslate"><span class="pre">app</span></code> block of their case files.</p>
+</section>
+<section id="examples-by-module">
+<h2>Examples by module<a class="headerlink" href="#examples-by-module" title="Link to this heading">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="../Reference/Operators.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Functions and constants of expressions</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="AdvectionDiffusion.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">AdvectionDiffusion</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

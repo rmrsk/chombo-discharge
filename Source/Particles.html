@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Particles - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Linear solvers" href="LinearSolvers.html" /><link rel="prev" title="Axisymmetric coordinates" href="Axisymmetric.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Particles"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#particlesoa">ParticleSoA</a></li>
+<li><a class="reference internal" href="#particlecontainer">ParticleContainer</a><ul>
+<li><a class="reference internal" href="#remapping-and-regridding">Remapping and regridding</a></li>
+<li><a class="reference internal" href="#masked-particles">Masked particles</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ghost-particles">Ghost particles</a></li>
+<li><a class="reference internal" href="#boundaries">Boundaries</a><ul>
+<li><a class="reference internal" href="#particle-intersection">Particle intersection</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#particle-mesh-operations">Particle-mesh operations</a><ul>
+<li><a class="reference internal" href="#kernels">Kernels</a></li>
+<li><a class="reference internal" href="#refinement-boundaries">Refinement boundaries</a></li>
+<li><a class="reference internal" href="#cut-cells">Cut cells</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#particle-output">Particle output</a></li>
+<li><a class="reference internal" href="#merging-and-splitting-particles">Merging and splitting particles</a><ul>
+<li><a class="reference internal" href="#kd-tree-merging">kd-tree merging</a></li>
+<li><a class="reference internal" href="#nearest-neighbor-merging">Nearest-neighbor merging</a></li>
+<li><a class="reference internal" href="#reinitialization">Reinitialization</a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Particles</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="particles">
+<span id="chap-particles"></span><h1>Particles<a class="headerlink" href="#particles" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> stores computational particles over the AMR hierarchy in a Struct-of-Arrays layout, and provides MPI remapping, ghost particles, particle-mesh operations with cut-cell and refinement-boundary treatment, boundary intersection, superparticle merging, and H5Part output.
+The code is in <code class="file docutils literal notranslate"><span class="pre">Source/Particle</span></code>.
+The particle solvers (<a class="reference internal" href="../Solvers/Ito.html#chap-itosolver"><span class="std std-ref">ItoSolver</span></a>, <a class="reference internal" href="../Solvers/TracerParticles.html#chap-tracerparticles"><span class="std std-ref">Tracer particles</span></a>, <a class="reference internal" href="../Solvers/RTE.html#chap-montecarlorte"><span class="std std-ref">Monte Carlo photons</span></a>) are built on it.</p>
+<section id="particlesoa">
+<span id="chap-particlesoa"></span><h2>ParticleSoA<a class="headerlink" href="#particlesoa" title="Link to this heading">#</a></h2>
+<p><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classParticleSoA.html">ParticleSoA&lt;P&gt;</a> holds the particles of one grid patch as one contiguous column per variable.
+Every particle has the container-owned columns position, <code class="docutils literal notranslate"><span class="pre">weight</span></code>, the identifiers <code class="docutils literal notranslate"><span class="pre">particleID</span></code>/<code class="docutils literal notranslate"><span class="pre">rankID</span></code>, and a ghost flag.
+The particle type adds <em>payload</em> columns through a plain struct <code class="docutils literal notranslate"><span class="pre">P</span></code> and a <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/structParticleTraits.html">ParticleTraits</a> specialization that lists them:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">struct</span><span class="w"> </span><span class="nc">MyPayload</span>
+</span><span data-line="2"><span class="p">{</span>
+</span><span data-line="3"><span class="w">  </span><span class="n">ParticleReal</span><span class="w"> </span><span class="n">energy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+</span><span data-line="4"><span class="w">  </span><span class="n">ParticleReal</span><span class="w"> </span><span class="n">vx</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+</span><span data-line="5"><span class="w">  </span><span class="n">ParticleReal</span><span class="w"> </span><span class="n">vy</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+</span><span data-line="6"><span class="cp">#if CH_SPACEDIM == 3</span>
+</span><span data-line="7"><span class="w">  </span><span class="n">ParticleReal</span><span class="w"> </span><span class="n">vz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+</span><span data-line="8"><span class="cp">#endif</span>
+</span><span data-line="9"><span class="p">};</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="k">template</span><span class="w"> </span><span class="o">&lt;&gt;</span>
+</span><span data-line="12"><span class="k">struct</span><span class="w"> </span><span class="nc">ParticleTraits</span><span class="o">&lt;</span><span class="n">MyPayload</span><span class="o">&gt;</span>
+</span><span data-line="13"><span class="p">{</span>
+</span><span data-line="14"><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_tuple</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MyPayload</span><span class="o">::</span><span class="n">energy</span><span class="p">,</span>
+</span><span data-line="15"><span class="w">                                                  </span><span class="n">D_DECL</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MyPayload</span><span class="o">::</span><span class="n">vx</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyPayload</span><span class="o">::</span><span class="n">vy</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyPayload</span><span class="o">::</span><span class="n">vz</span><span class="p">));</span>
+</span><span data-line="16"><span class="p">};</span>
+</span></pre></div>
+</div>
+<p>Vectors are stored as one scalar column per component.
+The traits can also list <code class="docutils literal notranslate"><span class="pre">h5Columns</span></code>, the payload columns written to checkpoints (position and weight always are), and <code class="docutils literal notranslate"><span class="pre">h5PartColumns</span></code>, those written to H5Part files.
+Particles are addressed by index: <code class="docutils literal notranslate"><span class="pre">position(i)</span></code>, <code class="docutils literal notranslate"><span class="pre">setPosition(i,</span> <span class="pre">x)</span></code>, <code class="docutils literal notranslate"><span class="pre">weight(i)</span></code>, <code class="docutils literal notranslate"><span class="pre">get&lt;&amp;P::member&gt;(i)</span></code>, and <code class="docutils literal notranslate"><span class="pre">column&lt;&amp;P::member&gt;()</span></code> for a whole column; <code class="docutils literal notranslate"><span class="pre">append</span></code> adds a particle and <code class="docutils literal notranslate"><span class="pre">remove(i)</span></code> deletes one by swapping in the last.
+<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/structItoParticle.html">ItoParticle</a>, <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/structTracerParticle.html">TracerParticle</a> and <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/structNoPayload.html">NoPayload</a> (position and weight only) are payloads of this kind.</p>
+<p>A leaf can be sorted by cell (<code class="docutils literal notranslate"><span class="pre">organizeParticlesByCell</span></code>), after which the particles of each cell occupy a contiguous index range (<code class="docutils literal notranslate"><span class="pre">cellRange</span></code>), and back by patch (<code class="docutils literal notranslate"><span class="pre">organizeParticlesByPatch</span></code>).
+Adding or removing particles invalidates the sort, and remapping requires patch order.</p>
+</section>
+<section id="particlecontainer">
+<span id="chap-particlecontainer"></span><h2>ParticleContainer<a class="headerlink" href="#particlecontainer" title="Link to this heading">#</a></h2>
+<p><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classParticleContainer.html">ParticleContainer&lt;P&gt;</a> holds one <code class="docutils literal notranslate"><span class="pre">ParticleSoA</span></code> per patch on every level of a realm, <code class="docutils literal notranslate"><span class="pre">Vector&lt;RefCountedPtr&lt;LayoutData&lt;ParticleSoA&lt;P&gt;&gt;&gt;&gt;</span></code>, allocated with <code class="docutils literal notranslate"><span class="pre">AmrMesh::allocate</span></code>.
+User code loops over levels, patches and particle indices:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">lvl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">lvl</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">amr</span><span class="o">-&gt;</span><span class="n">getFinestLevel</span><span class="p">();</span><span class="w"> </span><span class="n">lvl</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">DisjointBoxLayout</span><span class="o">&amp;</span><span class="w"> </span><span class="n">dbl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amr</span><span class="o">-&gt;</span><span class="n">getGrids</span><span class="p">(</span><span class="n">particles</span><span class="p">.</span><span class="n">getRealm</span><span class="p">())[</span><span class="n">lvl</span><span class="p">];</span>
+</span><span data-line="3"><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">DataIterator</span><span class="o">&amp;</span><span class="w">      </span><span class="n">dit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbl</span><span class="p">.</span><span class="n">dataIterator</span><span class="p">();</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="cp">#pragma omp parallel for schedule(runtime)</span>
+</span><span data-line="6"><span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">mybox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">mybox</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">dit</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="n">mybox</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="7"><span class="w">    </span><span class="n">ParticleSoA</span><span class="o">&lt;</span><span class="n">P</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">leaf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">particles</span><span class="p">[</span><span class="n">lvl</span><span class="p">][</span><span class="n">dit</span><span class="p">[</span><span class="n">mybox</span><span class="p">]];</span>
+</span><span data-line="8">
+</span><span data-line="9"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">leaf</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="10"><span class="w">      </span><span class="n">leaf</span><span class="p">.</span><span class="n">setPosition</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">leaf</span><span class="p">.</span><span class="n">position</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">velocity</span><span class="p">(</span><span class="n">i</span><span class="p">));</span>
+</span><span data-line="11"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="12"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="13"><span class="p">}</span>
+</span><span data-line="14">
+</span><span data-line="15"><span class="n">particles</span><span class="p">.</span><span class="n">remap</span><span class="p">();</span>
+</span></pre></div>
+</div>
+<section id="remapping-and-regridding">
+<span id="chap-particlemapping"></span><h3>Remapping and regridding<a class="headerlink" href="#remapping-and-regridding" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">remap()</span></code> sends every particle to the patch, level and rank that owns its cell, keeping its identifiers, and drops ghost particles and any cell sort.
+The owner is found with a constant-time lookup, also on grids of variable-sized boxes (the same lookup is <code class="docutils literal notranslate"><span class="pre">Realm::getLevelAndBox</span></code>, see <a class="reference internal" href="Realm.html#chap-realmhashgrid"><span class="std std-ref">Patch lookup (tile hash grid)</span></a>).
+Cells are half-open, so a particle on a high domain face, or within <span class="math notranslate nohighlight">\(10^{-6}\)</span> of a finest cell of any domain face, is moved <span class="math notranslate nohighlight">\(10^{-6}\)</span> of a finest cell into the domain first; particles still outside the domain are dropped and counted.
+The container knows nothing about the embedded boundary: particles inside it are remapped like any other.</p>
+<p>On a regrid, <code class="docutils literal notranslate"><span class="pre">preRegrid()</span></code> caches the particles before the grids change, and <code class="docutils literal notranslate"><span class="pre">regrid(...)</span></code> distributes them over the new grids; the solvers and <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a> do this.</p>
+</section>
+<section id="masked-particles">
+<span id="chap-maskedparticles"></span><h3>Masked particles<a class="headerlink" href="#masked-particles" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">copyMaskParticles(mask)</span></code> copies the particles in the cells where a boolean mask over the hierarchy is true into a separate holder (<code class="docutils literal notranslate"><span class="pre">getMaskParticles()</span></code>, released with <code class="docutils literal notranslate"><span class="pre">clearMaskParticles()</span></code>); <code class="docutils literal notranslate"><span class="pre">transferMaskParticles</span></code> moves them instead.</p>
+</section>
+</section>
+<section id="ghost-particles">
+<span id="chap-ghostparticles"></span><h2>Ghost particles<a class="headerlink" href="#ghost-particles" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fillGhostParticles</span></code> appends to each patch transient copies of the particles that lie within a given width of it, from three directions, recorded in each copy’s ghost flag (<code class="docutils literal notranslate"><span class="pre">isGhost(i)</span></code>, <code class="docutils literal notranslate"><span class="pre">ghost(i)</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GhostType::SameLevel</span></code>: neighboring patches on the same level.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GhostType::Coarse</span></code>: the next coarser level.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GhostType::Fine</span></code>: the next finer level.</p></li>
+</ul>
+<figure class="align-center" id="id1">
+<span id="fig-particleghost"></span><a class="reference internal image-reference" href="../_images/ParticleGhost.png"><img alt="../_images/ParticleGhost.png" src="../_images/ParticleGhost.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 8 </span><span class="caption-text">Ghost-particle directions. A patch collects same-level, coarse-to-fine, and fine-to-coarse ghost copies within a ghost width.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Ghosts keep their source’s identifiers, are not counted as owned particles, and are dropped by <code class="docutils literal notranslate"><span class="pre">clearGhostParticles</span></code>, <code class="docutils literal notranslate"><span class="pre">remap</span></code> and <code class="docutils literal notranslate"><span class="pre">regrid</span></code>.
+The copies are routed by prebuilt masks (<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classParticleGhostMask.html">ParticleGhostMask</a>) that list, for each source cell, the patches whose ghost region it reaches.
+The masks are built by the realm at every regrid, for each width that was registered before the grids were built (<code class="docutils literal notranslate"><span class="pre">AmrMesh::registerParticleGhostMask</span></code>), and fetched with <code class="docutils literal notranslate"><span class="pre">getParticleGhostMask</span></code>, <code class="docutils literal notranslate"><span class="pre">getParticleGhostMaskCoarToFine</span></code> and <code class="docutils literal notranslate"><span class="pre">getParticleGhostMaskFineToCoar</span></code>; <code class="docutils literal notranslate"><span class="pre">getTrivialParticleGhostMask</span></code> skips a direction.
+Widths are minimums in destination cells, and the coarse-to-fine copies are only the coarse particles within that width of the fine patch.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Particle ghost masks do not wrap around periodic boundaries.</p>
+</div>
+</section>
+<section id="boundaries">
+<span id="chap-particleeb"></span><h2>Boundaries<a class="headerlink" href="#boundaries" title="Link to this heading">#</a></h2>
+<p>The embedded boundary is seen through the implicit function, which is negative in the fluid and, for a signed distance function, gives the distance to the boundary.</p>
+<section id="particle-intersection">
+<span id="chap-particleintersection"></span><h3>Particle intersection<a class="headerlink" href="#particle-intersection" title="Link to this heading">#</a></h3>
+<p>If the payload stores the previous position, <code class="docutils literal notranslate"><span class="pre">AmrMesh::intersectParticlesBisectIF</span></code> and <code class="docutils literal notranslate"><span class="pre">AmrMesh::intersectParticlesRaycastIF</span></code> find the particles whose path crossed the EB or a domain side, and move or copy them to separate EB and domain containers:</p>
+<ul class="simple">
+<li><p>Bisection checks the sign of the implicit function at a fixed step along the path. The step must be smaller than the thinnest body.</p></li>
+<li><p>Ray casting steps along the path by the distance to the boundary. It needs an implicit function that never overstates the distance, and is slow for particles that move tangentially close to the boundary.</p></li>
+</ul>
+<p>An EB-intersected particle is placed at the intersection point.
+A domain-intersected particle is placed where its path crosses the side, <span class="math notranslate nohighlight">\(10^{-6}\)</span> of a cell inside the domain, so that it stays in the boundary cell it left through.</p>
+</section>
+</section>
+<section id="particle-mesh-operations">
+<span id="chap-particlemesh"></span><h2>Particle-mesh operations<a class="headerlink" href="#particle-mesh-operations" title="Link to this heading">#</a></h2>
+<p>Deposition transfers particle quantities to the mesh, and interpolation transfers mesh fields to the particles.
+<code class="docutils literal notranslate"><span class="pre">AmrMesh::depositWeight</span></code> deposits the weights, <code class="docutils literal notranslate"><span class="pre">AmrMesh::depositParticles&lt;Members...&gt;</span></code> payload columns, and <code class="docutils literal notranslate"><span class="pre">AmrMesh::depositGathered</span></code> any per-particle quantity given by a callable; <code class="docutils literal notranslate"><span class="pre">AmrMesh::interpolateParticles&lt;Members...&gt;</span></code> interpolates a mesh field to one payload column, or <code class="docutils literal notranslate"><span class="pre">SpaceDim</span></code> columns for a vector field, and <code class="docutils literal notranslate"><span class="pre">interpolateWeight</span></code> to the weights.
+There is also deposition onto the EB, for surface densities.
+Each deposition takes a kernel, a refinement-boundary treatment, and a cut-cell treatment, which the particle solvers expose as the options <code class="docutils literal notranslate"><span class="pre">deposition</span></code>, <code class="docutils literal notranslate"><span class="pre">deposition_cf</span></code> and <code class="docutils literal notranslate"><span class="pre">deposition_irreg</span></code>.</p>
+<section id="kernels">
+<h3>Kernels<a class="headerlink" href="#kernels" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">DepositionType</span></code> is <code class="docutils literal notranslate"><span class="pre">NGP</span></code> (nearest grid point), <code class="docutils literal notranslate"><span class="pre">CIC</span></code> (cloud-in-cell, width one cell) or <code class="docutils literal notranslate"><span class="pre">TSC</span></code> (triangle-shaped cloud, width two cells).
+Interpolation uses the same kernel, optionally forced to NGP in cut cells so that no covered cell enters.
+At a non-periodic domain face, the part of a cloud outside the domain is deposited in the cell mirrored across the face, so that no mass is lost.</p>
+</section>
+<section id="refinement-boundaries">
+<h3>Refinement boundaries<a class="headerlink" href="#refinement-boundaries" title="Link to this heading">#</a></h3>
+<p>Fine particles whose clouds reach over a refinement boundary add that part to the coarse level.
+Coarse particles near a refinement boundary (<a class="reference internal" href="#fig-halomask"><span class="std std-numref">Fig. 10</span></a>) are treated as selected by <code class="docutils literal notranslate"><span class="pre">CoarseFineDeposition</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Interp</span></code>: they deposit on the coarse level, also under the fine grid, and the part under the fine grid is interpolated to it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Halo</span></code>: they deposit with their coarse width on the coarse level and again on the fine level.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HaloNGP</span></code>: as <code class="docutils literal notranslate"><span class="pre">Halo</span></code>, but with NGP on the fine level.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Transition</span></code>: they deposit on the fine level with the fine-level width, which removes the spurious density gradients that the other methods leave across the boundary. This is the default of the particle solvers.</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<span id="fig-particledeposition"></span><a class="reference internal image-reference" href="../_images/ParticleDeposition.png"><img alt="../_images/ParticleDeposition.png" src="../_images/ParticleDeposition.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 9 </span><span class="caption-text">Deposition near refinement boundaries and cut cells.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id3">
+<span id="fig-halomask"></span><a class="reference internal image-reference" href="../_images/HaloMask.png"><img alt="../_images/HaloMask.png" src="../_images/HaloMask.png" style="width: 40%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10 </span><span class="caption-text">Regions of coarse-grid particles that deposit with refinement-boundary rules.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">Halo</span></code> and <code class="docutils literal notranslate"><span class="pre">Transition</span></code> copy these coarse particles into the fine patches as ghost particles, through coarse-to-fine masks of width <span class="math notranslate nohighlight">\(r/2\)</span> (<code class="docutils literal notranslate"><span class="pre">Halo</span></code>, CIC), <span class="math notranslate nohighlight">\(r\)</span> (<code class="docutils literal notranslate"><span class="pre">Halo</span></code>, TSC), <span class="math notranslate nohighlight">\(r/2+1\)</span> (<code class="docutils literal notranslate"><span class="pre">Transition</span></code>, CIC) or <span class="math notranslate nohighlight">\(r+1\)</span> (<code class="docutils literal notranslate"><span class="pre">Transition</span></code>, TSC) fine cells, for refinement ratio <span class="math notranslate nohighlight">\(r\)</span>.
+Every width must be smaller than <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code>, and neither works on periodic domains; the run stops otherwise.</p>
+</section>
+<section id="cut-cells">
+<span id="chap-irregulardeposition"></span><h3>Cut cells<a class="headerlink" href="#cut-cells" title="Link to this heading">#</a></h3>
+<p>Deposition divides by the cell volume <span class="math notranslate nohighlight">\(\Delta V\)</span> and never by the volume fraction <span class="math notranslate nohighlight">\(\kappa\)</span>, so a cut cell holds <span class="math notranslate nohighlight">\(\kappa n\)</span> where the fluid solvers hold <span class="math notranslate nohighlight">\(n\)</span>.
+<code class="docutils literal notranslate"><span class="pre">IrregularDeposition</span></code> selects what is done about it:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Native</span></code>: nothing. The cut cell holds <span class="math notranslate nohighlight">\(\kappa n\)</span>, and mass can land in covered cells.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NGP</span></code>: a particle in a cut cell puts its whole cloud in its own cell, so no mass lands in covered cells.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Mirror</span></code>: each particle deposits its cloud and the cloud of its image reflected across a local quadratic fit of the boundary, which extends the density evenly about the boundary. A cut cell then holds <span class="math notranslate nohighlight">\(n\)</span>, not <span class="math notranslate nohighlight">\(\kappa n\)</span>. Not with the NGP kernel.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Redistribute</span></code>: the cut-cell excess is redistributed to the neighbors as in the hybrid divergence of <a class="reference internal" href="../Solvers/CDR.html#chap-explicitdivergence"><span class="std std-ref">Cut-cell divergences and redistribution</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RedistributeBlended</span></code>: as <code class="docutils literal notranslate"><span class="pre">Redistribute</span></code>, with the conservative deposit first blended with a non-conservative one.</p></li>
+</ul>
+<p>These are alternatives: mirroring and redistribution would correct the same <span class="math notranslate nohighlight">\(\kappa\)</span> twice.</p>
+</section>
+</section>
+<section id="particle-output">
+<span id="chap-particlevisualization"></span><h2>Particle output<a class="headerlink" href="#particle-output" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">DischargeIO::writeH5Part</span></code> (see <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/namespaceDischargeIO.html">DischargeIO</a>) writes a container, in parallel, to an H5Part file that VisIt reads.
+It writes the identifier, position and weight of every particle, and the payload columns listed in the <code class="docutils literal notranslate"><span class="pre">h5PartColumns</span></code> of the particle traits (see <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/namespaceH5Part.html">H5Part</a>):</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">h5PartColumns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_tuple</span><span class="p">(</span>
+</span><span data-line="2"><span class="w">  </span><span class="n">H5Part</span><span class="o">::</span><span class="n">Scalar</span><span class="p">{</span><span class="s">"energy"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyPayload</span><span class="o">::</span><span class="n">energy</span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="n">H5Part</span><span class="o">::</span><span class="n">Vector</span><span class="p">{</span><span class="s">"v"</span><span class="p">,</span><span class="w"> </span><span class="n">D_DECL</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MyPayload</span><span class="o">::</span><span class="n">vx</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyPayload</span><span class="o">::</span><span class="n">vy</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MyPayload</span><span class="o">::</span><span class="n">vz</span><span class="p">)});</span>
+</span></pre></div>
+</div>
+<p>A vector is written as <code class="docutils literal notranslate"><span class="pre">v-x</span></code>, <code class="docutils literal notranslate"><span class="pre">v-y</span></code> and <code class="docutils literal notranslate"><span class="pre">v-z</span></code>.</p>
+</section>
+<section id="merging-and-splitting-particles">
+<span id="chap-superparticles"></span><h2>Merging and splitting particles<a class="headerlink" href="#merging-and-splitting-particles" title="Link to this heading">#</a></h2>
+<p>Merging replaces the computational particles of a region by fewer, heavier ones, and splitting does the reverse, towards a target number per cell.
+The total weight is always conserved.
+In <a class="reference internal" href="../Solvers/Ito.html#chap-itosolver"><span class="std std-ref">ItoSolver</span></a> the algorithm is <code class="docutils literal notranslate"><span class="pre">merge_method</span></code>; the per-cell mergers are in <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/CD__ParticleManagement_8H.html">CD_ParticleManagement.H</a>, and the distributed ones in <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/CD__KDParticleMerge_8H.html">CD_KDParticleMerge.H</a> and <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/CD__NearestNeighborParticleMerge_8H.html">CD_NearestNeighborParticleMerge.H</a>.</p>
+<ul class="simple">
+<li><p>Per-cell mergers (<code class="docutils literal notranslate"><span class="pre">kd_cell</span></code>, <code class="docutils literal notranslate"><span class="pre">reinitialize</span></code>, <code class="docutils literal notranslate"><span class="pre">external</span></code>) work on the particles of one cell at a time, after a cell sort.</p></li>
+<li><p>Distributed mergers (<code class="docutils literal notranslate"><span class="pre">kd_patch</span></code>, <code class="docutils literal notranslate"><span class="pre">kd_amr</span></code>, <code class="docutils literal notranslate"><span class="pre">nn_amr</span></code>) work over whole patches and can merge particles across cell faces; <code class="docutils literal notranslate"><span class="pre">kd_amr</span></code> and <code class="docutils literal notranslate"><span class="pre">nn_amr</span></code> also across patch and rank boundaries, through ghost particles.</p></li>
+</ul>
+<section id="kd-tree-merging">
+<h3>kd-tree merging<a class="headerlink" href="#kd-tree-merging" title="Link to this heading">#</a></h3>
+<p>A kd tree splits a set of particles in two along one axis, recursively, and each leaf of the tree becomes one particle (<a class="reference internal" href="#fig-partitionkd"><span class="std std-numref">Fig. 11</span></a>).</p>
+<figure class="align-center" id="id4">
+<span id="fig-partitionkd"></span><a class="reference internal image-reference" href="../_images/PartitionKD.png"><img alt="../_images/PartitionKD.png" src="../_images/PartitionKD.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 11 </span><span class="caption-text">kd-tree partitioning of the particles in a cell.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">kd_cell</span></code> builds one tree per cell with as many leaves as the target, which keeps the weight of every cell exactly.
+<code class="docutils literal notranslate"><span class="pre">kd_patch</span></code> and <code class="docutils literal notranslate"><span class="pre">kd_amr</span></code> build one tree per patch, bisecting each node along its longest axis, and stop splitting a node when that would put more leaves in a cell than the target; leaves are not snapped to the grid and may straddle a cell face, and groups wider than one cell are not merged.
+<code class="docutils literal notranslate"><span class="pre">kd_patch</span></code> merges each patch independently, with no communication (and must not see ghost particles).
+<code class="docutils literal notranslate"><span class="pre">kd_amr</span></code> resolves leaves that reach particles of other patches either by <code class="docutils literal notranslate"><span class="pre">carve</span></code> (each contested particle goes to the tightest competing leaf, in a fixed number of exchanges) or <code class="docutils literal notranslate"><span class="pre">nn</span></code> (the contested remainder is merged with the nearest-neighbor pair merge below).</p>
+<p><code class="docutils literal notranslate"><span class="pre">kd_partition</span></code> is the split rule:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">weight</span></code>: halves of equal weight. The per-cell tree divides a particle across the split when needed, so all merged weights differ by at most one physical particle (<a class="reference internal" href="#fig-superkd"><span class="std std-numref">Fig. 12</span></a>); the patch trees never divide particles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">count</span></code> (default): halves of equal particle count. No particle is divided, but the merged weights become uneven under repeated merging.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hybrid</span></code>: count while a node is wider than <code class="docutils literal notranslate"><span class="pre">kd_hybrid_leaf_dx</span></code> cells, weight below, which suits the patch trees.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">weight_capped</span></code>: <code class="docutils literal notranslate"><span class="pre">weight</span></code>, with particles heavier than a leaf’s target weight divided first. Not with <code class="docutils literal notranslate"><span class="pre">kd_amr</span></code>.</p></li>
+</ul>
+<figure class="align-center" id="id5">
+<span id="fig-superkd"></span><a class="reference internal image-reference" href="../_images/SuperKD.png"><img alt="../_images/SuperKD.png" src="../_images/SuperKD.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 12 </span><span class="caption-text">Merging with the weight partition. Left: particles with weights between 1 and 100. Right: merged particles, whose weights differ by at most one.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">kd_placement</span></code> is where a leaf’s particle goes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">centroid</span></code>: the weighted center of mass, which it conserves exactly. Repeated merging contracts the particles onto a regular sub-cell lattice, the same in every cell.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sample</span></code> (default): one of the leaf’s particles, drawn by weight. This preserves the distribution, conserves the center of mass in expectation, and never places a particle inside the EB.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">random</span></code>: uniform in the leaf’s bounding box (centroid in cut cells).</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">split_placement</span></code> is where the pieces of a divided particle go: at the parent (<code class="docutils literal notranslate"><span class="pre">center</span></code>), spread by the local interparticle spacing (<code class="docutils literal notranslate"><span class="pre">jitter</span></code>, default), or uniform in the parent’s cell (<code class="docutils literal notranslate"><span class="pre">cell</span></code>).
+All keep the pieces in the parent’s cell, and fall back to <code class="docutils literal notranslate"><span class="pre">center</span></code> in cut cells.
+With <code class="docutils literal notranslate"><span class="pre">center</span></code>, the positions of a cell collapse onto fewer distinct points over repeated merges, which <code class="docutils literal notranslate"><span class="pre">jitter</span></code> avoids.</p>
+</section>
+<section id="nearest-neighbor-merging">
+<span id="nn-pair-merging"></span><h3>Nearest-neighbor merging<a class="headerlink" href="#nearest-neighbor-merging" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">nn_amr</span></code> merges each particle of an over-full cell with its nearest neighbor, also across patches and ranks (the owners agree on every cross-patch merge), into a particle at the pair’s weighted centroid.
+One round only roughly halves the surplus, so rounds repeat until no pair merges or <code class="docutils literal notranslate"><span class="pre">nn_max_rounds</span></code> rounds have run; a cell far above the target can take several time steps to drain.
+Under-full cells are then filled by splitting their heaviest particle in two (integer weights stay integer).
+<code class="docutils literal notranslate"><span class="pre">nn_search</span></code> selects the neighbor search: a tree (<code class="docutils literal notranslate"><span class="pre">tree</span></code>) or hash grid (<code class="docutils literal notranslate"><span class="pre">hash</span></code>) per patch, bounded by <code class="docutils literal notranslate"><span class="pre">nn_max_cell_dist</span></code> cells, or only the particle’s own and adjacent cells (<code class="docutils literal notranslate"><span class="pre">onecell</span></code>).
+<code class="docutils literal notranslate"><span class="pre">nn_iterate</span></code> repeats the local merges within a round, and <code class="docutils literal notranslate"><span class="pre">nn_fallback</span></code> is the number of further candidates tried when the nearest is taken.
+These methods need a particle ghost mask, which <code class="docutils literal notranslate"><span class="pre">ItoSolver</span></code> registers before the grids are built.</p>
+</section>
+<section id="reinitialization">
+<h3>Reinitialization<a class="headerlink" href="#reinitialization" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">reinitialize</span></code> replaces the particles of a cell by at most the target number of particles with integer weights differing by at most one, at random positions in the cell (cut-cell aware), sharing the cell’s aggregated properties (e.g. the mean energy).
+It discards all sub-cell information and requires integer weights.</p>
+</section>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="Axisymmetric.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Axisymmetric coordinates</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="LinearSolvers.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Linear solvers</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

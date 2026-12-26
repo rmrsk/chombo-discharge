@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Running cases - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Output" href="Output.html" /><link rel="prev" title="Refining the grid" href="Taggers.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Running cases"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#binaries">Binaries</a></li>
+<li><a class="reference internal" href="#the-discharge-command">The <code class="docutils literal notranslate"><span class="pre">discharge</span></code> command</a></li>
+<li><a class="reference internal" href="#serial-and-parallel-runs">Serial and parallel runs</a><ul>
+<li><a class="reference internal" href="#parallel-with-openmp">Parallel with OpenMP</a></li>
+<li><a class="reference internal" href="#parallel-with-mpi">Parallel with MPI</a></li>
+<li><a class="reference internal" href="#parallel-with-mpi-openmp">Parallel with MPI+OpenMP</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#clusters-and-slurm">Clusters and Slurm</a></li>
+<li><a class="reference internal" href="#custom-binaries">Custom binaries</a></li>
+<li><a class="reference internal" href="#version-reporting">Version reporting</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Running cases</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="running-cases">
+<span id="chap-control"></span><h1>Running cases<a class="headerlink" href="#running-cases" title="Link to this heading">#</a></h1>
+<section id="binaries">
+<h2>Binaries<a class="headerlink" href="#binaries" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> is built once per dimension.
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install</span></code> installs one binary per dimension, <code class="file docutils literal notranslate"><span class="pre">discharge2d.ex</span></code>, <code class="file docutils literal notranslate"><span class="pre">discharge3d.ex</span></code> and <code class="file docutils literal notranslate"><span class="pre">dischargerz.ex</span></code>, and the <code class="docutils literal notranslate"><span class="pre">discharge</span></code> command beside them (see <a class="reference internal" href="../GettingStarted/Installation.html#chap-install"><span class="std std-ref">Installing</span></a>).
+In a source tree, the shared executables of <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Discharge</span></code> take their place.</p>
+<p>A binary takes a command word, the case file, and overrides:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">&lt;binary&gt;<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json<span class="w"> </span><span class="o">[</span><span class="nv">path</span><span class="o">=</span>value<span class="w"> </span>...<span class="o">]</span>
+</span><span data-line="2">&lt;binary&gt;<span class="w"> </span>check<span class="w"> </span><span class="k">case</span>.json<span class="w"> </span><span class="o">[</span><span class="nv">path</span><span class="o">=</span>value<span class="w"> </span>...<span class="o">]</span>
+</span><span data-line="3">&lt;binary&gt;<span class="w"> </span><span class="k">case</span>.json<span class="w"> </span><span class="o">[</span><span class="nv">path</span><span class="o">=</span>value<span class="w"> </span>...<span class="o">]</span>
+</span><span data-line="4">&lt;binary&gt;<span class="w"> </span>schema
+</span></pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">run</span></code> runs the case; it is the same as giving no command word.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check</span></code> reads and validates the case, generates the geometry and the coarsest grids, and stops before the first time step. It writes no files, and reports every invalid option. It fails if the case is not valid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">schema</span></code> writes the schema of the cases the binary runs (see <a class="reference internal" href="CaseFile.html#chap-caseschema"><span class="std std-ref">The schema and ebgstudio</span></a>).</p></li>
+</ul>
+</section>
+<section id="the-discharge-command">
+<h2>The <code class="docutils literal notranslate"><span class="pre">discharge</span></code> command<a class="headerlink" href="#the-discharge-command" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">discharge</span></code> reads <code class="docutils literal notranslate"><span class="pre">dim</span></code> from the case and calls the binary of that dimension:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">new</span> <span class="pre">&lt;module&gt;</span> <span class="pre">&lt;dir&gt;</span> <span class="pre">[--cpp]</span></code></p></td>
+<td><p>Copies the template case of a physics module into a new directory. With <code class="docutils literal notranslate"><span class="pre">--cpp</span></code>, it also writes a <code class="file docutils literal notranslate"><span class="pre">main.cpp</span></code> and a <code class="file docutils literal notranslate"><span class="pre">GNUmakefile</span></code> for a custom binary (below).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">check</span> <span class="pre">case.json</span> <span class="pre">[path=value</span> <span class="pre">...]</span></code></p></td>
+<td><p>Checks a case without running it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">run</span> <span class="pre">case.json</span> <span class="pre">[path=value</span> <span class="pre">...]</span> <span class="pre">[-np</span> <span class="pre">N]</span></code></p></td>
+<td><p>Runs a case, with <code class="docutils literal notranslate"><span class="pre">mpirun</span> <span class="pre">-np</span> <span class="pre">N</span></code> if <code class="docutils literal notranslate"><span class="pre">-np</span></code> is given.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">schema</span> <span class="pre">[--dim</span> <span class="pre">2|3|RZ]</span></code></p></td>
+<td><p>Writes the schema of a dimension.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">binary</span> <span class="pre">case.json</span></code></p></td>
+<td><p>Prints the binary that runs a case.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">migrate</span> <span class="pre">case.json</span></code></p></td>
+<td><p>Brings a case up to the current case version.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> starts, it prints the version, the run command and the parallel configuration:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">==========================================================================================
+</span><span data-line="2">
+</span><span data-line="3">      _                     _                     _ _          _
+</span><span data-line="4">  ___| |__   ___  _ __ ___ | |__   ___         __| (_)___  ___| |__   __ _ _ __ __ _  ___
+</span><span data-line="5"> / __| '_ \ / _ \| '_ ` _ \| '_ \ / _ \ _____ / _` | / __|/ __| '_ \ / _` | '__/ _` |/ _ \
+</span><span data-line="6">| (__| | | | (_) | | | | | | |_) | (_) |_____| (_| | \__ \ (__| | | | (_| | | | (_| |  __/
+</span><span data-line="7"> \___|_| |_|\___/|_| |_| |_|_.__/ \___/       \__,_|_|___/\___|_| |_|\__,_|_|  \__, |\___|
+</span><span data-line="8">
+</span><span data-line="9">  Version:           v26.08-26-ge5f3ef39d
+</span><span data-line="10">  Working directory: /home/robertm/Projects/chombo-discharge/Exec/Examples/Electrostatics/ProfiledSurface
+</span><span data-line="11">  Input file:        example2d.json
+</span><span data-line="12">  Run command:       discharge2d.ex run example2d.json
+</span><span data-line="13">--------------------------------------------------------------------------------
+</span><span data-line="14">  MPI:    TRUE (12 ranks)
+</span><span data-line="15">  OpenMP: FALSE
+</span><span data-line="16">  HDF5:   TRUE
+</span></pre></div>
+</div>
+</section>
+<section id="serial-and-parallel-runs">
+<h2>Serial and parallel runs<a class="headerlink" href="#serial-and-parallel-runs" title="Link to this heading">#</a></h2>
+<p>A binary built without MPI runs serially, and writes its progress to standard output:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json
+</span><span data-line="2">discharge<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json<span class="w"> </span>&gt;<span class="p">&amp;</span><span class="w"> </span>status.dat
+</span></pre></div>
+</div>
+<section id="parallel-with-openmp">
+<h3>Parallel with OpenMP<a class="headerlink" href="#parallel-with-openmp" title="Link to this heading">#</a></h3>
+<p>When running with OpenMP one must specify the number of threads, and possibly also pin threads to CPUs.
+<code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> is compiled with run-time thread scheduling (which defaults to static scheduling).
+Prior to running with OpenMP, one should define the number of threads, thread placement, and the scheduling.
+For example</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nb">export</span><span class="w"> </span><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">8</span>
+</span><span data-line="2"><span class="nb">export</span><span class="w"> </span><span class="nv">OMP_PLACES</span><span class="o">=</span>cores
+</span><span data-line="3"><span class="nb">export</span><span class="w"> </span><span class="nv">OMP_PROC_BIND</span><span class="o">=</span><span class="nb">true</span>
+</span><span data-line="4"><span class="nb">export</span><span class="w"> </span><span class="nv">OMP_SCHEDULE</span><span class="o">=</span><span class="s2">"dynamic, 4"</span>
+</span><span data-line="5">
+</span><span data-line="6">&lt;binary&gt;<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json
+</span></pre></div>
+</div>
+</section>
+<section id="parallel-with-mpi">
+<h3>Parallel with MPI<a class="headerlink" href="#parallel-with-mpi" title="Link to this heading">#</a></h3>
+<p>If the executable was compiled with MPI, one executes with e.g. <code class="docutils literal notranslate"><span class="pre">mpirun</span></code> (or one of its aliases):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span><span class="w"> </span>&lt;binary&gt;<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json
+</span></pre></div>
+</div>
+<p>On clusters, this is a little bit different and usually requires passing the above command through a batch system.
+Normally, the MPI installation will map processes to cores.
+One can use <code class="docutils literal notranslate"><span class="pre">--report-bindings</span></code> to verify the mapping.
+E.g.,</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">mpirun<span class="w"> </span>--report-bindings<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span><span class="w"> </span>&lt;binary&gt;<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json
+</span></pre></div>
+</div>
+</section>
+<section id="parallel-with-mpi-openmp">
+<h3>Parallel with MPI+OpenMP<a class="headerlink" href="#parallel-with-mpi-openmp" title="Link to this heading">#</a></h3>
+<p>When running with both MPI and OpenMP the user must</p>
+<ol class="arabic simple">
+<li><p>Bind each MPI rank to a specified resource (e.g., a node, socket, or list of CPUs).</p></li>
+<li><p>Bind OpenMP threads to resources available to each MPI rank.</p></li>
+</ol>
+<p>For example, the following may not work as expected (because threads may bind to the same CPUs):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nb">export</span><span class="w"> </span><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">4</span>
+</span><span data-line="2">mpiexec<span class="w"> </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span>&lt;binary&gt;<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json
+</span></pre></div>
+</div>
+<p>Each MPI rank may spawn threads on the same physical cores.
+With OpenMPI one can map each rank to a specified number of CPUs, and bind threads to those CPUs.
+For example, on a local workstation one might do</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nb">export</span><span class="w"> </span><span class="nv">NRANKS</span><span class="o">=</span><span class="m">2</span>
+</span><span data-line="2"><span class="nb">export</span><span class="w"> </span><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">4</span>
+</span><span data-line="3"><span class="nb">export</span><span class="w"> </span><span class="nv">OMP_PLACES</span><span class="o">=</span>cores
+</span><span data-line="4"><span class="nb">export</span><span class="w"> </span><span class="nv">OMP_PROC_BIND</span><span class="o">=</span><span class="nb">true</span>
+</span><span data-line="5">
+</span><span data-line="6">mpiexec<span class="w"> </span>--bind-to<span class="w"> </span>core<span class="w"> </span>--map-by<span class="w"> </span>slot:PE<span class="o">=</span><span class="nv">$OMP_NUM_THREADS</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NRANKS</span><span class="w"> </span>&lt;binary&gt;<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json
+</span></pre></div>
+</div>
+<p>MPI bindings are here bound to cores and will spawn threads only on the cores they are associated with.
+It is often useful to verify this by reporting the bindings as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">mpiexec<span class="w"> </span>--report-bindings<span class="w"> </span>--bind-to<span class="w"> </span>core<span class="w"> </span>--map-by<span class="w"> </span>slot:PE<span class="o">=</span><span class="nv">$OMP_NUM_THREADS</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NRANKS</span><span class="w"> </span>&lt;binary&gt;<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json
+</span></pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>More sophisticated architectures (e.g., clusters with NUMA nodes) require careful specification of MPI and thread placement (e.g., binding of MPI ranks to sockets).</p>
+</div>
+</section>
+</section>
+<section id="clusters-and-slurm">
+<span id="chap-slurm"></span><h2>Clusters and Slurm<a class="headerlink" href="#clusters-and-slurm" title="Link to this heading">#</a></h2>
+<p>Compute nodes often have no Python.
+<code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">binary</span></code> prints the binary that runs a case, so a job script can call it directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="ch">#!/bin/bash</span>
+</span><span data-line="2"><span class="c1">#SBATCH --nodes=4</span>
+</span><span data-line="3"><span class="c1">#SBATCH --ntasks-per-node=64</span>
+</span><span data-line="4"><span class="c1">#SBATCH --time=24:00:00</span>
+</span><span data-line="5">
+</span><span data-line="6"><span class="nb">export</span><span class="w"> </span><span class="nv">CH_OUTPUT_INTERVAL</span><span class="o">=</span><span class="m">999999999</span>
+</span><span data-line="7">srun<span class="w"> </span><span class="k">$(</span>discharge<span class="w"> </span>binary<span class="w"> </span><span class="k">case</span>.json<span class="k">)</span><span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json
+</span></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">binary</span></code> runs on the node that submits the job, or wherever the script itself starts, before <code class="docutils literal notranslate"><span class="pre">srun</span></code> launches the ranks.
+Setting <code class="docutils literal notranslate"><span class="pre">CH_OUTPUT_INTERVAL</span></code> limits the <code class="file docutils literal notranslate"><span class="pre">pout</span></code> files to rank 0 (see <a class="reference internal" href="Output.html#chap-pout"><span class="std std-ref">Process output</span></a>).</p>
+</section>
+<section id="custom-binaries">
+<span id="chap-custombinary"></span><h2>Custom binaries<a class="headerlink" href="#custom-binaries" title="Link to this heading">#</a></h2>
+<p>The installed binaries hold every class of the physics modules.
+A case that needs a class of its own, such as a new time stepper, cell tagger or physics model, runs with a custom binary built against the installation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>new<span class="w"> </span>CdrPlasma<span class="w"> </span>mycase<span class="w"> </span>--cpp
+</span><span data-line="2"><span class="nb">cd</span><span class="w"> </span>mycase
+</span><span data-line="3">make<span class="w"> </span>-j8<span class="w"> </span><span class="nv">DIM</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>main
+</span><span data-line="4">mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span><span class="w"> </span>./main2d.&lt;config&gt;.ex<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json
+</span></pre></div>
+</div>
+<p><code class="file docutils literal notranslate"><span class="pre">main.cpp</span></code> registers the classes of the module, then reads and runs the case:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kt">int</span>
+</span><span data-line="2"><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
+</span><span data-line="3"><span class="p">{</span>
+</span><span data-line="4"><span class="w">  </span><span class="c1">// Register the classes the cases may name, including classes of your own, before the case is read.</span>
+</span><span data-line="5"><span class="w">  </span><span class="n">Physics</span><span class="o">::</span><span class="n">CdrPlasma</span><span class="o">::</span><span class="n">registerClasses</span><span class="p">();</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="w">  </span><span class="n">ChomboDischarge</span><span class="o">::</span><span class="n">initialize</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+</span><span data-line="8">
+</span><span data-line="9"><span class="w">  </span><span class="n">runCase</span><span class="p">();</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="w">  </span><span class="n">ChomboDischarge</span><span class="o">::</span><span class="n">finalize</span><span class="p">();</span>
+</span><span data-line="12"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>Classes of your own are added to the registry of their role before <code class="docutils literal notranslate"><span class="pre">initialize</span></code>, for example <code class="docutils literal notranslate"><span class="pre">TimeStepper::registry().add&lt;MyStepper&gt;()</span></code>; the case then names them by the name of their options table.
+A custom binary may also declare options of its own for the <code class="docutils literal notranslate"><span class="pre">app</span></code> block of the case, by setting <code class="docutils literal notranslate"><span class="pre">dischargeApplicationOptions</span></code> before <code class="docutils literal notranslate"><span class="pre">initialize</span></code>, and read them with <code class="docutils literal notranslate"><span class="pre">applicationBlock()</span></code>.
+<code class="docutils literal notranslate"><span class="pre">DIM=3</span></code> builds a 3D binary, and <code class="docutils literal notranslate"><span class="pre">DIM=RZ</span></code> an axisymmetric one.</p>
+</section>
+<section id="version-reporting">
+<span id="chap-version"></span><h2>Version reporting<a class="headerlink" href="#version-reporting" title="Link to this heading">#</a></h2>
+<p>The version string above identifies the source tree that the executable was compiled from, and is
+the output of</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--always<span class="w"> </span>--dirty
+</span></pre></div>
+</div>
+<p>evaluated in <code class="docutils literal notranslate"><span class="pre">$DISCHARGE_HOME</span></code> when the code was compiled.
+A version like <code class="docutils literal notranslate"><span class="pre">v26.08-26-ge5f3ef39d</span></code> reads as “26 commits past tag <code class="docutils literal notranslate"><span class="pre">v26.08</span></code>, at commit <code class="docutils literal notranslate"><span class="pre">e5f3ef39d</span></code>”, and a trailing <code class="docutils literal notranslate"><span class="pre">-dirty</span></code> means the working tree had uncommitted changes.
+The same string is written to every plot and checkpoint file as the <code class="docutils literal notranslate"><span class="pre">git_hash</span></code> attribute of the HDF5 root group, so that output data can always be traced back to the code that produced it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">h5dump<span class="w"> </span>-a<span class="w"> </span>/git_hash<span class="w"> </span>plt/simulation.step0000000.2d.hdf5
+</span></pre></div>
+</div>
+<p>Git is not required in order to build <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>.
+If <code class="docutils literal notranslate"><span class="pre">git</span></code> is unavailable, or if the source tree is not a git repository (for example when building from a release tarball), the version is reported as <code class="docutils literal notranslate"><span class="pre">unknown</span></code> and the build proceeds normally.</p>
+<p>The string is generated by <code class="file docutils literal notranslate"><span class="pre">Lib/GenerateGitHash.sh</span></code>, which is run from <code class="file docutils literal notranslate"><span class="pre">Lib/Definitions.make</span></code> and writes it into a generated header under <code class="file docutils literal notranslate"><span class="pre">Lib/Generated</span></code>.
+That header is rewritten only when the version changes, so a new commit recompiles a single object file rather than the whole library.
+Note that the version is compiled into the <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> library, and an application binary therefore reports the version of the library it was last linked against.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="Taggers.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Refining the grid</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="Output.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Output</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>
