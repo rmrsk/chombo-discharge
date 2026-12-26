@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Chombo-3 basics - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Mesh data" href="MeshData.html" /><link rel="prev" title="How a run works" href="RunTime.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Chombo-3 basics"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RunTime.html">How a run works</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#real">Real</a></li>
+<li><a class="reference internal" href="#realvect">RealVect</a></li>
+<li><a class="reference internal" href="#intvect">IntVect</a></li>
+<li><a class="reference internal" href="#box">Box</a></li>
+<li><a class="reference internal" href="#ebcellfab-and-farraybox">EBCellFAB and FArrayBox</a></li>
+<li><a class="reference internal" href="#vector">Vector</a></li>
+<li><a class="reference internal" href="#refcountedptr">RefCountedPtr</a></li>
+<li><a class="reference internal" href="#disjointboxlayout">DisjointBoxLayout</a></li>
+<li><a class="reference internal" href="#leveldata">LevelData</a></li>
+<li><a class="reference internal" href="#ebislayout-and-ebisbox">EBISLayout and EBISBox</a></li>
+<li><a class="reference internal" href="#baseif">BaseIF</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="chombo-3-basics">
+<span id="chap-basics"></span><h1><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics<a class="headerlink" href="#chombo-3-basics" title="Link to this heading">#</a></h1>
+<p>The C++ parts of this documentation use class names from <code class="docutils literal notranslate"><span class="pre">Chombo</span></code>.
+This page is a brief introduction to the most relevant <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> data structures; for in-depth explanations see the <a class="reference external" href="https://github.com/applied-numerical-algorithms-group-lbnl/Chombo_3.2/tree/master/doc">Chombo manual</a>.</p>
+<section id="real">
+<h2>Real<a class="headerlink" href="#real" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Real</span></code> is a typedef’ed structure for holding a single floating point number.
+Compiling with double precision will typedef <code class="docutils literal notranslate"><span class="pre">Real</span></code> as <code class="docutils literal notranslate"><span class="pre">double</span></code>, otherwise it is typedef’ed as <code class="docutils literal notranslate"><span class="pre">float</span></code>.</p>
+</section>
+<section id="realvect">
+<h2>RealVect<a class="headerlink" href="#realvect" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RealVect</span></code> is a spatial vector.
+It holds two <code class="docutils literal notranslate"><span class="pre">Real</span></code> components in 2D and three <code class="docutils literal notranslate"><span class="pre">Real</span></code> components in 3D.
+The <code class="docutils literal notranslate"><span class="pre">RealVect</span></code> class has floating point arithmetic, e.g., addition, subtraction, multiplication etc.</p>
+<p>Most of <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> is written in dimension-independent code, and for cases where <code class="docutils literal notranslate"><span class="pre">RealVect</span></code> is initialized with components the constructor uses <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> macros for expanding the correct number of arguments.
+For example</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">RealVect</span><span class="w"> </span><span class="nf">v</span><span class="p">(</span><span class="n">D_DECL</span><span class="p">(</span><span class="n">vx</span><span class="p">,</span><span class="w"> </span><span class="n">vy</span><span class="p">,</span><span class="w"> </span><span class="n">vz</span><span class="p">));</span>
+</span></pre></div>
+</div>
+<p>will expand to <code class="docutils literal notranslate"><span class="pre">RealVect</span> <span class="pre">v(vx,vy)</span></code> in 2D and <code class="docutils literal notranslate"><span class="pre">RealVect</span> <span class="pre">v(vx,</span> <span class="pre">vy,</span> <span class="pre">vz)</span></code> in 3D.</p>
+</section>
+<section id="intvect">
+<h2>IntVect<a class="headerlink" href="#intvect" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">IntVect</span></code> is an integer spatial vector, and is used for indexing data structures.
+It works in much the same way as <code class="docutils literal notranslate"><span class="pre">RealVect</span></code>, except that the components are integers.</p>
+</section>
+<section id="box">
+<h2>Box<a class="headerlink" href="#box" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">Box</span></code> object describes a box in Cartesian space.
+The boxes are indexed by the low and high corners, both of which are an <code class="docutils literal notranslate"><span class="pre">IntVect</span></code>.
+A <code class="docutils literal notranslate"><span class="pre">Box</span></code> may be cell-centered, face-centered in one direction, or node-centered.
+For example</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">Box</span><span class="w"> </span><span class="nf">bx</span><span class="p">(</span><span class="n">IntVect</span><span class="o">::</span><span class="n">Zero</span><span class="p">,</span><span class="w"> </span><span class="n">IntVect</span><span class="o">::</span><span class="n">Unit</span><span class="p">);</span><span class="w"> </span><span class="c1">// A cell-centered box</span>
+</span><span data-line="2"><span class="n">bx</span><span class="p">.</span><span class="n">surroundingNodes</span><span class="p">();</span><span class="w">                </span><span class="c1">// Now the node-centered box around those cells</span>
+</span><span data-line="3"><span class="n">bx</span><span class="p">.</span><span class="n">enclosedCells</span><span class="p">();</span><span class="w">                   </span><span class="c1">// Cell-centered again</span>
+</span></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">surroundingNodes</span></code> grows the box by one in every direction and makes it node-centered; <code class="docutils literal notranslate"><span class="pre">surroundingNodes(dir)</span></code> does the same in one direction, which gives the faces normal to <code class="docutils literal notranslate"><span class="pre">dir</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Box</span></code> is frequently used throughout <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> when iterating over grid cells.</p>
+</section>
+<section id="ebcellfab-and-farraybox">
+<h2>EBCellFAB and FArrayBox<a class="headerlink" href="#ebcellfab-and-farraybox" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">EBCellFAB</span></code> object is an array for holding cell-centered data in an embedded boundary context.
+The <code class="docutils literal notranslate"><span class="pre">EBCellFAB</span></code> has two data structures: An <code class="docutils literal notranslate"><span class="pre">FArrayBox</span></code> which is a Cartesian array, and an additional data structure that holds data in multi-valued grid cells.
+Doing arithmetic with <code class="docutils literal notranslate"><span class="pre">EBCellFAB</span></code> usually requires one to iterate over all the cell in the <code class="docutils literal notranslate"><span class="pre">FArrayBox</span></code>, and then also to iterate over the <em>irregular cells</em> (i.e., cut-cells) later.
+A <code class="docutils literal notranslate"><span class="pre">VoFIterator</span></code> is an object designed to iterate over the irregular cells, and must be defined by the set of cells that it will iterate over and the graph that describes the cell connectivity.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">FArrayBox</span></code> stores the data in column major order.</p>
+</div>
+</section>
+<section id="vector">
+<h2>Vector<a class="headerlink" href="#vector" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Vector&lt;T&gt;</span></code> is a one-dimensional array with constant-time random access, range checked in debug builds.
+It uses <code class="docutils literal notranslate"><span class="pre">std::vector</span></code> under the hood and can access the most commonly used <code class="docutils literal notranslate"><span class="pre">std::vector</span></code> functionality through the public member functions.
+E.g. to obtain an element in the vector</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">Vector</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">my_vector</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">());</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">element</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_vector</span><span class="p">[</span><span class="mi">5</span><span class="p">];</span>
+</span></pre></div>
+</div>
+<p>Likewise, <code class="docutils literal notranslate"><span class="pre">push_back</span></code>, <code class="docutils literal notranslate"><span class="pre">resize</span></code> etc works in much the same way as for <code class="docutils literal notranslate"><span class="pre">std::vector</span></code>.</p>
+</section>
+<section id="refcountedptr">
+<h2>RefCountedPtr<a class="headerlink" href="#refcountedptr" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RefCountedPtr&lt;T&gt;</span></code> is a pointer class in <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> with reference counting.
+That is, when objects that hold a reference to some <code class="docutils literal notranslate"><span class="pre">RefCountedPtr&lt;T&gt;</span></code> object go out of scope the reference counter is decremented.
+If the reference counter reaches zero, the object that <code class="docutils literal notranslate"><span class="pre">RefCountedPtr&lt;T&gt;</span></code> points to is deallocated.
+Using <code class="docutils literal notranslate"><span class="pre">RefCountedPtr&lt;T&gt;</span></code> is much preferred over using a raw pointer <code class="docutils literal notranslate"><span class="pre">T*</span></code> to 1) avoid memory leaks and 2) compress code since no explicit deallocations need to be called.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>In modern C++-speak, <code class="docutils literal notranslate"><span class="pre">RefCountedPtr&lt;T&gt;</span></code> can be thought of as a <em>very</em> simple version of <code class="docutils literal notranslate"><span class="pre">std::shared_ptr&lt;T&gt;</span></code>.</p>
+</div>
+</section>
+<section id="disjointboxlayout">
+<h2>DisjointBoxLayout<a class="headerlink" href="#disjointboxlayout" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">DisjointBoxLayout</span></code> class describes a grid on an AMR level where all the boxes are <em>disjoint</em>, i.e., boxes which do not overlap.
+<code class="docutils literal notranslate"><span class="pre">DisjointBoxLayout</span></code> is built upon a union of non-overlapping boxes having the same grid resolution and with unique rank-to-box ownership.
+The constructor is</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">Vector</span><span class="o">&lt;</span><span class="n">Box</span><span class="o">&gt;</span><span class="w"> </span><span class="n">boxes</span><span class="p">(...);</span><span class="w">  </span><span class="c1">// Vector of disjoint boxes</span>
+</span><span data-line="2"><span class="n">Vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ranks</span><span class="p">(...);</span><span class="w">  </span><span class="c1">// Ownership of each box</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="n">DisjointBoxLayout</span><span class="w"> </span><span class="nf">dbl</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span><span class="w"> </span><span class="n">ranks</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>In simple terms,  <code class="docutils literal notranslate"><span class="pre">DisjointBoxLayout</span></code> is the decomposed grid on each level in which MPI ranks have unique ownership of specific parts of the grid.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">DisjointBoxLayout</span></code> is not distributed: every MPI rank knows all the boxes of the level and who owns them, but allocates data only on the boxes it owns.
+A <code class="docutils literal notranslate"><span class="pre">DataIterator</span></code> visits the boxes the rank owns, and a <code class="docutils literal notranslate"><span class="pre">LayoutIterator</span></code> visits all the boxes of the level:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">DataIterator</span><span class="w"> </span><span class="n">dit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbl</span><span class="p">.</span><span class="n">dataIterator</span><span class="p">();</span><span class="w"> </span><span class="n">dit</span><span class="p">.</span><span class="n">ok</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">dit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="c1">// A box that this rank owns, dbl[dit()]</span>
+</span><span data-line="3"><span class="p">}</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">LayoutIterator</span><span class="w"> </span><span class="n">lit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbl</span><span class="p">.</span><span class="n">layoutIterator</span><span class="p">();</span><span class="w"> </span><span class="n">lit</span><span class="p">.</span><span class="n">ok</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">lit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="6"><span class="w">  </span><span class="c1">// Any box of the level, dbl[lit()]; its data may live on another rank</span>
+</span><span data-line="7"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">LayoutIterator</span></code> is used for global operations such as counting the cells of a level; reading data through it that another rank owns is an error.
+In <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>, loops over the owned boxes are written as OpenMP loops over the indices of the <code class="docutils literal notranslate"><span class="pre">DataIterator</span></code>, see <a class="reference internal" href="MeshData.html#chap-meshiteration"><span class="std std-ref">Iterating over the AMR hierarchy</span></a>.</p>
+</section>
+<section id="leveldata">
+<h2>LevelData<a class="headerlink" href="#leveldata" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">LevelData&lt;T&gt;</span></code> template structure holds data on all the grid patches of one AMR level.
+The data is distributed with the domain decomposition specified by <code class="docutils literal notranslate"><span class="pre">DisjointBoxLayout</span></code>, and each patch contains exactly one instance of <code class="docutils literal notranslate"><span class="pre">T</span></code>.
+<code class="docutils literal notranslate"><span class="pre">LevelData&lt;T&gt;</span></code> uses a factory pattern for creating the <code class="docutils literal notranslate"><span class="pre">T</span></code> objects, so if you have new data structures that should fit within <code class="docutils literal notranslate"><span class="pre">LevelData&lt;T&gt;</span></code> structure you must also implement a factory method for <code class="docutils literal notranslate"><span class="pre">T</span></code>, as well as an appropriate linearization function for <code class="docutils literal notranslate"><span class="pre">T</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">LevelData&lt;T&gt;</span></code> object provides the domain decomposition method in <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> and <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>.
+Often, <code class="docutils literal notranslate"><span class="pre">T</span></code> is an <code class="docutils literal notranslate"><span class="pre">EBCellFAB</span></code>.</p>
+<p>The data of a box is reached by indexing with the iterator:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">DataIterator</span><span class="w"> </span><span class="n">dit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbl</span><span class="p">.</span><span class="n">dataIterator</span><span class="p">();</span><span class="w"> </span><span class="n">dit</span><span class="p">.</span><span class="n">ok</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">dit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">boxData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">myData</span><span class="p">[</span><span class="n">dit</span><span class="p">()];</span>
+</span><span data-line="3"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">LevelData&lt;T&gt;</span></code> also includes the concept of ghost cells and exchange operations.</p>
+</section>
+<section id="ebislayout-and-ebisbox">
+<h2>EBISLayout and EBISBox<a class="headerlink" href="#ebislayout-and-ebisbox" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">EBISLayout</span></code> holds the geometric information over one <code class="docutils literal notranslate"><span class="pre">DisjointBoxLayout</span></code> level.
+Typically, the <code class="docutils literal notranslate"><span class="pre">EBISLayout</span></code> is used for fetching the geometric moments that are required for performing computations near cut-cells.
+<code class="docutils literal notranslate"><span class="pre">EBISLayout</span></code> can be thought of as an object which provides all EB-related information on a specific grid level.
+The EB information consists of, e.g., cell flags (i.e., is the cell a cut-cell?), volume fractions, normal vectors, etc.
+This information is stored in a class <code class="docutils literal notranslate"><span class="pre">EBISBox</span></code>, which holds all the EB information for one specific grid patch.
+To obtain the EB-information for a specific grid patch, one will call:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">EBISLayout</span><span class="w"> </span><span class="n">ebisl</span><span class="p">;</span>
+</span><span data-line="2"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">DataIterator</span><span class="w"> </span><span class="n">dit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbl</span><span class="p">.</span><span class="n">dataIterator</span><span class="p">();</span><span class="w"> </span><span class="n">dit</span><span class="p">.</span><span class="n">ok</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">dit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="3"><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">EBISBox</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ebisbox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ebisl</span><span class="p">[</span><span class="n">dit</span><span class="p">()];</span>
+</span><span data-line="4"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">EBISBox</span></code> contains the geometric information over only one grid patch.
+One can thus think of the <code class="docutils literal notranslate"><span class="pre">EBISLayout</span></code> as a <code class="docutils literal notranslate"><span class="pre">LayoutData&lt;EBISBox&gt;</span></code> structure.</p>
+<p>As an example, to iterate over all the cut-cells defined for a cell-centered data holder on an AMR-level one would do:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">comp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="c1">// Assume that these exist.</span>
+</span><span data-line="4"><span class="n">LevelData</span><span class="o">&lt;</span><span class="n">EBCellFAB</span><span class="o">&gt;</span><span class="w"> </span><span class="n">myData</span><span class="p">;</span>
+</span><span data-line="5"><span class="n">EBISLayout</span><span class="w"> </span><span class="n">ebisl</span><span class="p">;</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="c1">// Iterate over all the patches on a grid level.</span>
+</span><span data-line="8"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">DataIterator</span><span class="w"> </span><span class="n">dit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbl</span><span class="p">.</span><span class="n">dataIterator</span><span class="p">();</span><span class="w"> </span><span class="n">dit</span><span class="p">.</span><span class="n">ok</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">dit</span><span class="p">){</span>
+</span><span data-line="9"><span class="w">   </span><span class="k">const</span><span class="w"> </span><span class="n">Box</span><span class="w">      </span><span class="n">cellBox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbl</span><span class="p">[</span><span class="n">dit</span><span class="p">()];</span>
+</span><span data-line="10"><span class="w">   </span><span class="k">const</span><span class="w"> </span><span class="n">EBISBox</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ebisbox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ebisl</span><span class="p">[</span><span class="n">dit</span><span class="p">()];</span>
+</span><span data-line="11">
+</span><span data-line="12"><span class="w">   </span><span class="n">EBCellFAB</span><span class="o">&amp;</span><span class="w"> </span><span class="n">patchData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">myData</span><span class="p">[</span><span class="n">dit</span><span class="p">()];</span>
+</span><span data-line="13">
+</span><span data-line="14"><span class="w">   </span><span class="c1">// Get all the cut-cells in the grid patch</span>
+</span><span data-line="15"><span class="w">   </span><span class="k">const</span><span class="w"> </span><span class="n">IntVectSet</span><span class="w"> </span><span class="n">ivs</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">ebisbox</span><span class="p">.</span><span class="n">getIrregIVS</span><span class="p">(</span><span class="n">cellBox</span><span class="p">);</span>
+</span><span data-line="16"><span class="w">   </span><span class="k">const</span><span class="w"> </span><span class="n">EBGraph</span><span class="o">&amp;</span><span class="w">   </span><span class="n">ebgraph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ebisbox</span><span class="p">.</span><span class="n">getEBGraph</span><span class="p">();</span>
+</span><span data-line="17">
+</span><span data-line="18"><span class="w">   </span><span class="c1">// Define a VoFIterator for the cut-cells and iterate over all the cut-cells.</span>
+</span><span data-line="19"><span class="w">   </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">VoFIterator</span><span class="w"> </span><span class="n">vofit</span><span class="p">(</span><span class="n">ivs</span><span class="p">,</span><span class="w"> </span><span class="n">ebgraph</span><span class="p">);</span><span class="w"> </span><span class="n">vofit</span><span class="p">.</span><span class="n">ok</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">vofit</span><span class="p">){</span>
+</span><span data-line="20"><span class="w">      </span><span class="k">const</span><span class="w"> </span><span class="n">VolIndex</span><span class="o">&amp;</span><span class="w"> </span><span class="n">vof</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vofit</span><span class="p">();</span>
+</span><span data-line="21">
+</span><span data-line="22"><span class="w">      </span><span class="n">patchData</span><span class="p">(</span><span class="n">vof</span><span class="p">,</span><span class="w"> </span><span class="n">comp</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span>
+</span><span data-line="23"><span class="w">   </span><span class="p">}</span>
+</span><span data-line="24"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">EBGraph</span></code> is the graph that describes the connectivity of the cut cells.</p>
+</section>
+<section id="baseif">
+<span id="chap-baseif"></span><h2>BaseIF<a class="headerlink" href="#baseif" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">BaseIF</span></code> is a <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> class which encapsulates an implicit function (recall that all SDFs are also implicit functions, see <a class="reference internal" href="SpatialDiscretization.html#chap-geometryrepresentation"><span class="std std-ref">Geometry representation</span></a>).
+<code class="docutils literal notranslate"><span class="pre">BaseIF</span></code> is therefore used for fundamentally constructing a geometric object.
+Many examples of <code class="docutils literal notranslate"><span class="pre">BaseIF</span></code> are found in <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> itself, and <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> includes additional ones.</p>
+<p>To implement a new implicit function, the user must inherit from <code class="docutils literal notranslate"><span class="pre">BaseIF</span></code> and implement the pure function</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">virtual</span><span class="w"> </span><span class="n">Real</span><span class="w"> </span><span class="nf">BaseIF::value</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">RealVect</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_point</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span></pre></div>
+</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> the function of an object is positive inside the object and negative outside it.
+<code class="docutils literal notranslate"><span class="pre">Chombo</span></code> generates the cut cells of the region where the function is negative, so the gas phase is described by a function that is negative outside every electrode and dielectric (see <a class="reference internal" href="ComputationalGeometry.html#chap-computationalgeometry"><span class="std std-ref">ComputationalGeometry</span></a>).</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="RunTime.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">How a run works</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="MeshData.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Mesh data</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

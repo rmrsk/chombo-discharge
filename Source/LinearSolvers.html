@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Linear solvers - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Verification and validation" href="VV.html" /><link rel="prev" title="Particles" href="Particles.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Linear solvers"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Particles.html">Particles</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#helmholtz-equation">Helmholtz equation</a></li>
+<li><a class="reference internal" href="#boundary-conditions">Boundary conditions</a><ul>
+<li><a class="reference internal" href="#neumann">Neumann</a></li>
+<li><a class="reference internal" href="#dirichlet">Dirichlet</a></li>
+<li><a class="reference internal" href="#robin">Robin</a></li>
+<li><a class="reference internal" href="#multiphase-problems-and-jump-conditions">Multiphase problems and jump conditions</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ghost-cells-on-refinement-boundaries">Ghost cells on refinement boundaries</a></li>
+<li><a class="reference internal" href="#multigrid">Multigrid</a><ul>
+<li><a class="reference internal" href="#chebyshev-smoother">Chebyshev smoother</a></li>
+<li><a class="reference internal" href="#restricted-additive-schwarz-smoother">Restricted additive Schwarz smoother</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#krylov-solvers">Krylov solvers</a></li>
+<li><a class="reference internal" href="#options">Options</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Linear solvers</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="linear-solvers">
+<span id="chap-linearsolvers"></span><h1>Linear solvers<a class="headerlink" href="#linear-solvers" title="Link to this heading">#</a></h1>
+<p>The elliptic and parabolic solves (the field solve in <a class="reference internal" href="../Solvers/Electrostatics.html#chap-electrostatics"><span class="std std-ref">Electrostatic solver</span></a>, implicit diffusion in <a class="reference internal" href="../Solvers/CDR.html#chap-cdr"><span class="std std-ref">Convection-Diffusion-Reaction</span></a>, and the Eddington solve in <a class="reference internal" href="../Solvers/RTE.html#chap-radiativetransfer"><span class="std std-ref">Radiative transfer</span></a>) share one cut-cell discretization of the Helmholtz equation and one AMR multigrid solver.
+The code is in <code class="file docutils literal notranslate"><span class="pre">Source/Elliptic</span></code>.</p>
+<section id="helmholtz-equation">
+<span id="chap-helmholtz"></span><h2>Helmholtz equation<a class="headerlink" href="#helmholtz-equation" title="Link to this heading">#</a></h2>
+<p>The equation is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\alpha a\left(\mathbf{x}\right)\Phi + \beta\nabla\cdot\left[b\left(\mathbf{x}\right)\nabla\Phi\right] = \rho,\]</div>
+</div>
+<p>with constants <span class="math notranslate nohighlight">\(\alpha, \beta\)</span> and piecewise smooth coefficients <span class="math notranslate nohighlight">\(a\)</span> (on cell centers) and <span class="math notranslate nohighlight">\(b\)</span> (on faces and on the embedded boundary, EB).
+<span class="math notranslate nohighlight">\(\Phi\)</span> is stored at cell centers, which can lie inside the EB, so it is an extended state that need not satisfy a discrete maximum principle.
+To avoid the small-cell problem, the solvers solve the volume-weighted system <span class="math notranslate nohighlight">\(\kappa L\Phi = \kappa\rho\)</span>, where <span class="math notranslate nohighlight">\(\kappa\)</span> is the volume fraction; this is why the field and Eddington solvers multiply their right-hand sides by <span class="math notranslate nohighlight">\(\kappa\)</span> (<code class="docutils literal notranslate"><span class="pre">kappa_source</span></code>, <code class="docutils literal notranslate"><span class="pre">kappa_scale</span></code>).</p>
+<p>The operator is a finite-volume divergence of fluxes on face centroids (<a class="reference internal" href="#fig-helmholtzfluxes"><span class="std std-numref">Fig. 13</span></a>).
+The fluxes are second-order centered differences on face centers, e.g. <span class="math notranslate nohighlight">\(F_3 = \beta b_{i,j+1/2}\left(\Phi_{i,j+1} - \Phi_{i,j}\right)/\Delta x\)</span>, interpolated to the face centroids in cut cells.
+The flux through the EB comes from the boundary condition.
+<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classEBHelmholtzOp.html">EBHelmholtzOp</a> implements the single-phase operator and <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classMFHelmholtzOp.html">MFHelmholtzOp</a> the multiphase one.</p>
+<figure class="align-center" id="id1">
+<span id="fig-helmholtzfluxes"></span><a class="reference internal image-reference" href="../_images/CutCell.png"><img alt="../_images/CutCell.png" src="../_images/CutCell.png" style="width: 40%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 13 </span><span class="caption-text">Location of the fluxes in a cut cell.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="boundary-conditions">
+<h2>Boundary conditions<a class="headerlink" href="#boundary-conditions" title="Link to this heading">#</a></h2>
+<p>All boundary conditions can vary in space.</p>
+<section id="neumann">
+<h3>Neumann<a class="headerlink" href="#neumann" title="Link to this heading">#</a></h3>
+<p>The flux through the EB or domain face, <span class="math notranslate nohighlight">\(F_{\textrm{EB}}\)</span> or <span class="math notranslate nohighlight">\(F_{\textrm{D}}\)</span> in <a class="reference internal" href="#fig-helmholtzfluxes"><span class="std std-numref">Fig. 13</span></a>, is given directly.</p>
+</section>
+<section id="dirichlet">
+<span id="chap-linearsolverdirichletbc"></span><h3>Dirichlet<a class="headerlink" href="#dirichlet" title="Link to this heading">#</a></h3>
+<p>On domain faces the flux is a second-order one-sided difference.
+On the EB the normal derivative is reconstructed from a weighted least-squares fit of a polynomial through the boundary value and nearby cells (see <a class="reference internal" href="../Utilities/LeastSquares.html#chap-leastsquares"><span class="std std-ref">Least squares</span></a>), which gives the stencil</p>
+<div class="math-wrapper docutils container" id="eq-dirichletelliptic">
+<div class="math notranslate nohighlight" id="eq-dirichletelliptic">
+\[\frac{\partial\Phi}{\partial n} = w_{\textrm{B}}\Phi_{\textrm{B}} + \sum_{\mathbf{i}} w_{\mathbf{i}}\Phi_{\mathbf{i}}.\]</div>
+</div>
+<p>The cells are first taken from the quadrant, then the half-space, on the fluid side of the boundary normal (<a class="reference internal" href="#fig-gradientreconstruction"><span class="std std-numref">Fig. 14</span></a>), with lower orders as fallbacks.
+A stencil is only accepted if <span class="math notranslate nohighlight">\(w_{\textrm{B}} &gt; 0\)</span>: where the geometry is poorly resolved, e.g. on coarse multigrid levels, the cells can lie nearly in the plane of the boundary and give <span class="math notranslate nohighlight">\(w_{\textrm{B}} \leq 0\)</span>.
+If no stencil is accepted, the cell has no flux through its EB face.
+The solvers expose the order and the distance weighting of the fit as options (e.g. <code class="docutils literal notranslate"><span class="pre">gmg_bc_order</span></code> and <code class="docutils literal notranslate"><span class="pre">gmg_bc_weight</span></code>).</p>
+<figure class="align-center" id="id2">
+<span id="fig-gradientreconstruction"></span><a class="reference internal image-reference" href="../_images/GradientReconstruction.png"><img alt="../_images/GradientReconstruction.png" src="../_images/GradientReconstruction.png" style="width: 40%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">Neighborhoods (quadrant and half-space) for the gradient reconstruction on the EB.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The EB stencils reach farther than the regular stencil.
+Near a refinement boundary they need more than one layer of ghost cells, including corner ghost cells (<a class="reference internal" href="#fig-stencilregion"><span class="std std-numref">Fig. 15</span></a>); an order <span class="math notranslate nohighlight">\(p\)</span> reconstruction on electrodes needs <code class="docutils literal notranslate"><span class="pre">mesh.num_ghost</span></code> and <code class="docutils literal notranslate"><span class="pre">mesh.eb_ghost</span></code> of at least <span class="math notranslate nohighlight">\(p\)</span>.</p>
+<figure class="align-center" id="id3">
+<span id="fig-stencilregion"></span><a class="reference internal image-reference" href="../_images/StencilRegion.png"><img alt="../_images/StencilRegion.png" src="../_images/StencilRegion.png" style="width: 40%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Region of a second-order stencil with second-order gradient reconstruction on the EB, next to a refinement boundary.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="robin">
+<h3>Robin<a class="headerlink" href="#robin" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(A\Phi + B\partial_n\Phi = C\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> pointing into the domain, is imposed through the flux <span class="math notranslate nohighlight">\(\partial_n\Phi = (C - A\Phi)/B\)</span>.
+On domain faces <span class="math notranslate nohighlight">\(\Phi\)</span> is extrapolated to the face to first order; on the EB it is a least-squares fit of the cells around the EB face, the cut cell included.
+The Larsen condition of the Eddington solver is a Robin condition.</p>
+</section>
+<section id="multiphase-problems-and-jump-conditions">
+<span id="chap-jumpcondition"></span><h3>Multiphase problems and jump conditions<a class="headerlink" href="#multiphase-problems-and-jump-conditions" title="Link to this heading">#</a></h3>
+<p>The multiphase operator holds data on both sides of a gas-dielectric surface, with <span class="math notranslate nohighlight">\(b\)</span> discontinuous across it.
+On the surface it enforces</p>
+<div class="math-wrapper docutils container" id="equation-jump-condition">
+<div class="math notranslate nohighlight" id="equation-jump-condition">
+<span class="eqno">(2)<a class="headerlink" href="#equation-jump-condition" title="Link to this equation">#</a></span>\[b_1\partial_{n_1}\Phi + b_2\partial_{n_2}\Phi = \sigma,\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{n}_1 = -\mathbf{n}_2\)</span> point away from the surface into each phase and <span class="math notranslate nohighlight">\(\sigma\)</span> is, for the field solve, the surface charge divided by <span class="math notranslate nohighlight">\(\epsilon_0\)</span>.
+With the gradient stencils of each side (which only use cells of their own phase, since <span class="math notranslate nohighlight">\(\Phi\)</span> is not differentiable across the surface), this reads</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[b_1\left[w_{\textrm{B},1}\Phi_{\textrm{B}} + \sum_{\mathbf{i}} w_{\mathbf{i},1}\Phi_{\mathbf{i},1}\right] + b_2\left[w_{\textrm{B},2}\Phi_{\textrm{B}} + \sum_{\mathbf{i}} w_{\mathbf{i},2}\Phi_{\mathbf{i},2}\right] = \sigma,\]</div>
+</div>
+<p>which is solved for the surface value <span class="math notranslate nohighlight">\(\Phi_{\textrm{B}}\)</span> (the stencil acceptance keeps <span class="math notranslate nohighlight">\(b_1w_{\textrm{B},1} + b_2w_{\textrm{B},2}\)</span> positive).
+<span class="math notranslate nohighlight">\(\Phi_{\textrm{B}}\)</span> then acts as a Dirichlet value for the fluxes into the cut cells on both sides, and is updated during relaxation.</p>
+<figure class="align-center" id="id4">
+<span id="fig-jumpcondition"></span><a class="reference internal image-reference" href="../_images/JumpCondition.png"><img alt="../_images/JumpCondition.png" src="../_images/JumpCondition.png" style="width: 40%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 16 </span><span class="caption-text">Cells and stencils in the jump condition. Open and filled circles are cells in different phases.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="ghost-cells-on-refinement-boundaries">
+<span id="chap-multigridinterpolation"></span><h2>Ghost cells on refinement boundaries<a class="headerlink" href="#ghost-cells-on-refinement-boundaries" title="Link to this heading">#</a></h2>
+<p>Away from the EB, the single layer of ghost cells that the regular stencil needs is filled with the usual finite-difference interpolation: the coarse cells are interpolated to the line through the fine ghost cells, and that value is combined with the fine cells (<a class="reference internal" href="#fig-multigridinterpolation"><span class="std std-numref">Fig. 17</span></a>).</p>
+<figure class="align-center" id="id5">
+<span id="fig-multigridinterpolation"></span><a class="reference internal image-reference" href="../_images/MultigridInterpolation.png"><img alt="../_images/MultigridInterpolation.png" src="../_images/MultigridInterpolation.png" style="width: 40%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 17 </span><span class="caption-text">Finite-difference ghost cell interpolation. Coarse cells are interpolated to the centerline (diamond), which is combined with the fine cells (filled circles) to give the ghost cell (open circle).</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Near the EB, cells are missing in arbitrary patterns and the EB stencils need more ghost layers.
+There, each ghost cell is reconstructed by a least-squares polynomial fit of the available fine and coarse cells around it, not using coarse cells covered by the fine level (<a class="reference internal" href="#fig-ebmultigridinterpolation"><span class="std std-numref">Fig. 18</span></a>).
+The order, number of ghost layers and distance weighting are <code class="docutils literal notranslate"><span class="pre">mesh.mg_interp_order</span></code>, <code class="docutils literal notranslate"><span class="pre">mesh.mg_interp_radius</span></code> and <code class="docutils literal notranslate"><span class="pre">mesh.mg_interp_weight</span></code>.</p>
+<figure class="align-center" id="id6">
+<span id="fig-ebmultigridinterpolation"></span><a class="reference internal image-reference" href="../_images/EBMultigridInterpolation.png"><img alt="../_images/EBMultigridInterpolation.png" src="../_images/EBMultigridInterpolation.png" style="width: 40%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 18 </span><span class="caption-text">Ghost cell interpolation away from and close to an embedded boundary.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="multigrid">
+<h2>Multigrid<a class="headerlink" href="#multigrid" title="Link to this heading">#</a></h2>
+<p>The operators are solved with Chombo’s <code class="docutils literal notranslate"><span class="pre">AMRMultiGrid</span></code>, the Martin-Cartwright AMR multigrid algorithm, which coarsens the solution, and the geometry with it, over a hierarchy of levels and relaxes on each.
+The coarsest grid level is coarsened by factors of two until its shortest side has fewer than <code class="docutils literal notranslate"><span class="pre">2*gmg_min_cells</span></code> cells, and the problem on the coarsest multigrid level is solved by the bottom solver <code class="docutils literal notranslate"><span class="pre">gmg_bottom_solver</span></code>: <code class="docutils literal notranslate"><span class="pre">[&quot;simple&quot;,</span> <span class="pre">N]</span></code> (<span class="math notranslate nohighlight">\(N\)</span> relaxations), <code class="docutils literal notranslate"><span class="pre">[&quot;bicgstab&quot;]</span></code> or <code class="docutils literal notranslate"><span class="pre">[&quot;gmres&quot;]</span></code>.
+On coarsened levels the geometry is poorly resolved; first-order EB stencils there (<code class="docutils literal notranslate"><span class="pre">gmg_reduce_order</span></code> in the field solvers) make multigrid more robust without changing the solution on the finest cells.</p>
+<p><code class="docutils literal notranslate"><span class="pre">gmg_smoother</span></code> selects the relaxation:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">[&quot;jacobi&quot;]</span></code>: point Jacobi.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[&quot;red_black&quot;]</span></code>: red-black Gauss-Seidel.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[&quot;multi_color&quot;]</span></code>: Gauss-Seidel over the quadrants (octants in 3D) of each <span class="math notranslate nohighlight">\(2^D\)</span> block of cells. It costs two (four in 3D) red-black sweeps and rarely converges much faster.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[&quot;chebyshev&quot;,</span> <span class="pre">k,</span> <span class="pre">r]</span></code>: Chebyshev polynomial relaxation, below.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[&quot;ras&quot;,</span> <span class="pre">n]</span></code>: restricted additive Schwarz, below.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">gmg_relax_factor</span></code> damps the smoother updates.</p>
+<section id="chebyshev-smoother">
+<span id="chap-chebyshevsmoother"></span><h3>Chebyshev smoother<a class="headerlink" href="#chebyshev-smoother" title="Link to this heading">#</a></h3>
+<p>One application does <span class="math notranslate nohighlight">\(k\)</span> Richardson steps <span class="math notranslate nohighlight">\(\phi \leftarrow \phi + \omega_i D^{-1}\left(\rho - L\phi\right)\)</span>, where <span class="math notranslate nohighlight">\(D\)</span> is the operator diagonal and <span class="math notranslate nohighlight">\(\omega_i\)</span> are the reciprocals of the Chebyshev nodes on <span class="math notranslate nohighlight">\([\lambda_{\textrm{max}}/r, \lambda_{\textrm{max}}]\)</span>.
+<span class="math notranslate nohighlight">\(\lambda_{\textrm{max}}\)</span> is the Gershgorin bound of <span class="math notranslate nohighlight">\(D^{-1}L\)</span> (2 for a pure Laplacian).
+Each application costs <span class="math notranslate nohighlight">\(k\)</span> operator applications; the smoother pays off mostly with low-order EB stencils.</p>
+</section>
+<section id="restricted-additive-schwarz-smoother">
+<span id="chap-schwarzsmoother"></span><h3>Restricted additive Schwarz smoother<a class="headerlink" href="#restricted-additive-schwarz-smoother" title="Link to this heading">#</a></h3>
+<p>The blocks are the grid patches.
+One application fills the ghost cells once and then does <span class="math notranslate nohighlight">\(n\)</span> red-black sweeps on every patch with the ghost cells frozen.
+It exchanges ghost cells (and, in the multiphase operator, updates the jump condition) once per <span class="math notranslate nohighlight">\(n\)</span> sweeps, which helps on communication-bound problems; a large <span class="math notranslate nohighlight">\(n\)</span> over-solves each block against stale neighbor data.</p>
+</section>
+</section>
+<section id="krylov-solvers">
+<span id="chap-krylovmultigrid"></span><h2>Krylov solvers<a class="headerlink" href="#krylov-solvers" title="Link to this heading">#</a></h2>
+<p>The option <code class="docutils literal notranslate"><span class="pre">solver</span></code> is a list of solvers tried in order until one converges:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">gmg</span></code>: stand-alone multigrid cycles, the cheapest when they converge well.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gmres</span></code>: restarted GMRES (restart length <code class="docutils literal notranslate"><span class="pre">krylov_restart</span></code>), right-preconditioned by <code class="docutils literal notranslate"><span class="pre">krylov_vcycles</span></code> multigrid cycles. Robust; its memory grows with the restart length.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bicgstab</span></code>: BiCGStab preconditioned by multigrid cycles. Small, fixed memory, but it can break down on poorly conditioned problems.</p></li>
+</ul>
+<p>The Krylov solvers are <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>’s own (<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classKrylovGMRES.html">KrylovGMRES</a>, <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classKrylovBiCGStab.html">KrylovBiCGStab</a>), not Chombo’s bottom solvers.
+They act on the whole AMR hierarchy with the composite operator, in residual-correction form, so boundary and jump terms are handled correctly and warm starts are kept.
+They help where stand-alone multigrid stalls, e.g. with strong coefficient contrast, awkward cut cells or deep hierarchies.
+Each attempt in a chain starts from the previous attempt’s result if that reduced the residual, and from the initial guess otherwise.
+When a chain that starts with <code class="docutils literal notranslate"><span class="pre">gmg</span></code> falls back, multigrid is skipped on the following solves and tried again every <code class="docutils literal notranslate"><span class="pre">krylov_retry_interval</span></code> solves, or on the next solve if the Krylov solver converged within <code class="docutils literal notranslate"><span class="pre">krylov_reprobe_iters</span></code> iterations.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The inner products of the Krylov solvers are threaded reductions, so the residual histories, and the solution at a finite tolerance, vary slightly from run to run. Run single-threaded for bit-reproducibility.</p>
+</div>
+</section>
+<section id="options">
+<span id="chap-multigridtuning"></span><h2>Options<a class="headerlink" href="#options" title="Link to this heading">#</a></h2>
+<p>The options belong to the block of the solver that uses them: <code class="docutils literal notranslate"><span class="pre">stepper.field</span></code> for the field solvers, and the <code class="docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code> blocks of <code class="docutils literal notranslate"><span class="pre">stepper.cdr</span></code> and <code class="docutils literal notranslate"><span class="pre">stepper.rte</span></code>.
+Which options each solver has, and their defaults, differ; see <a class="reference internal" href="../Reference/Solvers.html#chap-referencesolvers"><span class="std std-ref">Solvers</span></a>.
+For example:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FieldSolverGMG"</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"gmg"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gmres"</span><span class="p">],</span>
+</span><span data-line="5"><span class="w">    </span><span class="nt">"gmg_smoother"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"red_black"</span><span class="p">],</span>
+</span><span data-line="6"><span class="w">    </span><span class="nt">"gmg_pre_smooth"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">    </span><span class="nt">"gmg_post_smooth"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">    </span><span class="nt">"gmg_exit_tol"</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-8</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">    </span><span class="nt">"gmg_bottom_solver"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"simple"</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">]</span>
+</span><span data-line="10"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="11"><span class="p">}</span>
+</span></pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_tol</span></code>: multigrid stops when the residual <span class="math notranslate nohighlight">\(|L\Phi - \rho|\)</span> is below this fraction of the residual of <span class="math notranslate nohighlight">\(\Phi = 0\)</span>. <code class="docutils literal notranslate"><span class="pre">krylov_eps</span></code> is the same for the Krylov solvers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gmg_max_iter</span></code>, <code class="docutils literal notranslate"><span class="pre">gmg_min_iter</span></code>: the largest and smallest number of multigrid cycles; at the largest, the solve counts as failed and the next solver of the chain is tried.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_hang</span></code>: the solve counts as stalled if a cycle reduces the residual by less than this fraction, <span class="math notranslate nohighlight">\(r^{k+1} \geq (1-h)r^k\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gmg_pre_smooth</span></code>, <code class="docutils literal notranslate"><span class="pre">gmg_post_smooth</span></code>, <code class="docutils literal notranslate"><span class="pre">gmg_bott_smooth</span></code>: relaxations per level before and after the coarse correction, and before the bottom solve.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gmg_cycle</span></code>: <code class="docutils literal notranslate"><span class="pre">vcycle</span></code>, or <code class="docutils literal notranslate"><span class="pre">wcycle</span></code>, which does more coarse-level work per cycle.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gmg_coarse_fine_fluxes</span></code>: <code class="docutils literal notranslate"><span class="pre">reflux</span></code> (correct the coarse fluxes on refinement boundaries afterwards) or <code class="docutils literal notranslate"><span class="pre">coarsen</span></code> (average the fine fluxes onto them). The two give the same result.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gmg_verbosity</span></code>: above 0, the multigrid residuals, a summary line per Krylov solve (relative residual, absolute residual, iterations, exit status) and every fallback; 4 and above, the Krylov residual histories.</p></li>
+</ul>
+<p>The stencil radius of the EB conditions and how far multigrid coarsens usually matter most for convergence.
+Options can be overridden on the command line, e.g. <code class="docutils literal notranslate"><span class="pre">stepper.field.gmg_exit_tol=1e-8</span></code>.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="Particles.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Particles</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="VV.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Verification and validation</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

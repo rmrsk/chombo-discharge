@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kinetic Monte Carlo - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Mesh ODE solver" href="MeshODESolver.html" /><link rel="prev" title="Îto diffusion" href="Ito.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Kinetic Monte Carlo"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#model">Model</a></li>
+<li><a class="reference internal" href="#stochastic-simulation-algorithm">Stochastic simulation algorithm</a></li>
+<li><a class="reference internal" href="#tau-leaping">Tau leaping</a><ul>
+<li><a class="reference internal" href="#leap-condition">Leap condition</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#hybrid-algorithm">Hybrid algorithm</a></li>
+<li><a class="reference internal" href="#using-the-solver-from-a-case">Using the solver from a case</a></li>
+<li><a class="reference internal" href="#implementation">Implementation</a></li>
+<li><a class="reference internal" href="#verification">Verification</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Kinetic Monte Carlo</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="kinetic-monte-carlo">
+<span id="chap-kineticmontecarlo"></span><h1>Kinetic Monte Carlo<a class="headerlink" href="#kinetic-monte-carlo" title="Link to this heading">#</a></h1>
+<p>The kinetic Monte Carlo (KMC) solver advances the populations of a well-mixed, chemically reacting system stochastically.
+In <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> it is the chemistry kernel of <a class="reference internal" href="../Applications/ItoKMC.html#chap-itokmc"><span class="std std-ref">Îto-KMC plasma model</span></a>, where it runs independently in every grid cell.</p>
+<section id="model">
+<h2>Model<a class="headerlink" href="#model" title="Link to this heading">#</a></h2>
+<p>The state is a vector of integer populations <span class="math notranslate nohighlight">\(\vec{X} = (X_1, X_2, \ldots)\)</span>.
+A reaction <span class="math notranslate nohighlight">\(r\)</span>, e.g. <span class="math notranslate nohighlight">\(X_A + X_B \xrightarrow{k} X_C + X_D\)</span>, changes the state by <span class="math notranslate nohighlight">\(\vec{\nu}_r\)</span> each time it fires.
+Its propensity <span class="math notranslate nohighlight">\(a_r(\vec{X})\)</span> is such that <span class="math notranslate nohighlight">\(a_r\,\textrm{d}t\)</span> is the probability that it fires once in <span class="math notranslate nohighlight">\([t, t+\textrm{d}t]\)</span>.
+For a reaction that consumes <span class="math notranslate nohighlight">\(n_i\)</span> particles of each reactant <span class="math notranslate nohighlight">\(i\)</span>, the propensity is the rate times the number of distinct reactant combinations,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[a_r = k\prod_i \binom{X_i}{n_i},\]</div>
+</div>
+<p>e.g. <span class="math notranslate nohighlight">\(kX_AX_B\)</span> for <span class="math notranslate nohighlight">\(X_A + X_B\rightarrow\ldots\)</span> and <span class="math notranslate nohighlight">\(\frac{k}{2}X_A(X_A-1)\)</span> for <span class="math notranslate nohighlight">\(2X_A\rightarrow\ldots\)</span>.</p>
+<p>The solver offers three algorithms:</p>
+<ol class="arabic simple">
+<li><p>The stochastic simulation algorithm (SSA) <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../ZZReferences.html#id166" title="Daniel T. Gillespie. Exact stochastic simulation of coupled chemical reactions. Journal of Physical Chemistry, 81:2340-2361, 1977. doi:10.1021/j100540a008.">Gillespie, 1977</a>]</span>, which is exact but fires one reaction at a time and becomes expensive when many reactions fire.</p></li>
+<li><p>Tau leaping, which fires each reaction a Poisson-distributed number of times over a step.</p></li>
+<li><p>The hybrid algorithm of <span class="bibtex-citation" id="id2">Cao <em>et al.</em> [<a class="reference internal" href="../ZZReferences.html#id165" title="Yang Cao, Daniel T. Gillespie, and Linda R. Petzold. Efficient step size selection for the tau-leaping simulation method. Journal of Chemical Physics, 2006. doi:10.1063/1.2159468.">2006</a>]</span>, which uses each of the two in its own limit.</p></li>
+</ol>
+</section>
+<section id="stochastic-simulation-algorithm">
+<span id="chap-kmcssaadvance"></span><h2>Stochastic simulation algorithm<a class="headerlink" href="#stochastic-simulation-algorithm" title="Link to this heading">#</a></h2>
+<p>With <span class="math notranslate nohighlight">\(A = \sum_r a_r\)</span>, the time to the next reaction is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[T = \frac{1}{A}\ln\left(\frac{1}{u_1}\right),\]</div>
+</div>
+<p>and the reaction that fires is the smallest <span class="math notranslate nohighlight">\(r_c\)</span> with <span class="math notranslate nohighlight">\(\sum_{r=1}^{r_c} a_r &gt; u_2A\)</span>, where <span class="math notranslate nohighlight">\(u_1, u_2\)</span> are uniform random numbers in <span class="math notranslate nohighlight">\((0,1)\)</span>.
+The state becomes <span class="math notranslate nohighlight">\(\vec{X} + \vec{\nu}_{r_c}\)</span>, and the steps repeat until the end of the interval.</p>
+</section>
+<section id="tau-leaping">
+<span id="chap-kmctauadvance"></span><h2>Tau leaping<a class="headerlink" href="#tau-leaping" title="Link to this heading">#</a></h2>
+<p>Tau leaping advances over a step <span class="math notranslate nohighlight">\(\tau\)</span> by</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\vec{X}\left(t+\tau\right) =  \vec{X}\left(t\right) + \sum_r \vec{\nu}_r\,\mathcal{P}\left(a_r\left[\vec{X}\left(t\right)\right]\tau\right),\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\mathcal{P}(\lambda)\)</span> is a Poisson random number with mean <span class="math notranslate nohighlight">\(\lambda\)</span>.
+The interval given to the solver is divided into leaps that satisfy the leap condition below, and a leap that gives an invalid state (e.g. a negative population) is rejected and retried with half the step.
+<span class="math notranslate nohighlight">\(\epsilon\)</span> thus controls the accuracy, while rejection only guards validity.</p>
+<p>Besides this explicit (Euler) leap, the solver has Gillespie’s midpoint leap, the Poisson random correction leap of Hu and Li, and an implicit Euler leap.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Implicit leaps are not suited for growing populations.
+For <span class="math notranslate nohighlight">\(\partial_t X = kX\)</span> with <span class="math notranslate nohighlight">\(k&gt;0\)</span>, the implicit Euler update <span class="math notranslate nohighlight">\(X^{n+1} = X^n/(1 - k\Delta t)\)</span> has a pole at <span class="math notranslate nohighlight">\(k\Delta t = 1\)</span> and is negative beyond it, while the explicit update <span class="math notranslate nohighlight">\(X^{n+1} = (1+k\Delta t)X^n\)</span> stays positive for any <span class="math notranslate nohighlight">\(\Delta t\)</span>.</p>
+</div>
+<section id="leap-condition">
+<span id="chap-kmcleapcondition"></span><h3>Leap condition<a class="headerlink" href="#leap-condition" title="Link to this heading">#</a></h3>
+<p>The leap <span class="math notranslate nohighlight">\(\tau\)</span> is bounded, for every reactant <span class="math notranslate nohighlight">\(X_i\)</span> of the leaped reactions, by</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\tau \leq \frac{f_i}{\left|\mu_i\right|},\quad
+\tau \leq \frac{f_i^2}{\sigma_i^2},\quad
+\tau \leq \frac{f_i}{\lambda_i},
+\qquad
+f_i = \max\left(\epsilon X_i, 1\right),\]</div>
+</div>
+<p>where</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mu_i = \sum_r \nu_{ir} a_r,\quad
+\sigma_i^2 = \sum_r \nu_{ir}^2 a_r,\quad
+\lambda_i = \sum_{r:\, \nu_{ir} &lt; 0} \left|\nu_{ir}\right| a_r.\]</div>
+</div>
+<p>The first two are the bounds of <span class="bibtex-citation" id="id3">Cao <em>et al.</em> [<a class="reference internal" href="../ZZReferences.html#id165" title="Yang Cao, Daniel T. Gillespie, and Linda R. Petzold. Efficient step size selection for the tau-leaping simulation method. Journal of Chemical Physics, 2006. doi:10.1063/1.2159468.">2006</a>]</span> on the mean and variance of the net change of <span class="math notranslate nohighlight">\(X_i\)</span>.
+The third bounds the gross consumption: the reactions that remove <span class="math notranslate nohighlight">\(X_i\)</span> may not be expected to fire more than <span class="math notranslate nohighlight">\(f_i\)</span> times in the leap.
+Without it, a fast intermediate in quasi-steady state, whose production and loss nearly cancel, has a small net change, and the sampled firings of its loss routinely exceed its population; rejecting those leaps biases the result towards favorable draws.
+For <span class="math notranslate nohighlight">\(\epsilon \geq 1\)</span> the bounds no longer keep the expected consumption below the population, and validity rests on rejection alone.</p>
+</section>
+</section>
+<section id="hybrid-algorithm">
+<span id="chap-kmchybridadvance"></span><h2>Hybrid algorithm<a class="headerlink" href="#hybrid-algorithm" title="Link to this heading">#</a></h2>
+<p>The hybrid algorithm <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../ZZReferences.html#id165" title="Yang Cao, Daniel T. Gillespie, and Linda R. Petzold. Efficient step size selection for the tau-leaping simulation method. Journal of Chemical Physics, 2006. doi:10.1063/1.2159468.">Cao <em>et al.</em>, 2006</a>]</span> advances over an interval <span class="math notranslate nohighlight">\(\Delta t\)</span> as follows, with <span class="math notranslate nohighlight">\(\tau\)</span> the time advanced so far:</p>
+<ol class="arabic simple">
+<li><p>Split the reactions into <em>critical</em> ones, which can fire fewer than <span class="math notranslate nohighlight">\(N_{\textrm{crit}}\)</span> times before a reactant runs out, and <em>non-critical</em> ones.</p></li>
+<li><p>Compute the leap <span class="math notranslate nohighlight">\(\Delta\tau_{\textrm{nc}}\)</span> of the non-critical reactions from the leap condition, and <span class="math notranslate nohighlight">\(\Delta \tau_{\textrm{leap}} = \min\left(\Delta t - \tau, \Delta \tau_{\textrm{nc}}\right)\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(A\Delta\tau_{\textrm{leap}}\)</span>, the expected number of firings of all reactions, is below a threshold, leaping does not pay: advance all reactions with the SSA over <span class="math notranslate nohighlight">\(\Delta\tau_{\textrm{leap}}\)</span>, or for at most a given number of steps, and go to 1.
+This is decided before the critical waiting time is drawn, so that it does not depend on that draw.</p></li>
+<li><p>Draw the time <span class="math notranslate nohighlight">\(\Delta \tau_{\textrm{c}}\)</span> to the next critical reaction, and let <span class="math notranslate nohighlight">\(\Delta \tau = \min\left(\Delta \tau_{\textrm{leap}}, \Delta \tau_{\textrm{c}}\right)\)</span>.</p></li>
+<li><p>Leap the non-critical reactions over <span class="math notranslate nohighlight">\(\Delta\tau\)</span>, and if <span class="math notranslate nohighlight">\(\Delta\tau_{\textrm{c}} &lt; \Delta\tau_{\textrm{leap}}\)</span>, fire one critical reaction chosen as in the SSA.</p></li>
+<li><p>If the state is invalid, reject it, halve <span class="math notranslate nohighlight">\(\Delta\tau_{\textrm{nc}}\)</span> and go to 2. Otherwise accept it, advance <span class="math notranslate nohighlight">\(\tau\)</span> by <span class="math notranslate nohighlight">\(\Delta\tau\)</span>, and go to 1 until <span class="math notranslate nohighlight">\(\tau = \Delta t\)</span>.</p></li>
+</ol>
+<p>The parameters are <span class="math notranslate nohighlight">\(\epsilon\)</span>, <span class="math notranslate nohighlight">\(N_{\textrm{crit}}\)</span>, the SSA threshold and the largest number of SSA steps.</p>
+</section>
+<section id="using-the-solver-from-a-case">
+<h2>Using the solver from a case<a class="headerlink" href="#using-the-solver-from-a-case" title="Link to this heading">#</a></h2>
+<p>In <a class="reference internal" href="../Applications/ItoKMC.html#chap-itokmc"><span class="std std-ref">Îto-KMC plasma model</span></a>, the chemistry algorithm and its parameters are options of <code class="docutils literal notranslate"><span class="pre">stepper.physics</span></code> (see <a class="reference internal" href="../Reference/PlasmaModels.html#chap-referenceitokmcjson"><span class="std std-ref">ItoKMCJSON</span></a>):</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"physics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"algorithm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hybrid_midpoint"</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"crit_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">  </span><span class="nt">"prop_eps"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">  </span><span class="nt">"SSA_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">  </span><span class="nt">"SSA_lim"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span>
+</span><span data-line="7"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">algorithm</span></code> is <code class="docutils literal notranslate"><span class="pre">ssa</span></code>, one of the leaps <code class="docutils literal notranslate"><span class="pre">explicit_euler</span></code>, <code class="docutils literal notranslate"><span class="pre">midpoint</span></code>, <code class="docutils literal notranslate"><span class="pre">prc</span></code> and <code class="docutils literal notranslate"><span class="pre">implicit_euler</span></code>, or the hybrid algorithm with one of them (<code class="docutils literal notranslate"><span class="pre">hybrid_explicit_euler</span></code>, <code class="docutils literal notranslate"><span class="pre">hybrid_midpoint</span></code> (default), <code class="docutils literal notranslate"><span class="pre">hybrid_prc</span></code>, <code class="docutils literal notranslate"><span class="pre">hybrid_implicit_euler</span></code>).
+<code class="docutils literal notranslate"><span class="pre">crit_num</span></code> is <span class="math notranslate nohighlight">\(N_{\textrm{crit}}\)</span>, <code class="docutils literal notranslate"><span class="pre">prop_eps</span></code> is <span class="math notranslate nohighlight">\(\epsilon\)</span>, <code class="docutils literal notranslate"><span class="pre">SSA_lim</span></code> is the SSA threshold on the expected number of firings, and <code class="docutils literal notranslate"><span class="pre">SSA_num</span></code> the largest number of SSA steps taken instead of a leap.
+<code class="docutils literal notranslate"><span class="pre">max_iter</span></code> and <code class="docutils literal notranslate"><span class="pre">exit_tolerance</span></code> control the Newton iterations of the implicit leaps.</p>
+</section>
+<section id="implementation">
+<span id="chap-kmcsolver"></span><h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading">#</a></h2>
+<p>The solver is the class template <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classKMCSolver.html">KMCSolver</a>,</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">R</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">State</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span>
+</span><span data-line="2"><span class="k">class</span><span class="w"> </span><span class="nc">KMCSolver</span><span class="p">;</span>
+</span></pre></div>
+</div>
+<p>defined from a list of reactions (<code class="docutils literal notranslate"><span class="pre">std::vector&lt;std::shared_ptr&lt;const</span> <span class="pre">R&gt;&gt;</span></code>).
+<code class="docutils literal notranslate"><span class="pre">T</span></code> is the signed integer type of populations and reaction counts.
+<code class="docutils literal notranslate"><span class="pre">advanceSSA</span></code>, <code class="docutils literal notranslate"><span class="pre">advanceTau</span></code> and <code class="docutils literal notranslate"><span class="pre">advanceHybrid</span></code> advance a state over a time, the latter two with a <code class="docutils literal notranslate"><span class="pre">KMCLeapPropagator</span></code> (<code class="docutils literal notranslate"><span class="pre">ExplicitEuler</span></code>, <code class="docutils literal notranslate"><span class="pre">Midpoint</span></code>, <code class="docutils literal notranslate"><span class="pre">PRC</span></code> or <code class="docutils literal notranslate"><span class="pre">ImplicitEuler</span></code>); <code class="docutils literal notranslate"><span class="pre">setSolverParameters(numCrit,</span> <span class="pre">numSSA,</span> <span class="pre">maxIter,</span> <span class="pre">eps,</span> <span class="pre">SSAlim,</span> <span class="pre">exitTol)</span></code> sets the parameters above.</p>
+<p>The solver makes few assumptions about states and reactions, so that both can be defined freely:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">State</span></code> must have <code class="docutils literal notranslate"><span class="pre">bool</span> <span class="pre">isValidState()</span> <span class="pre">const</span></code>, false for e.g. negative populations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">R</span></code> must have <code class="docutils literal notranslate"><span class="pre">Real</span> <span class="pre">propensity(const</span> <span class="pre">State&amp;)</span> <span class="pre">const</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">computeCriticalNumberOfReactions(const</span> <span class="pre">State&amp;)</span> <span class="pre">const</span></code>, <code class="docutils literal notranslate"><span class="pre">getReactants()</span></code> (a container of reactant identifiers), <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">T</span> <span class="pre">population(const</span> <span class="pre">Reactant&amp;,</span> <span class="pre">const</span> <span class="pre">State&amp;)</span></code>, and <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">advanceState(State&amp;,</span> <span class="pre">const</span> <span class="pre">T&amp;</span> <span class="pre">numReactions)</span> <span class="pre">const</span></code>.</p></li>
+</ul>
+<p><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classKMCSingleState.html">KMCSingleState</a> with <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classKMCSingleStateReaction.html">KMCSingleStateReaction</a>, and <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classKMCDualState.html">KMCDualState</a> with <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classKMCDualStateReaction.html">KMCDualStateReaction</a>, implement these requirements; the dual state separates species that react from species that are only produced, such as photons.</p>
+</section>
+<section id="verification">
+<h2>Verification<a class="headerlink" href="#verification" title="Link to this heading">#</a></h2>
+<p>The convergence tests in <code class="file docutils literal notranslate"><span class="pre">Exec/Convergence/KineticMonteCarlo</span></code> check the solver against known solutions.</p>
+<dl class="simple">
+<dt>C1, avalanche</dt><dd><p><span class="math notranslate nohighlight">\(X \xrightarrow{k_i} 2X\)</span> and <span class="math notranslate nohighlight">\(X \xrightarrow{k_a} \emptyset\)</span>, whose mean is <span class="math notranslate nohighlight">\(X(0)\exp\left[(k_i-k_a)t\right]\)</span> for large <span class="math notranslate nohighlight">\(X\)</span> (<a class="reference internal" href="#fig-kineticmontecarloc1"><span class="std std-numref">Fig. 20</span></a>).</p>
+</dd>
+<dt>C2, Schlögl model</dt><dd><p><span class="math notranslate nohighlight">\(B_1 + 2X \rightleftharpoons 3X\)</span>, <span class="math notranslate nohighlight">\(B_2 \rightleftharpoons X\)</span> with buffered <span class="math notranslate nohighlight">\(B_1, B_2\)</span>, which has two stable states (<a class="reference internal" href="#fig-kineticmontecarloc2"><span class="std std-numref">Fig. 21</span></a>).</p>
+</dd>
+<dt>C3, stiff two-group chemistry</dt><dd><p><span class="math notranslate nohighlight">\(e \xrightarrow{\nu_i} 2el + M^+\)</span> and <span class="math notranslate nohighlight">\(el \xrightarrow{\nu_r} e\)</span> with <span class="math notranslate nohighlight">\(\nu_r \gg \nu_i\)</span>, whose first-order moment equations are exact and are integrated for reference (<a class="reference internal" href="#fig-kineticmontecarloc3"><span class="std std-numref">Fig. 22</span></a>).
+This is the case that needs the consumption bound of the leap condition.</p>
+</dd>
+</dl>
+<figure class="align-center" id="id5">
+<span id="fig-kineticmontecarloc1"></span><a class="reference internal image-reference" href="../_images/KineticMonteCarloC1.png"><img alt="../_images/KineticMonteCarloC1.png" src="../_images/KineticMonteCarloC1.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 20 </span><span class="caption-text">Kinetic Monte Carlo against the reaction rate equation for the avalanche problem.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id6">
+<span id="fig-kineticmontecarloc2"></span><a class="reference internal image-reference" href="../_images/KineticMonteCarloC2.png"><img alt="../_images/KineticMonteCarloC2.png" src="../_images/KineticMonteCarloC2.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 21 </span><span class="caption-text">Convergence to the bi-stable states of the Schlögl model.</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id7">
+<span id="fig-kineticmontecarloc3"></span><a class="reference internal image-reference" href="../_images/KineticMonteCarloC3.png"><img alt="../_images/KineticMonteCarloC3.png" src="../_images/KineticMonteCarloC3.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 22 </span><span class="caption-text">Mean populations for the stiff two-group model, hybrid midpoint tau leaping against the moment equations.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="Ito.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Îto diffusion</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="MeshODESolver.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Mesh ODE solver</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Electrostatic solver - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Îto diffusion" href="Ito.html" /><link rel="prev" title="Convection-Diffusion-Reaction" href="CDR.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Electrostatic solver"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#fieldsolver">FieldSolver</a><ul>
+<li><a class="reference internal" href="#voltage-and-electrode-potentials">Voltage and electrode potentials</a></li>
+<li><a class="reference internal" href="#domain-boundary-conditions">Domain boundary conditions</a></li>
+<li><a class="reference internal" href="#embedded-boundary-conditions">Embedded boundary conditions</a></li>
+<li><a class="reference internal" href="#other-options">Other options</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fieldsolvergmg">FieldSolverGMG</a></li>
+<li><a class="reference internal" href="#fieldsolveramg">FieldSolverAMG</a></li>
+<li><a class="reference internal" href="#fieldsolvermg">FieldSolverMG</a></li>
+<li><a class="reference internal" href="#caveats">Caveats</a></li>
+<li><a class="reference internal" href="#example-applications">Example applications</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Electrostatic solver</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="electrostatic-solver">
+<span id="chap-electrostatics"></span><h1>Electrostatic solver<a class="headerlink" href="#electrostatic-solver" title="Link to this heading">#</a></h1>
+<p>The electrostatic solvers compute the potential <span class="math notranslate nohighlight">\(\Phi\)</span> from</p>
+<div class="math-wrapper docutils container" id="equation-poisson">
+<div class="math notranslate nohighlight" id="equation-poisson">
+<span class="eqno">(4)<a class="headerlink" href="#equation-poisson" title="Link to this equation">#</a></span>\[\nabla\cdot\left(\epsilon_r\nabla\Phi\right) = -\frac{\rho}{\epsilon_0},\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\rho\)</span> is the space charge density, <span class="math notranslate nohighlight">\(\epsilon_0\)</span> the vacuum permittivity, and <span class="math notranslate nohighlight">\(\epsilon_r(\mathbf{x})\)</span> the relative permittivity, which jumps across surfaces between the gas and dielectrics.
+The equation is solved in the gas and inside dielectrics (the solid phase); electrodes are boundaries with a given potential.
+On a gas-dielectric surface the solvers enforce Gauss’ law,</p>
+<div class="math-wrapper docutils container" id="equation-gaussbc">
+<div class="math notranslate nohighlight" id="equation-gaussbc">
+<span class="eqno">(5)<a class="headerlink" href="#equation-gaussbc" title="Link to this equation">#</a></span>\[\epsilon_1\partial_{n_1}\Phi + \epsilon_2\partial_{n_2}\Phi = \frac{\sigma}{\epsilon_0},\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{n}_1 = -\mathbf{n}_2\)</span> are the normals pointing away from the surface into each phase and <span class="math notranslate nohighlight">\(\sigma\)</span> is the surface charge density.
+The electric field is <span class="math notranslate nohighlight">\(\mathbf{E} = -\nabla\Phi\)</span>.</p>
+<p>The potential is stored at cell centers over both phases (<code class="docutils literal notranslate"><span class="pre">MFAMRCellData</span></code>, see <a class="reference internal" href="../Source/MeshData.html#chap-meshdata"><span class="std std-ref">Mesh data</span></a>).
+The discretization is the cell-centered finite-volume Helmholtz discretization in <a class="reference internal" href="../Source/LinearSolvers.html#chap-linearsolvers"><span class="std std-ref">Linear solvers</span></a>, with <span class="math notranslate nohighlight">\(\alpha=0\)</span> and <span class="math notranslate nohighlight">\(\beta=1\)</span>: face fluxes interpolated to face centroids in cut cells, least-squares stencils for the normal derivative on electrodes (<a class="reference internal" href="../Source/LinearSolvers.html#chap-linearsolverdirichletbc"><span class="std std-ref">Dirichlet</span></a>), and a least-squares jump stencil on dielectric surfaces (<a class="reference internal" href="../Source/LinearSolvers.html#chap-jumpcondition"><span class="std std-ref">Multiphase problems and jump conditions</span></a>).</p>
+<section id="fieldsolver">
+<span id="chap-fieldsolver"></span><h2>FieldSolver<a class="headerlink" href="#fieldsolver" title="Link to this heading">#</a></h2>
+<p><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classFieldSolver.html">FieldSolver</a> is the abstract interface.
+It holds the potential, the space and surface charge, the electric field and the permittivities, and it sets up the boundary conditions from the case.
+The solve itself, <code class="docutils literal notranslate"><span class="pre">solve(phi,</span> <span class="pre">rho,</span> <span class="pre">sigma,</span> <span class="pre">zerophi)</span></code>, is implemented by three subclasses that share the discretization and differ in how they solve the linear system:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#chap-fieldsolvergmg"><span class="std std-ref">FieldSolverGMG</span></a> solves it with geometric multigrid.</p></li>
+<li><p><a class="reference internal" href="#chap-fieldsolveramg"><span class="std std-ref">FieldSolverAMG</span></a> assembles it as one PETSc matrix and solves it with algebraic multigrid.</p></li>
+<li><p><a class="reference internal" href="#chap-fieldsolvermg"><span class="std std-ref">FieldSolverMG</span></a> solves with geometric multigrid and falls back to algebraic multigrid when that fails.</p></li>
+</ul>
+<p>The class is chosen with <code class="docutils literal notranslate"><span class="pre">stepper.field.type</span></code>.
+<a class="reference internal" href="../Applications/ElectrostaticsModel.html#chap-electrostaticsmodel"><span class="std std-ref">Electrostatics model</span></a> is a complete user of the solver.</p>
+<section id="voltage-and-electrode-potentials">
+<h3>Voltage and electrode potentials<a class="headerlink" href="#voltage-and-electrode-potentials" title="Link to this heading">#</a></h3>
+<p>The applied voltage <span class="math notranslate nohighlight">\(V(t)\)</span> is the top-level <code class="docutils literal notranslate"><span class="pre">voltage</span></code> function of the case (a function of time, see <a class="reference internal" href="../Cases/Functions.html#chap-casefunctions"><span class="std std-ref">Function settings</span></a>):</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"voltage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">15000.0</span><span class="w"> </span><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>Each electrode in the geometry is live or grounded, with a voltage fraction (see <a class="reference internal" href="../Source/ComputationalGeometry.html#chap-computationalgeometry"><span class="std std-ref">ComputationalGeometry</span></a>); its potential is the fraction times <span class="math notranslate nohighlight">\(V(t)\)</span> if it is live, and zero otherwise.
+In code, <code class="docutils literal notranslate"><span class="pre">setVoltage</span></code> replaces the voltage, and <code class="docutils literal notranslate"><span class="pre">setElectrodeDirichletFunction</span></code> sets an arbitrary potential <span class="math notranslate nohighlight">\(V_i(\mathbf{x},t)\)</span> on electrode <span class="math notranslate nohighlight">\(i\)</span>.</p>
+</section>
+<section id="domain-boundary-conditions">
+<span id="chap-poissondomainbc"></span><h3>Domain boundary conditions<a class="headerlink" href="#domain-boundary-conditions" title="Link to this heading">#</a></h3>
+<p>Each side of the domain takes <code class="docutils literal notranslate"><span class="pre">bc.&lt;dir&gt;.&lt;side&gt;</span></code> in the field solver block, a list whose first entry is the type:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">f]</span></code> (default <code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code>)</dt><dd><p>The potential <span class="math notranslate nohighlight">\(f\,V(t)\)</span>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[&quot;neumann&quot;,</span> <span class="pre">g]</span></code></dt><dd><p>The normal derivative <span class="math notranslate nohighlight">\(\partial_n\Phi = g\)</span> (V/m).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet_custom&quot;]</span></code>, <code class="docutils literal notranslate"><span class="pre">[&quot;neumann_custom&quot;]</span></code></dt><dd><p>The potential or normal derivative given by a function <span class="math notranslate nohighlight">\(h(\mathbf{x},t)\)</span> set in code with <code class="docutils literal notranslate"><span class="pre">setDomainSideBcFunction</span></code>, used as is.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[&quot;file&quot;,</span> <span class="pre">type,</span> <span class="pre">path,</span> <span class="pre">arg,</span> <span class="pre">f]</span></code></dt><dd><p>Values read from a file, where <code class="docutils literal notranslate"><span class="pre">type</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;dirichlet&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;neumann&quot;</span></code>.
+In 2D, <code class="docutils literal notranslate"><span class="pre">path</span></code> is a two-column ASCII file of the value along the side, and <code class="docutils literal notranslate"><span class="pre">arg</span></code> the number of points of the lookup table it is resampled to.
+In 3D, <code class="docutils literal notranslate"><span class="pre">path</span></code> is a PLY or VTK surface mesh with a per-vertex scalar named <code class="docutils literal notranslate"><span class="pre">arg</span></code>; the value at a boundary point is interpolated, with barycentric weights, on the closest mesh triangle.
+The mesh needs to cover the side but need not coincide with it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[&quot;file_radial&quot;,</span> <span class="pre">type,</span> <span class="pre">path,</span> <span class="pre">points,</span> <span class="pre">f]</span></code></dt><dd><p>A two-column ASCII file of the value against the distance <span class="math notranslate nohighlight">\(r\)</span> from the axis through the side’s normal (e.g. <span class="math notranslate nohighlight">\(r=\sqrt{x^2+y^2}\)</span> on a z-side), resampled to <code class="docutils literal notranslate"><span class="pre">points</span></code> points.</p>
+</dd>
+</dl>
+<p>Dirichlet values are multiplied by <span class="math notranslate nohighlight">\(V(t)\)</span> and by <code class="docutils literal notranslate"><span class="pre">f</span></code>; Neumann values by <code class="docutils literal notranslate"><span class="pre">f</span></code> only.
+For <code class="docutils literal notranslate"><span class="pre">dirichlet</span></code> and <code class="docutils literal notranslate"><span class="pre">neumann</span></code>, a function set with <code class="docutils literal notranslate"><span class="pre">setDomainSideBcFunction</span></code> (one by default) also multiplies the value, which lets code shape a side’s potential without changing the case.
+The domain conditions are not used on the axis in RZ.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FieldSolverGMG"</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"bc.y.lo"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"dirichlet"</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
+</span><span data-line="4"><span class="w">  </span><span class="nt">"bc.y.hi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"dirichlet"</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span>
+</span><span data-line="5"><span class="w">  </span><span class="nt">"bc.x.lo"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"neumann"</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
+</span><span data-line="6"><span class="w">  </span><span class="nt">"bc.x.hi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"neumann"</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span>
+</span><span data-line="7"><span class="p">}</span>
+</span></pre></div>
+</div>
+</section>
+<section id="embedded-boundary-conditions">
+<span id="chap-poissondielectricbc"></span><span id="chap-poissonebbc"></span><h3>Embedded boundary conditions<a class="headerlink" href="#embedded-boundary-conditions" title="Link to this heading">#</a></h3>
+<p>Electrodes are Dirichlet boundaries with the potentials above.
+On dielectric surfaces the jump condition <a class="reference internal" href="#equation-gaussbc">Eq. 5</a> couples the two phases; <code class="docutils literal notranslate"><span class="pre">jump_bc</span></code> selects its form:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">natural</span></code> (default): <span class="math notranslate nohighlight">\(\sigma\)</span> is given (by the surface charge solver of the time stepper) and sets the jump in the displacement field.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">saturation_charge</span></code>: the normal derivative on the gas side is zero, and <span class="math notranslate nohighlight">\(\sigma\)</span> is whatever makes it so.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only gas-dielectric surfaces are resolved.
+There is one solid phase, so two dielectrics in contact have no surface between them: each cell takes the permittivity of the dielectric that contains it, and the code warns when two dielectrics with different permittivities may touch.</p>
+</div>
+</section>
+<section id="other-options">
+<h3>Other options<a class="headerlink" href="#other-options" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">kappa_source</span></code> (default <code class="docutils literal notranslate"><span class="pre">true</span></code>) multiplies <span class="math notranslate nohighlight">\(\rho\)</span> by the volume fraction before the solve, which the volume-weighted operator expects. Set it to false only if the caller passes volume-weighted charge.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code> selects among <code class="docutils literal notranslate"><span class="pre">phi</span></code>, <code class="docutils literal notranslate"><span class="pre">rho</span></code>, <code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">Esol</span></code> (the field in the dielectrics), <code class="docutils literal notranslate"><span class="pre">perm</span></code> and <code class="docutils literal notranslate"><span class="pre">sigma</span></code>; the default is <code class="docutils literal notranslate"><span class="pre">[&quot;phi&quot;,</span> <span class="pre">&quot;rho&quot;,</span> <span class="pre">&quot;E&quot;]</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fill_electrode_potential</span></code> writes the electrode potential into cells inside electrodes, for plots only.</p></li>
+</ul>
+<p>The options of each class, with defaults and which can be changed while running (see <a class="reference internal" href="../Cases/CaseFile.html#chap-runtimeconfig"><span class="std std-ref">Changing settings while running</span></a>), are in <a class="reference internal" href="../Reference/Solvers.html#chap-referencefieldsolvergmg"><span class="std std-ref">FieldSolverGMG</span></a> and <a class="reference internal" href="../Reference/Solvers.html#chap-referencefieldsolvermg"><span class="std std-ref">FieldSolverMG</span></a>.</p>
+</section>
+</section>
+<section id="fieldsolvergmg">
+<span id="chap-fieldsolvergmg"></span><h2>FieldSolverGMG<a class="headerlink" href="#fieldsolvergmg" title="Link to this heading">#</a></h2>
+<p><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classFieldSolverGMG.html">FieldSolverGMG</a> solves <a class="reference internal" href="#equation-poisson">Eq. 4</a> with the AMR geometric multigrid solver (<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classMFHelmholtzOp.html">MFHelmholtzOp</a> in <a class="reference internal" href="../Source/LinearSolvers.html#chap-linearsolvers"><span class="std std-ref">Linear solvers</span></a>), optionally as a preconditioner of a Krylov solver (<code class="docutils literal notranslate"><span class="pre">solver</span></code>, <code class="docutils literal notranslate"><span class="pre">krylov_*</span></code>).
+By default it runs BiCGStab preconditioned by multigrid, falls back to GMRES (<code class="docutils literal notranslate"><span class="pre">&quot;solver&quot;:</span> <span class="pre">[&quot;bicgstab&quot;,</span> <span class="pre">&quot;gmres&quot;]</span></code>), smooths with red-black Gauss-Seidel, and stops at a relative residual of <span class="math notranslate nohighlight">\(10^{-10}\)</span>.
+<code class="docutils literal notranslate"><span class="pre">gmg_bc_order</span></code>/<code class="docutils literal notranslate"><span class="pre">gmg_bc_weight</span></code> and <code class="docutils literal notranslate"><span class="pre">gmg_jump_order</span></code>/<code class="docutils literal notranslate"><span class="pre">gmg_jump_weight</span></code> are the order and least-squares weight of the stencils on electrodes and dielectric surfaces.
+The <code class="docutils literal notranslate"><span class="pre">gmg_*</span></code> options (smoother, cycle, bottom solver, exit criteria, coarse-level stencil order) are described in <a class="reference internal" href="../Source/LinearSolvers.html#chap-multigridtuning"><span class="std std-ref">Options</span></a>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FieldSolverGMG"</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"jump_bc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"natural"</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">    </span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"gmg"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gmres"</span><span class="p">],</span>
+</span><span data-line="6"><span class="w">    </span><span class="nt">"gmg_exit_tol"</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-8</span>
+</span><span data-line="7"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="8"><span class="p">}</span>
+</span></pre></div>
+</div>
+</section>
+<section id="fieldsolveramg">
+<span id="chap-fieldsolveramg"></span><h2>FieldSolverAMG<a class="headerlink" href="#fieldsolveramg" title="Link to this heading">#</a></h2>
+<p><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classFieldSolverAMG.html">FieldSolverAMG</a> assembles the same discretization as one PETSc matrix over all levels and both phases, and solves it with a PETSc Krylov solver preconditioned by algebraic multigrid (GAMG by default).
+It exists only in builds with <code class="docutils literal notranslate"><span class="pre">USE_PETSC</span> <span class="pre">=</span> <span class="pre">TRUE</span></code> (see <a class="reference internal" href="../GettingStarted/Installation.html#chap-installation"><span class="std std-ref">Installation</span></a>); the PETSc example in <a class="reference internal" href="../Examples/Electrostatics.html#chap-exampleselectrostatics"><span class="std std-ref">Electrostatics</span></a> uses it.</p>
+<p>Algebraic multigrid builds its coarse levels from the matrix, so it does not depend on how the geometry coarsens.
+It is the choice for geometries with features smaller than the coarse multigrid cells, where geometric multigrid converges slowly or not at all.
+Its setup (the matrix and the AMG hierarchy, once per regrid) is more expensive, and on simple geometries <code class="docutils literal notranslate"><span class="pre">FieldSolverGMG</span></code> is faster.
+With the same stencil order and weight (<code class="docutils literal notranslate"><span class="pre">eb_order</span></code>, <code class="docutils literal notranslate"><span class="pre">eb_weight</span></code>, used on both electrodes and dielectric surfaces), the two solvers agree to the solver tolerance.</p>
+<p>The rows of the matrix are volume-weighted so that finer levels are not scaled up relative to coarser ones; the tolerances apply to this weighted system.
+With <code class="docutils literal notranslate"><span class="pre">&quot;jump_bc&quot;:</span> <span class="pre">&quot;saturation_charge&quot;</span></code>, no gas row depends on a dielectric row, and an AMG hierarchy over the whole matrix does not converge; the solver then uses a PETSc field split with one field per phase (gas, then dielectric), each preconditioned by <code class="docutils literal notranslate"><span class="pre">pc_type</span></code>.</p>
+<p>The PETSc options (<code class="docutils literal notranslate"><span class="pre">ksp_type</span></code>, <code class="docutils literal notranslate"><span class="pre">ksp_rtol</span></code>, <code class="docutils literal notranslate"><span class="pre">pc_type</span></code>, <code class="docutils literal notranslate"><span class="pre">amg_smoother_*</span></code>, <code class="docutils literal notranslate"><span class="pre">gamg_threshold</span></code>, <code class="docutils literal notranslate"><span class="pre">gamg_aggressive_coarsening</span></code>, <code class="docutils literal notranslate"><span class="pre">petsc_verbosity</span></code>, …) are those of <code class="docutils literal notranslate"><span class="pre">FieldSolverMG</span></code>, listed in <a class="reference internal" href="../Reference/Solvers.html#chap-referencefieldsolvermg"><span class="std std-ref">FieldSolverMG</span></a>.
+A <code class="docutils literal notranslate"><span class="pre">gamg_threshold</span></code> of 0.01–0.02 keeps GAMG from aggregating across the weak couplings of small cut cells and refinement boundaries.
+Any other PETSc option can be given with the prefix <code class="docutils literal notranslate"><span class="pre">fieldsolveramg_</span></code> in the <code class="docutils literal notranslate"><span class="pre">PETSC_OPTIONS</span></code> environment variable, where it takes precedence over the case, e.g.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nv">PETSC_OPTIONS</span><span class="o">=</span><span class="s2">"-fieldsolveramg_pc_gamg_agg_nsmooths 1"</span><span class="w"> </span>mpirun<span class="w"> </span>-x<span class="w"> </span>PETSC_OPTIONS<span class="w"> </span>-np<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="k">$(</span>discharge<span class="w"> </span>binary<span class="w"> </span><span class="k">case</span>.json<span class="k">)</span><span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json
+</span></pre></div>
+</div>
+<p>The split fields take the prefixes <code class="docutils literal notranslate"><span class="pre">-fieldsolveramg_fieldsplit_gas_</span></code> and <code class="docutils literal notranslate"><span class="pre">-fieldsolveramg_fieldsplit_solid_</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<ul class="simple">
+<li><p>Periodic domains are not supported.</p></li>
+<li><p>A multi-valued cell (where a feature thinner than the cell, such as a thin plate, gives a cell more than one fluid piece) cannot be a matrix row, and <code class="docutils literal notranslate"><span class="pre">FieldSolverAMG</span></code> aborts if one is not covered by a finer grid. Refining the geometry, e.g. with <code class="docutils literal notranslate"><span class="pre">driver.refine_electrodes</span></code>, removes them.</p></li>
+<li><p>With the saturation charge condition, the solve can converge slowly on complex geometries.</p></li>
+</ul>
+</div>
+</section>
+<section id="fieldsolvermg">
+<span id="chap-fieldsolvermg"></span><h2>FieldSolverMG<a class="headerlink" href="#fieldsolvermg" title="Link to this heading">#</a></h2>
+<p><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classFieldSolverMG.html">FieldSolverMG</a> holds a <code class="docutils literal notranslate"><span class="pre">FieldSolverGMG</span></code> and, in PETSc builds, a <code class="docutils literal notranslate"><span class="pre">FieldSolverAMG</span></code>, which share its data and read their options from the one field solver block.
+Each solve runs the geometric multigrid solver chain first (<code class="docutils literal notranslate"><span class="pre">gmg_solver</span></code>, by default BiCGStab preconditioned by multigrid, with GMRES as its fallback).
+If it does not converge, the potential is reset to the initial guess and the solve is repeated with algebraic multigrid, which is set up the first time it is needed after a regrid.
+After a fallback, the following solves go straight to algebraic multigrid, and geometric multigrid is tried again every <code class="docutils literal notranslate"><span class="pre">amg_retry_interval</span></code> solves.
+The switches are written to the <code class="docutils literal notranslate"><span class="pre">pout</span></code> files.
+Without PETSc, or with <code class="docutils literal notranslate"><span class="pre">&quot;amg_fallback&quot;:</span> <span class="pre">false</span></code>, it solves with geometric multigrid only.</p>
+<p><code class="docutils literal notranslate"><span class="pre">bc_order</span></code> and <code class="docutils literal notranslate"><span class="pre">bc_weight</span></code> set the stencils on electrodes and dielectric surfaces for both solvers.
+The geometric multigrid options are those of <code class="docutils literal notranslate"><span class="pre">FieldSolverGMG</span></code> with <code class="docutils literal notranslate"><span class="pre">solver</span></code> and <code class="docutils literal notranslate"><span class="pre">krylov_*</span></code> renamed <code class="docutils literal notranslate"><span class="pre">gmg_solver</span></code> and <code class="docutils literal notranslate"><span class="pre">gmg_krylov_*</span></code>; the remaining options are the PETSc options above.
+The defaults favor robustness: second-order stencils, the <code class="docutils literal notranslate"><span class="pre">[&quot;red_black&quot;]</span></code> smoother, a relative tolerance of <span class="math notranslate nohighlight">\(10^{-10}\)</span> (<code class="docutils literal notranslate"><span class="pre">gmg_exit_tol</span></code>), and first-order stencils on coarsened multigrid levels (<code class="docutils literal notranslate"><span class="pre">gmg_reduce_order</span></code>).
+The fallback is skipped when algebraic multigrid does not support the problem: in periodic domains, and when <code class="docutils literal notranslate"><span class="pre">bc_order</span></code> exceeds <code class="docutils literal notranslate"><span class="pre">mesh.mg_interp_radius</span></code>.</p>
+</section>
+<section id="caveats">
+<h2>Caveats<a class="headerlink" href="#caveats" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A cut cell where no least-squares fit is accepted (see <a class="reference internal" href="../Source/LinearSolvers.html#chap-linearsolverdirichletbc"><span class="std std-ref">Dirichlet</span></a>) has no flux through its EB face, and its potential is set by its other faces. With <code class="docutils literal notranslate"><span class="pre">&quot;jump_bc&quot;:</span> <span class="pre">&quot;saturation_charge&quot;</span></code>, a surface cell without a gas-side stencil gets a zero normal derivative on both sides, and hence no surface charge.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A dielectric surface that lies exactly in a grid face is not recognized as a dielectric surface.
+The cut cells that such a surface gives the gas and the dielectric are the two cells on either side of the face, rather than one cell that is cut in both phases, and the solvers find dielectric surfaces from cells that are cut in both phases.
+The gas-side cell is then treated as an electrode boundary.
+This holds for all geometry generators: the polyhedral generator counts a grid node exactly on the surface as solid in both phases, so both cells see the surface in the face they share.
+Moving the dielectric by a small amount, well above round-off, avoids it.</p>
+</div>
+</section>
+<section id="example-applications">
+<h2>Example applications<a class="headerlink" href="#example-applications" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../Applications/ElectrostaticsModel.html#chap-electrostaticsmodel"><span class="std std-ref">Electrostatics model</span></a>.</p></li>
+<li><p><a class="reference internal" href="../Applications/CdrPlasmaModel.html#chap-cdrplasmamodel"><span class="std std-ref">CDR plasma model</span></a>.</p></li>
+</ul>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="CDR.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Convection-Diffusion-Reaction</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="Ito.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Îto diffusion</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

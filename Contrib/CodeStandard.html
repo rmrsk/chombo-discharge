@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Code standard - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Code testing" href="Testing.html" /><link rel="prev" title="Contributions" href="Contributions.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Code standard"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Contributions.html">Contributions</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#language-and-namespace">Language and namespace</a></li>
+<li><a class="reference internal" href="#files">Files</a></li>
+<li><a class="reference internal" href="#names">Names</a></li>
+<li><a class="reference internal" href="#options-and-registration">Options and registration</a></li>
+<li><a class="reference internal" href="#formatting">Formatting</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Code standard</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="code-standard">
+<span id="chap-codestandard"></span><h1>Code standard<a class="headerlink" href="#code-standard" title="Link to this heading">#</a></h1>
+<p>New code in <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> follows the conventions below.
+The tools that enforce them (<code class="docutils literal notranslate"><span class="pre">clang-format</span></code>, <code class="docutils literal notranslate"><span class="pre">reuse</span></code>, <code class="docutils literal notranslate"><span class="pre">codespell</span></code>, Doxygen with warnings as errors) are described in <a class="reference internal" href="Contributions.html#chap-contributions"><span class="std std-ref">Contributions</span></a>.</p>
+<section id="language-and-namespace">
+<h2>Language and namespace<a class="headerlink" href="#language-and-namespace" title="Link to this heading">#</a></h2>
+<p>The code is C++17.
+All code lives in the <code class="docutils literal notranslate"><span class="pre">ChomboDischarge</span></code> namespace, which is opened by including <code class="file docutils literal notranslate"><span class="pre">CD_NamespaceHeader.H</span></code> after every other include, and closed by including <code class="file docutils literal notranslate"><span class="pre">CD_NamespaceFooter.H</span></code> at the end of the file.
+Physics modules add a namespace of their own inside it, such as <code class="docutils literal notranslate"><span class="pre">Physics::CdrPlasma</span></code>.</p>
+</section>
+<section id="files">
+<h2>Files<a class="headerlink" href="#files" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>One class per file, named after the class with the prefix <code class="docutils literal notranslate"><span class="pre">CD_</span></code>: <code class="file docutils literal notranslate"><span class="pre">CD_MyClass.H</span></code> and <code class="file docutils literal notranslate"><span class="pre">CD_MyClass.cpp</span></code>.</p></li>
+<li><p>Template and inline definitions go in <code class="file docutils literal notranslate"><span class="pre">CD_MyClassImplem.H</span></code>, included at the end of the header.</p></li>
+<li><p>Header guards are the file name in upper case, with the dot replaced by an underscore: <code class="docutils literal notranslate"><span class="pre">CD_MYCLASS_H</span></code>.</p></li>
+<li><p>Includes use angle brackets, grouped under the labels <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">Std</span> <span class="pre">includes</span></code>, <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">Chombo</span> <span class="pre">includes</span></code> and <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">Our</span> <span class="pre">includes</span></code>, in that order; a label without entries is left out.</p></li>
+<li><p>Every file starts with the SPDX block, followed by a <code class="docutils literal notranslate"><span class="pre">/**</span></code> Doxygen block with <code class="docutils literal notranslate"><span class="pre">&#64;file</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;brief</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;author</span></code>.</p></li>
+</ul>
+<p>A complete header reads</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="cm">/*</span>
+</span><span data-line="2"><span class="cm"> * SPDX-FileCopyrightText: 2021-2026 SINTEF Energy Research</span>
+</span><span data-line="3"><span class="cm"> *</span>
+</span><span data-line="4"><span class="cm"> * SPDX-License-Identifier: GPL-3.0-or-later</span>
+</span><span data-line="5"><span class="cm"> */</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="cm">/**</span>
+</span><span data-line="8"><span class="cm"> * @file   CD_MyClass.H</span>
+</span><span data-line="9"><span class="cm"> * @brief  Declaration of MyClass.</span>
+</span><span data-line="10"><span class="cm"> * @author Author name</span>
+</span><span data-line="11"><span class="cm"> */</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="cp">#ifndef CD_MYCLASS_H</span>
+</span><span data-line="14"><span class="cp">#define CD_MYCLASS_H</span>
+</span><span data-line="15">
+</span><span data-line="16"><span class="c1">// Std includes</span>
+</span><span data-line="17"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+</span><span data-line="18">
+</span><span data-line="19"><span class="c1">// Chombo includes</span>
+</span><span data-line="20"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;LevelData.H&gt;</span>
+</span><span data-line="21">
+</span><span data-line="22"><span class="c1">// Our includes</span>
+</span><span data-line="23"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;CD_EBAMRData.H&gt;</span>
+</span><span data-line="24"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;CD_NamespaceHeader.H&gt;</span>
+</span><span data-line="25">
+</span><span data-line="26"><span class="cm">/**</span>
+</span><span data-line="27"><span class="cm"> * @brief What the class does.</span>
+</span><span data-line="28"><span class="cm"> */</span>
+</span><span data-line="29"><span class="k">class</span><span class="w"> </span><span class="nc">MyClass</span>
+</span><span data-line="30"><span class="p">{</span>
+</span><span data-line="31"><span class="k">public</span><span class="o">:</span>
+</span><span data-line="32"><span class="w">  </span><span class="cm">/**</span>
+</span><span data-line="33"><span class="cm">   * @brief Compute something on a level.</span>
+</span><span data-line="34"><span class="cm">   * @param[in] a_level Grid level.</span>
+</span><span data-line="35"><span class="cm">   * @return The result.</span>
+</span><span data-line="36"><span class="cm">   */</span>
+</span><span data-line="37"><span class="w">  </span><span class="n">Real</span>
+</span><span data-line="38"><span class="w">  </span><span class="n">compute</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a_level</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</span><span data-line="39">
+</span><span data-line="40"><span class="k">protected</span><span class="o">:</span>
+</span><span data-line="41"><span class="w">  </span><span class="cm">/**</span>
+</span><span data-line="42"><span class="cm">   * @brief Number of things.</span>
+</span><span data-line="43"><span class="cm">   */</span>
+</span><span data-line="44"><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">m_numThings</span><span class="p">;</span>
+</span><span data-line="45"><span class="p">};</span>
+</span><span data-line="46">
+</span><span data-line="47"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;CD_NamespaceFooter.H&gt;</span>
+</span><span data-line="48">
+</span><span data-line="49"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;CD_MyClassImplem.H&gt;</span>
+</span><span data-line="50">
+</span><span data-line="51"><span class="cp">#endif</span>
+</span></pre></div>
+</div>
+<p>Every function has at least a <code class="docutils literal notranslate"><span class="pre">&#64;brief</span></code>, every parameter a <code class="docutils literal notranslate"><span class="pre">&#64;param</span></code> with its direction (<code class="docutils literal notranslate"><span class="pre">[in]</span></code>, <code class="docutils literal notranslate"><span class="pre">[out]</span></code> or <code class="docutils literal notranslate"><span class="pre">[in,out]</span></code>), and every non-void function a <code class="docutils literal notranslate"><span class="pre">&#64;return</span></code>.</p>
+</section>
+<section id="names">
+<h2>Names<a class="headerlink" href="#names" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Classes, structs and namespaces are <code class="docutils literal notranslate"><span class="pre">PascalCase</span></code>: <code class="docutils literal notranslate"><span class="pre">MyClass</span></code>.</p></li>
+<li><p>Functions are <code class="docutils literal notranslate"><span class="pre">camelCase</span></code>: <code class="docutils literal notranslate"><span class="pre">MyClass::computeFlux</span></code>.</p></li>
+<li><p>Function arguments start with <code class="docutils literal notranslate"><span class="pre">a_</span></code>, class members with <code class="docutils literal notranslate"><span class="pre">m_</span></code> and static members with <code class="docutils literal notranslate"><span class="pre">s_</span></code>: <code class="docutils literal notranslate"><span class="pre">a_level</span></code>, <code class="docutils literal notranslate"><span class="pre">m_amr</span></code>, <code class="docutils literal notranslate"><span class="pre">s_defaultOrder</span></code>.</p></li>
+<li><p>Local variables are <code class="docutils literal notranslate"><span class="pre">camelCase</span></code>.</p></li>
+</ul>
+</section>
+<section id="options-and-registration">
+<h2>Options and registration<a class="headerlink" href="#options-and-registration" title="Link to this heading">#</a></h2>
+<p>A class that reads settings declares them in an options table (see <a class="reference internal" href="../Library/Options.html#chap-libraryoptions"><span class="std std-ref">Options and cases</span></a>).
+The table is named by the class, which cases use as the <code class="docutils literal notranslate"><span class="pre">type</span></code> of its block.
+Option keys are lower case, with words separated by underscores, and options that belong together may be grouped with dots, as <code class="docutils literal notranslate"><span class="pre">bc.x.lo</span></code>.
+Every option has a description, and a default unless a case must give it; numbers have bounds and units where they apply, and options that may change while running are marked <code class="docutils literal notranslate"><span class="pre">runtime()</span></code>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MyStepper"</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"cfl"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">  </span><span class="nt">"bc.x.lo"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"dirichlet"</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">]</span>
+</span><span data-line="5"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>A class becomes available to cases when it is added to the registry of its role, for example <code class="docutils literal notranslate"><span class="pre">TimeStepper::registry().add&lt;MyStepper&gt;()</span></code>, before <code class="docutils literal notranslate"><span class="pre">ChomboDischarge::initialize</span></code> is called.
+A physics module does this for all of its classes in its <code class="docutils literal notranslate"><span class="pre">registerClasses()</span></code> function; a custom binary does it in its <code class="file docutils literal notranslate"><span class="pre">main.cpp</span></code> (see <a class="reference internal" href="../Cases/Running.html#chap-custombinary"><span class="std std-ref">Custom binaries</span></a>).</p>
+</section>
+<section id="formatting">
+<h2>Formatting<a class="headerlink" href="#formatting" title="Link to this heading">#</a></h2>
+<p>The code is formatted with <code class="docutils literal notranslate"><span class="pre">clang-format</span></code>, using <code class="file docutils literal notranslate"><span class="pre">.clang-format</span></code> at the repository root.
+Run it through the pre-commit hook, which pins the version:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">pre-commit<span class="w"> </span>run<span class="w"> </span>clang-format<span class="w"> </span>--all-files
+</span></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">clang-format</span></code> does not insert blank lines.
+By convention, a loop has a blank line before and after it, except next to the brace that closes its enclosing block.
+Loops over the boxes of a grid are OpenMP loops over the box index with <code class="docutils literal notranslate"><span class="pre">schedule(runtime)</span></code>, and accumulate across boxes with a <code class="docutils literal notranslate"><span class="pre">reduction</span></code> clause.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="Contributions.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Contributions</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="Testing.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Code testing</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mesh data - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Driver" href="Driver.html" /><link rel="prev" title="Chombo-3 basics" href="ChomboBasics.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Mesh data"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#allocating-mesh-data">Allocating mesh data</a></li>
+<li><a class="reference internal" href="#iterating-over-the-amr-hierarchy">Iterating over the AMR hierarchy</a></li>
+<li><a class="reference internal" href="#iterating-over-cells">Iterating over cells</a></li>
+<li><a class="reference internal" href="#coarsening-data">Coarsening data</a></li>
+<li><a class="reference internal" href="#filling-ghost-cells">Filling ghost cells</a></li>
+<li><a class="reference internal" href="#interpolating-from-the-coarse-grid">Interpolating from the coarse grid</a></li>
+<li><a class="reference internal" href="#computing-gradients">Computing gradients</a></li>
+<li><a class="reference internal" href="#copying-data">Copying data</a></li>
+<li><a class="reference internal" href="#dataops">DataOps</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Mesh data</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="mesh-data">
+<span id="chap-meshdata"></span><h1>Mesh data<a class="headerlink" href="#mesh-data" title="Link to this heading">#</a></h1>
+<p>Mesh data on an AMR hierarchy is held in <code class="docutils literal notranslate"><span class="pre">EBAMRData&lt;T&gt;</span></code>, which holds a <code class="docutils literal notranslate"><span class="pre">T</span></code> on every box of every level, together with the name of the <a class="reference internal" href="Realm.html#chap-realm"><span class="std std-ref">Realm</span></a> it is defined on.
+Internally it is a <code class="docutils literal notranslate"><span class="pre">Vector&lt;RefCountedPtr&lt;LevelData&lt;T&gt;&gt;&gt;</span></code>, indexed by level from the coarsest one (see <a class="reference internal" href="ChomboBasics.html#chap-basics"><span class="std std-ref">Chombo-3 basics</span></a> for <code class="docutils literal notranslate"><span class="pre">LevelData</span></code>), and indexing an <code class="docutils literal notranslate"><span class="pre">EBAMRData</span></code> with a level gives that level’s <code class="docutils literal notranslate"><span class="pre">LevelData</span></code>.
+<a class="reference internal" href="#fig-ebamrdata"><span class="std std-numref">Fig. 38</span></a> sketches the layout on two levels.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Here is the <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classEBAMRData.html">EBAMRData C++ API</a>.</p>
+</div>
+<figure class="align-center" id="id1">
+<span id="fig-ebamrdata"></span><a class="reference internal image-reference" href="../_images/PatchBasedAMR.png"><img alt="../_images/PatchBasedAMR.png" src="../_images/PatchBasedAMR.png" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 38 </span><span class="caption-text">Cartesian patch-based refinement showing two grid levels.
+The finer level consists of two patches (red and blue zones), and these zones each have a ghost cell layer 2 cells wide.
+The data lies on top of a coarse-grid data, i.e., data simultaneously exists on both the fine and the coarse levels.
+This data type is encapsulated by <code class="docutils literal notranslate"><span class="pre">EBAMRData&lt;T&gt;</span></code>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Data on a coarser level also exists under the finer levels, where it is normally the coarsened finer data.
+The commonly used specializations are</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">typedef</span><span class="w"> </span><span class="n">EBAMRData</span><span class="o">&lt;</span><span class="n">EBCellFAB</span><span class="o">&gt;</span><span class="w">       </span><span class="n">EBAMRCellData</span><span class="p">;</span><span class="w"> </span><span class="c1">// Cell-centered data on one phase</span>
+</span><span data-line="2"><span class="k">typedef</span><span class="w"> </span><span class="n">EBAMRData</span><span class="o">&lt;</span><span class="n">EBFluxFAB</span><span class="o">&gt;</span><span class="w">       </span><span class="n">EBAMRFluxData</span><span class="p">;</span><span class="w"> </span><span class="c1">// Face-centered data, all directions</span>
+</span><span data-line="3"><span class="k">typedef</span><span class="w"> </span><span class="n">EBAMRData</span><span class="o">&lt;</span><span class="n">EBFaceFAB</span><span class="o">&gt;</span><span class="w">       </span><span class="n">EBAMRFaceData</span><span class="p">;</span><span class="w"> </span><span class="c1">// Face-centered data, one direction</span>
+</span><span data-line="4"><span class="k">typedef</span><span class="w"> </span><span class="n">EBAMRData</span><span class="o">&lt;</span><span class="n">BaseIVFAB</span><span class="o">&lt;</span><span class="n">Real</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">EBAMRIVData</span><span class="p">;</span><span class="w">   </span><span class="c1">// Data on the EB centroids of the cut cells</span>
+</span><span data-line="5"><span class="k">typedef</span><span class="w"> </span><span class="n">EBAMRData</span><span class="o">&lt;</span><span class="n">DomainFluxIFFAB</span><span class="o">&gt;</span><span class="w"> </span><span class="n">EBAMRIFData</span><span class="p">;</span><span class="w">   </span><span class="c1">// Fluxes on the domain faces of the cut cells</span>
+</span><span data-line="6"><span class="k">typedef</span><span class="w"> </span><span class="n">EBAMRData</span><span class="o">&lt;</span><span class="n">BaseFab</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;&gt;</span><span class="w">   </span><span class="n">EBAMRBool</span><span class="p">;</span><span class="w">     </span><span class="c1">// A bool in every cell</span>
+</span><span data-line="7"><span class="k">typedef</span><span class="w"> </span><span class="n">EBAMRData</span><span class="o">&lt;</span><span class="n">FArrayBox</span><span class="o">&gt;</span><span class="w">       </span><span class="n">EBAMRFAB</span><span class="p">;</span><span class="w">      </span><span class="c1">// Regular-grid data</span>
+</span><span data-line="8">
+</span><span data-line="9"><span class="k">typedef</span><span class="w"> </span><span class="n">EBAMRData</span><span class="o">&lt;</span><span class="n">MFCellFAB</span><span class="o">&gt;</span><span class="w">       </span><span class="n">MFAMRCellData</span><span class="p">;</span><span class="w"> </span><span class="c1">// Cell-centered data on both phases</span>
+</span><span data-line="10"><span class="k">typedef</span><span class="w"> </span><span class="n">EBAMRData</span><span class="o">&lt;</span><span class="n">MFFluxFAB</span><span class="o">&gt;</span><span class="w">       </span><span class="n">MFAMRFluxData</span><span class="p">;</span><span class="w"> </span><span class="c1">// Face-centered data on both phases</span>
+</span><span data-line="11"><span class="k">typedef</span><span class="w"> </span><span class="n">EBAMRData</span><span class="o">&lt;</span><span class="n">MFBaseIVFAB</span><span class="o">&gt;</span><span class="w">     </span><span class="n">MFAMRIVData</span><span class="p">;</span><span class="w">   </span><span class="c1">// EB-centroid data on both phases</span>
+</span></pre></div>
+</div>
+<section id="allocating-mesh-data">
+<h2>Allocating mesh data<a class="headerlink" href="#allocating-mesh-data" title="Link to this heading">#</a></h2>
+<p>Mesh data is allocated through <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a>, on a realm and, for single-phase data, a phase:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">numComps</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span data-line="2"><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">numGhosts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="n">EBAMRCellData</span><span class="w"> </span><span class="n">data</span><span class="p">;</span>
+</span><span data-line="5">
+</span><span data-line="6"><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">allocate</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">m_realm</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="o">::</span><span class="n">gas</span><span class="p">,</span><span class="w"> </span><span class="n">numComps</span><span class="p">);</span><span class="w">            </span><span class="c1">// mesh.num_ghost ghost cells</span>
+</span><span data-line="7"><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">allocate</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">m_realm</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="o">::</span><span class="n">gas</span><span class="p">,</span><span class="w"> </span><span class="n">numComps</span><span class="p">,</span><span class="w"> </span><span class="n">numGhosts</span><span class="p">);</span><span class="w"> </span><span class="c1">// three ghost cells</span>
+</span></pre></div>
+</div>
+<p>Short-lived data should be fetched from the scratch pool instead, see the temporaries section of <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a>.</p>
+</section>
+<section id="iterating-over-the-amr-hierarchy">
+<span id="chap-meshiteration"></span><h2>Iterating over the AMR hierarchy<a class="headerlink" href="#iterating-over-the-amr-hierarchy" title="Link to this heading">#</a></h2>
+<p>Data is visited level by level, and on each level box by box.
+Loops over the boxes are OpenMP loops over the boxes that the rank owns:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">lvl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">lvl</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">getFinestLevel</span><span class="p">();</span><span class="w"> </span><span class="n">lvl</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">DisjointBoxLayout</span><span class="o">&amp;</span><span class="w"> </span><span class="n">dbl</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">getGrids</span><span class="p">(</span><span class="n">m_realm</span><span class="p">)[</span><span class="n">lvl</span><span class="p">];</span>
+</span><span data-line="3"><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">EBISLayout</span><span class="o">&amp;</span><span class="w">        </span><span class="n">ebisl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">getEBISLayout</span><span class="p">(</span><span class="n">m_realm</span><span class="p">,</span><span class="w"> </span><span class="n">m_phase</span><span class="p">)[</span><span class="n">lvl</span><span class="p">];</span>
+</span><span data-line="4"><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">DataIterator</span><span class="o">&amp;</span><span class="w">      </span><span class="n">dit</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">dbl</span><span class="p">.</span><span class="n">dataIterator</span><span class="p">();</span>
+</span><span data-line="5"><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w">                </span><span class="n">nbox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dit</span><span class="p">.</span><span class="n">size</span><span class="p">();</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="cp">#pragma omp parallel for schedule(runtime)</span>
+</span><span data-line="8"><span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">mybox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">mybox</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">nbox</span><span class="p">;</span><span class="w"> </span><span class="n">mybox</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="9"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DataIndex</span><span class="o">&amp;</span><span class="w"> </span><span class="n">din</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dit</span><span class="p">[</span><span class="n">mybox</span><span class="p">];</span>
+</span><span data-line="10"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Box</span><span class="w">        </span><span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbl</span><span class="p">[</span><span class="n">din</span><span class="p">];</span>
+</span><span data-line="11">
+</span><span data-line="12"><span class="w">    </span><span class="n">EBCellFAB</span><span class="o">&amp;</span><span class="w">     </span><span class="n">patchData</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="p">[</span><span class="n">lvl</span><span class="p">])[</span><span class="n">din</span><span class="p">];</span>
+</span><span data-line="13"><span class="w">    </span><span class="n">BaseFab</span><span class="o">&lt;</span><span class="n">Real</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">regularData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">patchData</span><span class="p">.</span><span class="n">getSingleValuedFAB</span><span class="p">();</span>
+</span><span data-line="14">
+</span><span data-line="15"><span class="w">    </span><span class="c1">// Visit the cells of the box, see below.</span>
+</span><span data-line="16"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="17"><span class="p">}</span>
+</span></pre></div>
+</div>
+</section>
+<section id="iterating-over-cells">
+<h2>Iterating over cells<a class="headerlink" href="#iterating-over-cells" title="Link to this heading">#</a></h2>
+<p>Within a box, <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/CD__BoxLoops_8H.html">BoxLoops</a> runs a kernel over the cells of a <code class="docutils literal notranslate"><span class="pre">Box</span></code>, or over the cut cells of a <code class="docutils literal notranslate"><span class="pre">VoFIterator</span></code>:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">comp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="k">auto</span><span class="w"> </span><span class="n">regularKernel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="k">const</span><span class="w"> </span><span class="n">IntVect</span><span class="o">&amp;</span><span class="w"> </span><span class="n">iv</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="4"><span class="w">  </span><span class="n">regularData</span><span class="p">(</span><span class="n">iv</span><span class="p">,</span><span class="w"> </span><span class="n">comp</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+</span><span data-line="5"><span class="p">};</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="k">auto</span><span class="w"> </span><span class="n">irregularKernel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="k">const</span><span class="w"> </span><span class="n">VolIndex</span><span class="o">&amp;</span><span class="w"> </span><span class="n">vof</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="8"><span class="w">  </span><span class="n">patchData</span><span class="p">(</span><span class="n">vof</span><span class="p">,</span><span class="w"> </span><span class="n">comp</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+</span><span data-line="9"><span class="p">};</span>
+</span><span data-line="10">
+</span><span data-line="11"><span class="n">VoFIterator</span><span class="w"> </span><span class="nf">vofit</span><span class="p">(</span><span class="n">ebisl</span><span class="p">[</span><span class="n">din</span><span class="p">].</span><span class="n">getIrregIVS</span><span class="p">(</span><span class="n">box</span><span class="p">),</span><span class="w"> </span><span class="n">ebisl</span><span class="p">[</span><span class="n">din</span><span class="p">].</span><span class="n">getEBGraph</span><span class="p">());</span>
+</span><span data-line="12">
+</span><span data-line="13"><span class="n">BoxLoops</span><span class="o">::</span><span class="n">loop</span><span class="o">&lt;</span><span class="n">D_DECL</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">&gt;</span><span class="p">(</span><span class="n">box</span><span class="p">,</span><span class="w"> </span><span class="n">regularKernel</span><span class="p">);</span>
+</span><span data-line="14"><span class="n">BoxLoops</span><span class="o">::</span><span class="n">loop</span><span class="p">(</span><span class="n">vofit</span><span class="p">,</span><span class="w"> </span><span class="n">irregularKernel</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>The template arguments of the box loop are the strides in each direction, as compile-time constants that let the compiler vectorize the loop; <code class="docutils literal notranslate"><span class="pre">D_DECL</span></code> keeps the call dimension independent.
+Stride 2, e.g. for red-black Gauss-Seidel, is <code class="docutils literal notranslate"><span class="pre">BoxLoops::loop&lt;D_DECL(2,</span> <span class="pre">2,</span> <span class="pre">2)&gt;</span></code>.
+The regular data covers every cell of the box, cut cells included, and the cut cells are then visited separately, since a cut cell can hold more than one volume.</p>
+</section>
+<section id="coarsening-data">
+<span id="chap-coarsening"></span><h2>Coarsening data<a class="headerlink" href="#coarsening-data" title="Link to this heading">#</a></h2>
+<p>Coarsening of data implies replacing the coarse-grid data that lies underneath a fine grid by some average of the fine-grid data.
+The following coarsening algorithms are available:</p>
+<ul class="simple">
+<li><p>Arithmetic coarsening, in which the coarse-grid value is simply the average of the fine-grid values.</p></li>
+<li><p>Conservative coarsening, in which the coarse-grid value is the conservative average of the fine-grid values.
+This implies that the total mass on the coarse-grid cell is identical to the total mass in the fine-grid cells from which one coarsened.</p></li>
+<li><p>Harmonic, in which the coarse-grid value is the harmonic average of the fine-grid cell values.</p></li>
+</ul>
+<p>These functions are available for cell-centered data, cut-cell data, and face-centered data, on a single phase (<code class="docutils literal notranslate"><span class="pre">EBAMRCellData</span></code>, <code class="docutils literal notranslate"><span class="pre">EBAMRFluxData</span></code>, <code class="docutils literal notranslate"><span class="pre">EBAMRIVData</span></code>) or on both phases (<code class="docutils literal notranslate"><span class="pre">MFAMRCellData</span></code>, <code class="docutils literal notranslate"><span class="pre">MFAMRFluxData</span></code>).
+<a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a> has one function per method, <code class="docutils literal notranslate"><span class="pre">arithmeticAverage</span></code>, <code class="docutils literal notranslate"><span class="pre">conservativeAverage</span></code> and <code class="docutils literal notranslate"><span class="pre">harmonicAverage</span></code>, and a function <code class="docutils literal notranslate"><span class="pre">average</span></code> that takes the method as an argument (<code class="docutils literal notranslate"><span class="pre">Average::Arithmetic</span></code>, <code class="docutils literal notranslate"><span class="pre">Average::Conservative</span></code> or <code class="docutils literal notranslate"><span class="pre">Average::Harmonic</span></code>).
+For example, coarsening gas-phase data conservatively over the whole hierarchy is done by</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">conservativeAverage</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">m_realm</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="o">::</span><span class="n">gas</span><span class="p">);</span>
+</span><span data-line="2"><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">average</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">m_realm</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="o">::</span><span class="n">gas</span><span class="p">,</span><span class="w"> </span><span class="n">Average</span><span class="o">::</span><span class="n">Conservative</span><span class="p">);</span><span class="w"> </span><span class="c1">// Same thing</span>
+</span></pre></div>
+</div>
+<p>The cell-centered versions can also coarsen only some of the components.
+See the <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classAmrMesh.html">AmrMesh API</a> for all signatures.</p>
+</section>
+<section id="filling-ghost-cells">
+<span id="chap-ghostcells"></span><h2>Filling ghost cells<a class="headerlink" href="#filling-ghost-cells" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">AmrMesh::interpGhost</span></code> fills the ghost cells of every level:</p>
+<ol class="arabic simple">
+<li><p>Ghost cells covered by another box of the same level are copied from it.</p></li>
+<li><p>Ghost cells around the edge of a level are interpolated from the next coarser level alone, with minmod-limited slopes.</p></li>
+</ol>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">interpGhost</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">m_realm</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="o">::</span><span class="n">gas</span><span class="p">);</span><span class="w"> </span><span class="c1">// EBAMRCellData</span>
+</span><span data-line="2"><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">interpGhost</span><span class="p">(</span><span class="n">mfdata</span><span class="p">,</span><span class="w"> </span><span class="n">m_realm</span><span class="p">);</span><span class="w">           </span><span class="c1">// MFAMRCellData</span>
+</span></pre></div>
+</div>
+<p>A version that fills a single level from the next coarser one also exists.
+The multigrid interpolator (see <a class="reference internal" href="LinearSolvers.html#chap-multigridinterpolation"><span class="std std-ref">Ghost cells on refinement boundaries</span></a>) is an alternative that fills fewer ghost cells, <code class="docutils literal notranslate"><span class="pre">mesh.mg_interp_radius</span></code> layers, by least squares reconstruction.</p>
+</section>
+<section id="interpolating-from-the-coarse-grid">
+<span id="chap-coarsegridinterpolation"></span><h2>Interpolating from the coarse grid<a class="headerlink" href="#interpolating-from-the-coarse-grid" title="Link to this heading">#</a></h2>
+<p>When the grids change, the data on the new grids is filled from the old grids where they overlap, and interpolated from the next coarser level elsewhere.
+Unlike ghost-cell interpolation, this fills whole boxes.
+<code class="docutils literal notranslate"><span class="pre">AmrMesh::interpToNewGrids</span></code> does this for <code class="docutils literal notranslate"><span class="pre">EBAMRCellData</span></code>, <code class="docutils literal notranslate"><span class="pre">MFAMRCellData</span></code> and <code class="docutils literal notranslate"><span class="pre">EBAMRIVData</span></code>:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">interpToNewGrids</span><span class="p">(</span><span class="n">newData</span><span class="p">,</span><span class="w"> </span><span class="n">oldData</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="o">::</span><span class="n">gas</span><span class="p">,</span><span class="w"> </span><span class="n">lmin</span><span class="p">,</span><span class="w"> </span><span class="n">oldFinestLevel</span><span class="p">,</span><span class="w"> </span><span class="n">newFinestLevel</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">                        </span><span class="n">EBCoarseToFineInterp</span><span class="o">::</span><span class="n">Type</span><span class="o">::</span><span class="n">ConservativeMinMod</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>The following interpolation methods are available (see <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classEBCoarseToFineInterp.html">EBCoarseToFineInterp</a>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Type::PWC</span></code>, which is piecewise-constant interpolation where the fine-cell data is filled with the coarse-cell values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Type::ConservativePWC</span></code>, which is a piecewise-constant interpolation that is also conservative (i.e., volume-weighted).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Type::ConservativeMinMod</span></code>, which is a conservative interpolation method that uses the minmod limiter.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Type::ConservativeMonotonizedCentral</span></code>, which is a conservative interpolation method that uses the van Leer limiter.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Type::ConservativeSuperbee</span></code>, which is a conservative interpolation method that uses the superbee limiter.</p></li>
+</ul>
+<p>The solvers typically use <code class="docutils literal notranslate"><span class="pre">ConservativeMinMod</span></code>.
+For <code class="docutils literal notranslate"><span class="pre">EBAMRIVData</span></code> only <code class="docutils literal notranslate"><span class="pre">PWC</span></code> and <code class="docutils literal notranslate"><span class="pre">ConservativePWC</span></code> are supported.</p>
+</section>
+<section id="computing-gradients">
+<span id="chap-gradients"></span><h2>Computing gradients<a class="headerlink" href="#computing-gradients" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">AmrMesh::computeGradient</span></code> computes cell-centered gradients with second-order finite differences, see <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classEBGradient.html">EBGradient</a>.
+In regular cells the stencil is the centered difference, as the red and green stencils in <a class="reference internal" href="#fig-ebgradient"><span class="std std-numref">Fig. 39</span></a>, which may reach into coarsened data under a finer level or into ghost cells across a refinement boundary.
+In cut cells and next to the domain boundary a one-sided difference is used where a centered one is not available.</p>
+<p>Near the EB, a coarse-level stencil can reach into cut cells that are covered by the finer level.
+There is no consistent way to coarsen cut-cell data there, so such cells use a least squares reconstruction (see <a class="reference internal" href="../Utilities/LeastSquares.html#chap-leastsquares"><span class="std std-ref">Least squares</span></a>) over <em>valid</em> cells only, on the cell’s own level and on the finer level, as the blue stencil in <a class="reference internal" href="#fig-ebgradient"><span class="std std-numref">Fig. 39</span></a>.</p>
+<figure class="align-center" id="id2">
+<span id="fig-ebgradient"></span><a class="reference internal image-reference" href="../_images/EBGradient.png"><img alt="../_images/EBGradient.png" src="../_images/EBGradient.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Example of stencils for computing gradients near embedded boundaries.
+The red stencil shows a regular 5-point stencil for computing the gradient on the coarse side of the refinement boundary; it reaches into the coarsened data beneath the fine level.
+The green stencil shows a similar 5-point stencil on the fine side of the refinement boundary; the stencil reaches over the refinement boundary and into one ghost cell.
+The blue stencil shows a much more complex stencil which is computed using a least squares reconstruction procedure.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The ghost cells must be filled before the gradient is computed:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">interpGhost</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span><span class="w"> </span><span class="n">m_realm</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="o">::</span><span class="n">gas</span><span class="p">);</span>
+</span><span data-line="2"><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">computeGradient</span><span class="p">(</span><span class="n">gradPhi</span><span class="p">,</span><span class="w"> </span><span class="n">phi</span><span class="p">,</span><span class="w"> </span><span class="n">m_realm</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="o">::</span><span class="n">gas</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>Versions exist for face-centered gradients (<code class="docutils literal notranslate"><span class="pre">EBAMRFluxData</span></code>) and for data on both phases (<code class="docutils literal notranslate"><span class="pre">MFAMRCellData</span></code>).</p>
+</section>
+<section id="copying-data">
+<span id="chap-copyingdata"></span><h2>Copying data<a class="headerlink" href="#copying-data" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">DataOps::copy</span></code> copies data locally, ghost cells included, between holders on the same realm, without communication.
+<code class="docutils literal notranslate"><span class="pre">AmrMesh::copyData</span></code> copies between holders that may be on different realms, with communication:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">copyData</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="n">Interval</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">Interval</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">CopyStrategy</span><span class="o">::</span><span class="n">Valid</span><span class="p">,</span><span class="w"> </span><span class="n">CopyStrategy</span><span class="o">::</span><span class="n">Valid</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>The intervals select the destination and source components.
+The two last arguments choose whether the copy goes into, and from, the valid cells only (<code class="docutils literal notranslate"><span class="pre">CopyStrategy::Valid</span></code>) or the ghost cells as well (<code class="docutils literal notranslate"><span class="pre">CopyStrategy::ValidGhost</span></code>).</p>
+</section>
+<section id="dataops">
+<span id="chap-dataops"></span><h2>DataOps<a class="headerlink" href="#dataops" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">DataOps</span></code> is a static class with the common operations on <code class="docutils literal notranslate"><span class="pre">EBAMRData&lt;T&gt;</span></code>: setting, copying, scaling and incrementing data, products and norms, averaging cell-centered data to faces, and more.
+All its arguments must be defined on the same realm.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For the full <code class="docutils literal notranslate"><span class="pre">DataOps</span></code> API, see the <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classDataOps.html">DataOps documentation</a>.</p>
+</div>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="ChomboBasics.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="Driver.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Driver</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

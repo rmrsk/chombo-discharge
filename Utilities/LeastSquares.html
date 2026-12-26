@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Least squares - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Contributions" href="../Contrib/Contributions.html" /><link rel="prev" title="Random numbers" href="RandomNumbers.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Least squares"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#polynomial-expansion">Polynomial expansion</a></li>
+<li><a class="reference internal" href="#neighborhood-algorithm">Neighborhood algorithm</a></li>
+<li><a class="reference internal" href="#weighted-equations">Weighted equations</a></li>
+<li><a class="reference internal" href="#pseudo-inverse">Pseudo-inverse</a></li>
+<li><a class="reference internal" href="#pruning-equations">Pruning equations</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Least squares</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="least-squares">
+<span id="chap-leastsquares"></span><h1>Least squares<a class="headerlink" href="#least-squares" title="Link to this heading">#</a></h1>
+<p>Least squares routines are useful for reconstructing a local polynomial in the vicinity of the embedded boundary.
+<code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> supports the expansion of such solutions in a fairly general way.
+These routines are often needed because the embedded boundary introduces grid pathologies which are difficult to meet with pure finite differencing, see, e.g., <a class="reference internal" href="../Source/LinearSolvers.html#chap-multigridinterpolation"><span class="std std-ref">Ghost cells on refinement boundaries</span></a>.</p>
+<section id="polynomial-expansion">
+<h2>Polynomial expansion<a class="headerlink" href="#polynomial-expansion" title="Link to this heading">#</a></h2>
+<p>Given some position <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>, we expand the solution around a grid point <span class="math notranslate nohighlight">\(\mathbf{x}_{\mathbf{i}}\)</span> to some order <span class="math notranslate nohighlight">\(Q\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[f\left(\mathbf{x}_{\mathbf{i}}\right) = f\left(\mathbf{x}\right) + \nabla f\left(\mathbf{x}\right) \cdot \left(\mathbf{x}_{\mathbf{i}} - \mathbf{x}\right) + \ldots + \mathcal{O}\left(\Delta x^{Q+1}\right).\]</div>
+</div>
+<p>Using multi-index notation this is written as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[f\left(\mathbf{x}_{\mathbf{i}}\right) = \sum_{|\alpha| \leq Q}\frac{\left(\mathbf{x}_{\mathbf{i}}-\mathbf{x}\right)^\alpha}{\alpha!} \left(\partial^\alpha f\right)\left(\mathbf{x}\right) + \mathcal{O}\left(\Delta x^{Q+1}\right),\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\alpha\)</span> is a multi-index.
+For a specified order <span class="math notranslate nohighlight">\(Q\)</span> there is also a specified number of unknowns.
+E.g. in two dimensions with <span class="math notranslate nohighlight">\(Q = 1\)</span> the unknowns are <span class="math notranslate nohighlight">\(f\left(\mathbf{x}\right)\)</span>, <span class="math notranslate nohighlight">\(\partial_x f\left(\mathbf{x}\right)\)</span>, and <span class="math notranslate nohighlight">\(\partial_y f\left(\mathbf{x}\right)\)</span>.</p>
+<p>By expanding the solution around more grid points, we can formulate an over-determined system of equations <span class="math notranslate nohighlight">\(\mathbf{i} = 1, 2, 3, \ldots, N\)</span> that allows us to compute the coefficients (i.e., unknowns) in the Taylor expansion.
+By using lexicographical ordering of the multi-indices, it is straightforward to write the system out explicitly.
+E.g., for <span class="math notranslate nohighlight">\(Q = 1\)</span> in two dimensions:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}
+1 &amp; (x_1 - x) &amp; (y_1 - y) \\
+1 &amp; (x_2 - x) &amp; (y_2 - y) \\
+\vdots &amp; \ddots &amp; \vdots \\
+1 &amp; (x_N - x) &amp; (y_N - y) \\
+\end{pmatrix}
+\begin{pmatrix}
+f            \\
+\partial_x f \\
+\partial_y f \\
+\end{pmatrix}(\mathbf{x})
+=
+\begin{pmatrix}
+f(\mathbf{x}_1) \\
+f(\mathbf{x}_2) \\
+\vdots \\
+f(\mathbf{x}_N)
+\end{pmatrix}\end{split}\]</div>
+</div>
+<p>In general, we represent this system as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{A}\mathbf{u} = \mathbf{b},\]</div>
+</div>
+<p>where unknowns in <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> are the coefficients in the Taylor series, ordered lexicographically (encoded with a Chombo <code class="docutils literal notranslate"><span class="pre">IntVect</span></code>).
+<span class="math notranslate nohighlight">\(\mathbf{b}\)</span> is a column vector of grid point values representing the local expansion around each grid point, and <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> is the expansion matrix.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> is not restricted to second order – it implements the above expansion to any order.</p>
+</div>
+</section>
+<section id="neighborhood-algorithm">
+<h2>Neighborhood algorithm<a class="headerlink" href="#neighborhood-algorithm" title="Link to this heading">#</a></h2>
+<p>The cells that enter a stencil are collected by the neighborhood algorithms in <code class="docutils literal notranslate"><span class="pre">VofUtils</span></code>, with one of three connectivity rules: every cell in the neighborhood, every cell connected to the starting cell, or only the cells that can be reached by a <em>monotone</em> path.
+The monotone path avoids reaching over or around embedded boundaries: it walks through neighboring grid cells without changing direction, see e.g. <a class="reference internal" href="#monotonepath"><span class="std std-numref">Fig. 41</span></a>.</p>
+<figure class="align-center" id="id1">
+<span id="monotonepath"></span><a class="reference internal image-reference" href="../_images/MonotonePath.png"><img alt="../_images/MonotonePath.png" src="../_images/MonotonePath.png" style="width: 40%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">Neighborhood algorithm, only reaching into grid cells that can be reached by a monotone path. The grid cell at the end of the dashed line is excluded (even though it is a neighbor to the starting grid cell) since the path circulates the embedded boundary.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="weighted-equations">
+<h2>Weighted equations<a class="headerlink" href="#weighted-equations" title="Link to this heading">#</a></h2>
+<p>Weights can also be added to each equation, e.g. to ensure that close grid points are more important than remote ones:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}
+w_1 &amp; w_1(x_1 - x) &amp; w_1(y_1 - y) \\
+w_2 &amp; w_2(x_2 - x) &amp; w_2(y_2 - y) \\
+\vdots &amp; \ddots &amp; \vdots \\
+w_N &amp; w_N(x_N - x) &amp; w_N(y_N - y) \\
+\end{pmatrix}
+\begin{pmatrix}
+f            \\
+\partial_x f \\
+\partial_y f \\
+\end{pmatrix}(\mathbf{x})
+=
+\begin{pmatrix}
+w_1f(\mathbf{x}_1) \\
+w_2f(\mathbf{x}_2) \\
+\vdots \\
+w_Nf(\mathbf{x}_N)
+\end{pmatrix}\end{split}\]</div>
+</div>
+<p>For weighted least squares the system is represented as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{W}\mathbf{A}\mathbf{u} = \mathbf{W}\mathbf{b},\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> are the weights.
+The weights are a power <span class="math notranslate nohighlight">\(p\)</span> of the distance, normalized by the largest distance <span class="math notranslate nohighlight">\(L\)</span> in the stencil,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[w_{\mathbf{i}} = \left(1 + \frac{\left|\mathbf{x}_{\mathbf{i}} - \mathbf{x}\right|}{L}\right)^{-p},\]</div>
+</div>
+<p>and <span class="math notranslate nohighlight">\(p = 0\)</span> gives an unweighted system.</p>
+</section>
+<section id="pseudo-inverse">
+<h2>Pseudo-inverse<a class="headerlink" href="#pseudo-inverse" title="Link to this heading">#</a></h2>
+<p>An over-determined system does not have a unique solution, and so to obtain the solution to <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> for the system <span class="math notranslate nohighlight">\(\mathbf{W}\mathbf{A}\mathbf{u} = \mathbf{W}\mathbf{b}\)</span> we use ordinary least squares.
+The solution is then</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{u} = \left[\left(\mathbf{W}\mathbf{A}\right)^+ \mathbf{W}\right]\mathbf{b},\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\left(\mathbf{W}\mathbf{A}\right)^+\)</span> is the Moore-Penrose inverse of <span class="math notranslate nohighlight">\(\mathbf{W}\mathbf{A}\)</span>.
+The pseudo-inverse is computed using the singular value decomposition (SVD) routines in LAPACK.</p>
+<p>Note that the column vector <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> consist of known values (grid points), and the result <span class="math notranslate nohighlight">\(\left[\left(\mathbf{W}\mathbf{A}\right)^+ \mathbf{W}\right]\)</span> can therefore be represented as a stencil.
+For example, in two dimensions with <span class="math notranslate nohighlight">\(Q = 1\)</span> we find</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}
+f            \\
+\partial_x f \\
+\partial_y f
+\end{pmatrix}(\mathbf{x})
+=
+\begin{pmatrix}
+C_{11} &amp; C_{12} &amp; \ldots &amp; C_{1N} \\
+C_{21} &amp; C_{22} &amp; \ddots &amp; C_{2N} \\
+C_{31} &amp; C_{32} &amp; \ldots &amp; C_{3N} \\
+\end{pmatrix}
+\begin{pmatrix}
+f(\mathbf{x}_1) \\
+f(\mathbf{x}_2) \\
+\vdots \\
+f(\mathbf{x}_N)
+\end{pmatrix}\end{split}\]</div>
+</div>
+</section>
+<section id="pruning-equations">
+<h2>Pruning equations<a class="headerlink" href="#pruning-equations" title="Link to this heading">#</a></h2>
+<p>If some terms in the Taylor series are specified, one can prune equations from the systems.
+E.g. if <span class="math notranslate nohighlight">\(f\left(\mathbf{x}\right)\)</span> happens to be known, the system of equations can be rewritten as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}
+w_1(x_1 - x) &amp; w_1(y_1 - y) \\
+w_2(x_2 - x) &amp; w_2(y_2 - y) \\
+\vdots &amp; \vdots \\
+w_N(x_N - x) &amp; w_N(y_N - y) \\
+\end{pmatrix}
+\begin{pmatrix}
+\partial_x f \\
+\partial_y f \\
+\end{pmatrix}(\mathbf{x})
+=
+\begin{pmatrix}
+w_1f(\mathbf{x}_1) - w_1f(\mathbf{x})  \\
+w_2f(\mathbf{x}_2) - w_2f(\mathbf{x})  \\
+\vdots \\
+w_Nf(\mathbf{x}_N) - w_Nf(\mathbf{x})  \\
+\end{pmatrix}\end{split}\]</div>
+</div>
+<p>Again, following the benefits of lexicographical ordering it is straightforward to write an arbitrary order system of equations in the form <span class="math notranslate nohighlight">\(\mathbf{W}\mathbf{A}\mathbf{u} = \mathbf{W}\mathbf{b}\)</span>, even with an arbitrary number of terms pruned from the Taylor series.
+However, note that the result of the least squares solve is now in the format</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{pmatrix}
+\partial_x f \\
+\partial_y f
+\end{pmatrix}(\mathbf{x})
+=
+\begin{pmatrix}
+C_{11} &amp; C_{12} &amp; \ldots &amp; C_{1N} \\
+C_{21} &amp; C_{22} &amp; \ldots &amp; C_{2N} \\
+\end{pmatrix}
+\begin{pmatrix}
+f(\mathbf{x}_1) - f(\mathbf{x}) \\
+f(\mathbf{x}_2) - f(\mathbf{x}) \\
+\vdots \\
+f(\mathbf{x}_N) - f(\mathbf{x}) \\
+\end{pmatrix}.\end{split}\]</div>
+</div>
+<p>Thus, when evaluating the terms in the polynomial expansion the user must account for the modified right-hand side due to equation pruning.
+The modification to the right-hand side also depends on which terms are pruned from the expansion.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The source code for the least squares routines is found in <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Source/Utilities/CD_LeastSquares.*</span></code>, and the neighborhood algorithms are found in <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Source/Utilities/CD_VofUtils.*</span></code>.</p>
+</div>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="RandomNumbers.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Random numbers</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="../Contrib/Contributions.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Contributions</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

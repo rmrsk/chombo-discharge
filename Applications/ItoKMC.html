@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Îto-KMC plasma model - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Discharge inception model" href="DischargeInceptionModel.html" /><link rel="prev" title="CDR plasma model" href="CdrPlasmaModel.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Îto-KMC plasma model"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#physical-model">Physical model</a><ul>
+<li><a class="reference internal" href="#species">Species</a></li>
+<li><a class="reference internal" href="#transport">Transport</a></li>
+<li><a class="reference internal" href="#field">Field</a></li>
+<li><a class="reference internal" href="#reactions">Reactions</a><ul>
+<li><a class="reference internal" href="#plasma-reactions">Plasma reactions</a></li>
+<li><a class="reference internal" href="#photoionization">Photoionization</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#surface-processes">Surface processes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#time-integration">Time integration</a><ul>
+<li><a class="reference internal" href="#semi-implicit-transport">Semi-implicit transport</a></li>
+<li><a class="reference internal" href="#reactive-field-centering">Reactive field centering</a></li>
+<li><a class="reference internal" href="#the-diffusion-hop-at-embedded-boundaries">The diffusion hop at embedded boundaries</a></li>
+<li><a class="reference internal" href="#cdr-reaction-products">CDR reaction products</a></li>
+<li><a class="reference internal" href="#space-charge-and-conductivity-filtering">Space charge and conductivity filtering</a></li>
+<li><a class="reference internal" href="#time-step">Time step</a></li>
+<li><a class="reference internal" href="#published-variables">Published variables</a></li>
+<li><a class="reference internal" href="#background-field-evaluation">Background-field evaluation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-itokmcphysics-interface">The ItoKMCPhysics interface</a></li>
+<li><a class="reference internal" href="#json-chemistry-itokmcjson">JSON chemistry (ItoKMCJSON)</a><ul>
+<li><a class="reference internal" href="#tabulated-data">Tabulated data</a></li>
+<li><a class="reference internal" href="#gas">Gas</a></li>
+<li><a class="reference internal" href="#townsend-coefficients">Townsend coefficients</a></li>
+<li><a class="reference internal" href="#plasma-species">Plasma species</a></li>
+<li><a class="reference internal" href="#photon-species">Photon species</a></li>
+<li><a class="reference internal" href="#id2">Plasma reactions</a><ul>
+<li><a class="reference internal" href="#reaction-strings">Reaction strings</a></li>
+<li><a class="reference internal" href="#rates">Rates</a></li>
+<li><a class="reference internal" href="#modifiers">Modifiers</a></li>
+<li><a class="reference internal" href="#grid-dependent-reactions-and-hybrid-species">Grid-dependent reactions and hybrid species</a></li>
+<li><a class="reference internal" href="#reactions-in-the-time-step">Reactions in the time step</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#particle-placement">Particle placement</a></li>
+<li><a class="reference internal" href="#id3">Photoionization</a></li>
+<li><a class="reference internal" href="#secondary-emission">Secondary emission</a><ul>
+<li><a class="reference internal" href="#emission-on-the-domain-boundary">Emission on the domain boundary</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#surface-species">Surface species</a></li>
+<li><a class="reference internal" href="#solid-species">Solid species</a></li>
+<li><a class="reference internal" href="#field-emission">Field emission</a></li>
+<li><a class="reference internal" href="#surface-physics-per-material">Surface physics per material</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#caveats">Caveats</a><ul>
+<li><a class="reference internal" href="#stabilizing-simulations">Stabilizing simulations</a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Îto-KMC plasma model</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="ito-kmc-plasma-model">
+<span id="chap-itokmc"></span><h1>Îto-KMC plasma model<a class="headerlink" href="#ito-kmc-plasma-model" title="Link to this heading">#</a></h1>
+<p>The Îto-KMC model advances a low-temperature plasma with particles.
+Charged species drift and diffuse as computational particles (Îto diffusion), react through kinetic Monte Carlo (KMC)
+inside each grid cell, and ionize the gas through discrete photons.
+Species that are better described as densities can be tracked by convection-diffusion-reaction (CDR) solvers in the
+same simulation, and dielectric surfaces can carry surface and solid species.</p>
+<p>The model consists of</p>
+<ul class="simple">
+<li><p>the time stepper <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classPhysics_1_1ItoKMC_1_1ItoKMCGodunovStepper.html">ItoKMCGodunovStepper</a>, which couples the
+solvers (base class <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classPhysics_1_1ItoKMC_1_1ItoKMCStepper.html">ItoKMCStepper</a>);</p></li>
+<li><p>the plasma model interface <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classPhysics_1_1ItoKMC_1_1ItoKMCPhysics.html">ItoKMCPhysics</a>, with the implementation
+<code class="docutils literal notranslate"><span class="pre">ItoKMCJSON</span></code> that reads the chemistry from JSON (see <a class="reference internal" href="#chap-itokmcjson"><span class="std std-ref">JSON chemistry (ItoKMCJSON)</span></a>).</p></li>
+</ul>
+<p>A case selects them in the <code class="docutils literal notranslate"><span class="pre">stepper</span></code> block:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"voltage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">15E3</span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ItoKMCGodunovStepper"</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">    </span><span class="nt">"ito"</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ItoSolver"</span><span class="p">},</span>
+</span><span data-line="6"><span class="w">    </span><span class="nt">"cdr"</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CdrCTU"</span><span class="p">},</span>
+</span><span data-line="7"><span class="w">    </span><span class="nt">"rte"</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"McPhoto"</span><span class="p">},</span>
+</span><span data-line="8"><span class="w">    </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FieldSolverGMG"</span><span class="p">},</span>
+</span><span data-line="9"><span class="w">    </span><span class="nt">"physics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="10"><span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ItoKMCJSON"</span><span class="p">,</span>
+</span><span data-line="11"><span class="w">      </span><span class="nt">"chemistry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"see below"</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="12"><span class="w">    </span><span class="p">},</span>
+</span><span data-line="13"><span class="w">    </span><span class="nt">"tagger"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ExpressionTagger"</span><span class="p">,</span><span class="w"> </span><span class="nt">"refine"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">"coarsen"</span><span class="p">:</span><span class="w"> </span><span class="p">[]}</span>
+</span><span data-line="14"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="15"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>The solver blocks are required only for the species the chemistry has: <code class="docutils literal notranslate"><span class="pre">stepper.ito</span></code> for Îto species,
+<code class="docutils literal notranslate"><span class="pre">stepper.cdr</span></code> for CDR or solid species, and <code class="docutils literal notranslate"><span class="pre">stepper.rte</span></code> (which must be <code class="docutils literal notranslate"><span class="pre">McPhoto</span></code>) for photon species.
+A solver block without species is never read, and the run stops on it like on any other unread block.
+The field solver takes the case’s <code class="docutils literal notranslate"><span class="pre">voltage</span></code> as a function of the time <code class="docutils literal notranslate"><span class="pre">t</span></code>.
+Start a new case with <code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">new</span> <span class="pre">ItoKMC</span> <span class="pre">mycase</span></code>; the template
+<code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Physics/ItoKMC/Templates/case.json</span></code> sets the options without a default and the ones whose value
+differs from the default.
+Every option of the stepper is listed in <a class="reference internal" href="../Reference/TimeSteppers.html#chap-referenceitokmcgodunovstepper"><span class="std std-ref">ItoKMCGodunovStepper</span></a>, and the options of <code class="docutils literal notranslate"><span class="pre">ItoKMCJSON</span></code>
+in <a class="reference internal" href="../Reference/PlasmaModels.html#chap-referenceplasmamodels"><span class="std std-ref">Plasma models</span></a>.
+Examples are described in <a class="reference internal" href="../Examples/ItoKMC.html#chap-examplesitokmc"><span class="std std-ref">ItoKMC</span></a>.</p>
+<section id="physical-model">
+<h2>Physical model<a class="headerlink" href="#physical-model" title="Link to this heading">#</a></h2>
+<section id="species">
+<h3>Species<a class="headerlink" href="#species" title="Link to this heading">#</a></h3>
+<p>The model distinguishes</p>
+<ul class="simple">
+<li><p><strong>Îto species</strong>, tracked as computational particles by an <a class="reference internal" href="../Solvers/Ito.html#chap-itosolver"><span class="std std-ref">ItoSolver</span></a>;</p></li>
+<li><p><strong>CDR species</strong>, tracked as densities by a <a class="reference internal" href="../Solvers/CDR.html#chap-cdrsolver"><span class="std std-ref">CdrSolver</span></a>;</p></li>
+<li><p><strong>photon species</strong>, tracked as discrete photons by the Monte Carlo solver <code class="docutils literal notranslate"><span class="pre">McPhoto</span></code> (<a class="reference internal" href="../Solvers/RTE.html#chap-montecarlorte"><span class="std std-ref">Monte Carlo photons</span></a>);</p></li>
+<li><p><strong>background species</strong>, prescribed neutral densities that enter the reaction rates but are not solved for;</p></li>
+<li><p><strong>surface species</strong> (<a class="reference internal" href="#chap-itokmcsurfacespecies"><span class="std std-ref">Surface species</span></a>), areal densities on dielectric surfaces;</p></li>
+<li><p><strong>solid species</strong> (<a class="reference internal" href="#chap-itokmcsolidspecies"><span class="std std-ref">Solid species</span></a>), charge carriers inside dielectrics.</p></li>
+</ul>
+<p>Îto and CDR species are together called <em>plasma species</em>.</p>
+</section>
+<section id="transport">
+<h3>Transport<a class="headerlink" href="#transport" title="Link to this heading">#</a></h3>
+<p>An Îto particle moves according to the Îto stochastic differential equation</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[d\mathbf{X} = \left(\mathbf{V} + \nabla D\right)dt + \sqrt{2D}\,d\mathbf{W},\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{V} = \textrm{sgn}(Z)\mu\mathbf{E}\)</span> and <span class="math notranslate nohighlight">\(D\)</span> are the drift velocity and diffusion coefficient
+interpolated to the particle position, and <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> is a Wiener process.
+The <span class="math notranslate nohighlight">\(\nabla D\)</span> term makes the particles carry the same diffusive flux <span class="math notranslate nohighlight">\(-D\nabla n\)</span> as a CDR solver (see
+<a class="reference internal" href="../Solvers/Ito.html#chap-itodiffusiongradient"><span class="std std-ref">The \nabla D drift correction</span></a>).
+CDR species obey</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{\partial n}{\partial t} + \nabla\cdot\left(\mathbf{v}n - D\nabla n\right) = S,\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(S\)</span> is set by the reactions.
+Mobilities and diffusion coefficients are fluid coefficients that depend on the position and the electric field.</p>
+</section>
+<section id="field">
+<h3>Field<a class="headerlink" href="#field" title="Link to this heading">#</a></h3>
+<p>The field is electrostatic, <span class="math notranslate nohighlight">\(\mathbf{E} = -\nabla\Phi\)</span>, with</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\nabla\cdot\left(\epsilon_r\epsilon_0\nabla\Phi\right) = -\rho,
+\qquad
+\rho = \sum_s q_\textrm{e}Z_sn_s,\]</div>
+</div>
+<p>and a surface charge <span class="math notranslate nohighlight">\(\sigma\)</span> on dielectric surfaces (see <a class="reference internal" href="../Solvers/Electrostatics.html#chap-electrostatics"><span class="std std-ref">Electrostatic solver</span></a>).
+The surface charge is advanced by the charge of the particles that reach the surface and of the secondaries that
+leave it.</p>
+</section>
+<section id="reactions">
+<h3>Reactions<a class="headerlink" href="#reactions" title="Link to this heading">#</a></h3>
+<section id="plasma-reactions">
+<span id="chap-itokmcplasmareaction"></span><h4>Plasma reactions<a class="headerlink" href="#plasma-reactions" title="Link to this heading">#</a></h4>
+<p>Reactions between plasma species are written stoichiometrically,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[A + B + \ldots \xrightarrow{c} C + D + \ldots,\]</div>
+</div>
+<p>and are advanced inside each grid cell with KMC (see <a class="reference internal" href="../Solvers/KineticMonteCarlo.html#chap-kineticmontecarlo"><span class="std std-ref">Kinetic Monte Carlo</span></a>).
+The state of a cell is the number of physical particles <span class="math notranslate nohighlight">\(X_i\)</span> of each plasma species: the sum of the particle
+weights for an Îto species, and <span class="math notranslate nohighlight">\(\lfloor \kappa n_i \Delta V\rfloor\)</span> for a CDR species, with <span class="math notranslate nohighlight">\(\kappa\)</span> the
+volume fraction and <span class="math notranslate nohighlight">\(\Delta V\)</span> the cell volume.
+Reactants are plasma species; products are plasma or photon species.
+Background species do not enter the state, so their densities are absorbed into the rate.</p>
+<p>KMC operates with propensities <span class="math notranslate nohighlight">\(a_r\)</span> and KMC rates <span class="math notranslate nohighlight">\(c_r\)</span>, not with the rate coefficients <span class="math notranslate nohighlight">\(k_r\)</span> of the
+reaction rate equation.
+For <span class="math notranslate nohighlight">\(A + B\xrightarrow{c_1}\varnothing\)</span> the propensity is <span class="math notranslate nohighlight">\(a_1 = c_1X_AX_B\)</span>, and for
+<span class="math notranslate nohighlight">\(A + A\xrightarrow{c_2}\varnothing\)</span> it is <span class="math notranslate nohighlight">\(a_2 = \tfrac{1}{2}c_2X_A\left(X_A-1\right)\)</span>, the number of
+distinct pairs.
+The fluid limit gives <span class="math notranslate nohighlight">\(c_1 = k_1/\Delta V\)</span> and <span class="math notranslate nohighlight">\(c_2 = 2k_2/\Delta V\)</span> when the rate equations are written
+<span class="math notranslate nohighlight">\(\partial_t n_A = -k_1n_An_B\)</span> and <span class="math notranslate nohighlight">\(\partial_t n_A = -2k_2n_A^2\)</span>.
+<code class="docutils literal notranslate"><span class="pre">ItoKMCJSON</span></code> takes the fluid rates <span class="math notranslate nohighlight">\(k\)</span> as input and makes this conversion itself.
+A user implementation of <code class="docutils literal notranslate"><span class="pre">ItoKMCPhysics</span></code> sets the KMC rates directly.</p>
+<p>How the KMC solver advances the cell (exact SSA, tau leaping or a hybrid of the two) is set by the <code class="docutils literal notranslate"><span class="pre">algorithm</span></code>
+option of <code class="docutils literal notranslate"><span class="pre">stepper.physics</span></code>; the default is <code class="docutils literal notranslate"><span class="pre">hybrid_midpoint</span></code>.
+The KMC solver yields the number of particles of each species after the step.
+New Îto particles are created with integer weights, partitioned into at most <code class="docutils literal notranslate"><span class="pre">max_new_particles</span></code> (default 32)
+computational particles per cell, species and step, and placed in the cell as described in
+<a class="reference internal" href="#chap-itokmcjsonparticleplacement"><span class="std std-ref">Particle placement</span></a>.
+Removed particles are taken from the existing ones.</p>
+</section>
+<section id="photoionization">
+<h4>Photoionization<a class="headerlink" href="#photoionization" title="Link to this heading">#</a></h4>
+<p>Reactions can produce photons, which are emitted at random positions in the cell as at most <code class="docutils literal notranslate"><span class="pre">max_new_photons</span></code>
+(default 256) computational photons per cell, species and step.
+<code class="docutils literal notranslate"><span class="pre">McPhoto</span></code> moves them to their absorption point, where each absorbed photon triggers a photo-reaction</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\gamma \xrightarrow{\xi} A + B + \ldots\]</div>
+</div>
+<p>drawn from the photo-reactions of that photon species with relative probabilities <span class="math notranslate nohighlight">\(\xi_j/\sum_j \xi_j\)</span>.
+The products are placed at the absorption point.</p>
+<p>There are two ways of accounting for the photoionization probability.
+Scaling the photon-producing reaction by it means that only ionizing photons are created, and the photo-reaction has
+<span class="math notranslate nohighlight">\(\xi = 1\)</span>.
+This is the cheaper choice and gives less noise.
+Alternatively all photons are created and the photo-reactions carry the absolute probabilities, including an explicit
+null pathway <span class="math notranslate nohighlight">\(\gamma\xrightarrow{1-\xi}\varnothing\)</span>, which is needed when the same photons also cause surface
+emission.</p>
+</section>
+</section>
+<section id="surface-processes">
+<h3>Surface processes<a class="headerlink" href="#surface-processes" title="Link to this heading">#</a></h3>
+<p>Particles and photons that reach an electrode, a dielectric, or the domain boundary are absorbed there and can release
+secondaries (<a class="reference internal" href="#chap-itokmcjsonsecondaryemission"><span class="std std-ref">Secondary emission</span></a>).
+Electrodes and dielectric surfaces can also emit by field emission.
+On dielectrics, captured charge can be tracked as surface species, which can desorb, react, and exchange charge with
+solid species inside the dielectric.</p>
+</section>
+</section>
+<section id="time-integration">
+<h2>Time integration<a class="headerlink" href="#time-integration" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ItoKMCGodunovStepper</span></code> advances one step <span class="math notranslate nohighlight">\(\Delta t\)</span> by Godunov splitting into a transport step and a reactive
+step.
+In order, it</p>
+<ol class="arabic simple">
+<li><p>stores the field <span class="math notranslate nohighlight">\(\mathbf{E}^k\)</span>;</p></li>
+<li><p>advances the particles, the CDR densities and the field semi-implicitly (below);</p></li>
+<li><p>removes the particles that crossed the embedded boundary or the domain boundary, and exchanges charge between
+surface and solid species;</p></li>
+<li><p>moves the photons;</p></li>
+<li><p>computes the density gradients that the reactions need (only if a reaction uses a gradient correction);</p></li>
+<li><p>resolves secondary emission, if <code class="docutils literal notranslate"><span class="pre">secondary_emission</span></code> is <code class="docutils literal notranslate"><span class="pre">before_reactions</span></code>;</p></li>
+<li><p>advances the reactions in every cell, and places the new particles and photoionization products;</p></li>
+<li><p>merges and splits the computational particles (every <code class="docutils literal notranslate"><span class="pre">merge_interval</span></code> steps) to the target
+<code class="docutils literal notranslate"><span class="pre">stepper.ito.*.particles_per_cell</span></code> with the solver’s <code class="docutils literal notranslate"><span class="pre">merge_method</span></code>;</p></li>
+<li><p>resolves secondary emission, if <code class="docutils literal notranslate"><span class="pre">secondary_emission</span></code> is <code class="docutils literal notranslate"><span class="pre">after_reactions</span></code> (the default);</p></li>
+<li><p>updates the mobilities, diffusion coefficients and the physics time step for the next step.</p></li>
+</ol>
+<section id="semi-implicit-transport">
+<h3>Semi-implicit transport<a class="headerlink" href="#semi-implicit-transport" title="Link to this heading">#</a></h3>
+<p>The particle update is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{X}^{k+1} = \mathbf{X}^k + \underbrace{\sqrt{2D^k\Delta t}\,\mathbf{W} + \Delta t\nabla D^k}_{\textrm{explicit}}
++ \underbrace{\Delta t\mu^k\mathbf{E}^{k+1}\left(\mathbf{X}^k\right)}_{\textrm{implicit}},\]</div>
+</div>
+<p>and the field at the end of the step solves</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\nabla\cdot\left[\left(\epsilon + \Delta t\sigma^k\right)\nabla\Phi^{k+1}\right] = -\rho^\dagger,\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\sigma^k = \sum_s q_\textrm{e}|Z_s|\mu_s n_s\)</span> is the conductivity and <span class="math notranslate nohighlight">\(\rho^\dagger\)</span> is the space charge
+deposited from the particles displaced by the explicit part only, plus the CDR densities after their explicit
+diffusion.
+Because the remaining displacement is linear in <span class="math notranslate nohighlight">\(\mathbf{E}^{k+1}\)</span>, the update is consistent and the step is not
+limited by the dielectric relaxation time.
+The particles then drift with <span class="math notranslate nohighlight">\(\mu^k\mathbf{E}^{k+1}\)</span>, and the CDR species are advanced in the new field.
+With <code class="docutils literal notranslate"><span class="pre">extend_conductivity</span></code> (default <code class="docutils literal notranslate"><span class="pre">true</span></code>) the particles absorbed by the embedded boundary in this step are kept
+in the conductivity, which avoids an artificial drop of the conductivity next to the boundary.
+Solid species are advanced explicitly after the field solve.</p>
+</section>
+<section id="reactive-field-centering">
+<h3>Reactive field centering<a class="headerlink" href="#reactive-field-centering" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\mathbf{E}^{k+1}\)</span> is the field after the plasma has screened it, and evaluating the reactions there biases the
+rates low wherever screening occurs.
+The reactions are therefore evaluated at</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{E} = \left(1-\theta\right)\mathbf{E}^k + \theta\mathbf{E}^{k+1},\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\theta\)</span> is <code class="docutils literal notranslate"><span class="pre">reactive_E_centering</span></code> (default 0.5, the time-centered field; values must lie in
+<span class="math notranslate nohighlight">\([0,1]\)</span>).
+The drift keeps using <span class="math notranslate nohighlight">\(\mathbf{E}^{k+1}\)</span>, which is the pairing the semi-implicit field solve assumes.</p>
+</section>
+<section id="the-diffusion-hop-at-embedded-boundaries">
+<h3>The diffusion hop at embedded boundaries<a class="headerlink" href="#the-diffusion-hop-at-embedded-boundaries" title="Link to this heading">#</a></h3>
+<p>The Euler-Maruyama hop <span class="math notranslate nohighlight">\(\sqrt{2D\Delta t}\mathbf{W}\)</span> does not know about the embedded boundary.
+A particle can hop into the solid, and its charge deposited in a covered cell is lost from <span class="math notranslate nohighlight">\(\rho^\dagger\)</span>.
+This shows up as a spurious positive space charge in the cut-cell layer, one cell wide at every resolution, whenever
+electrons are Îto particles.
+<code class="docutils literal notranslate"><span class="pre">diffusive_deposit</span></code> selects what happens instead:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Particle trajectory</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\rho^\dagger\)</span> deposit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inside</span></code></p></td>
+<td><p>untouched</p></td>
+<td><p>deposited inside the solid, and thus lost</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cancel</span></code></p></td>
+<td><p>untouched</p></td>
+<td><p>deposited at the pre-hop position</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reflect_rho</span></code></p></td>
+<td><p>untouched</p></td>
+<td><p>mirrored about the boundary</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reflect_ito</span></code> (default)</p></td>
+<td><p>mirrored about the boundary</p></td>
+<td><p>follows the corrected hop</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The crossing point is found with the intersection algorithm of the Îto solver (<code class="docutils literal notranslate"><span class="pre">stepper.ito.*.intersection_alg</span></code>
+and <code class="docutils literal notranslate"><span class="pre">bisect_step</span></code>), and the overshoot is mirrored about the surface normal there.
+A reflection that cannot place the particle back in the fluid, at a concave corner or in a feature thinner than the
+hop, is retried once and then falls back to the pre-hop position.
+With <code class="docutils literal notranslate"><span class="pre">stepper.verbosity</span></code> above 5 the number of corrected hops is printed.
+<code class="docutils literal notranslate"><span class="pre">rho_dagger_hop</span></code> (default <code class="docutils literal notranslate"><span class="pre">true</span></code>) selects whether the stochastic hop enters <span class="math notranslate nohighlight">\(\rho^\dagger\)</span> at all; with
+<code class="docutils literal notranslate"><span class="pre">false</span></code> the deposit is displaced by <span class="math notranslate nohighlight">\(\Delta t\nabla D\)</span> alone.</p>
+<div class="admonition note" id="chap-itokmcdiffusivedepositapproximation">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">reflect_ito</span></code> makes the wall reflecting for diffusion while it stays absorbing for drift.
+This is an approximation, chosen because the physical anode depletion layer it suppresses has a thickness
+<span class="math notranslate nohighlight">\(D_e/v_{\textrm{drift}}\)</span>, below a micron in atmospheric air, far below typical cell sizes, while <code class="docutils literal notranslate"><span class="pre">inside</span></code>
+replaces it with an artifact of width <span class="math notranslate nohighlight">\(\sqrt{2D_e\Delta t}\)</span> that does not converge with <span class="math notranslate nohighlight">\(\Delta t\)</span>
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="../ZZReferences.html#id167" title="E. A. J. F. Peters and T. M. A. O. M. Barenbrug. Efficient Brownian dynamics simulation of particles near walls. I. Reflecting and absorbing walls. Physical Review E, 66(5):056701, 2002. doi:10.1103/PhysRevE.66.056701.">Peters and Barenbrug, 2002</a>]</span>.
+Reconsider the setting if the mesh resolves below about one micron, if the ions are mobile or diffusive enough for
+the sheath to respond, or if anode-sheath dynamics are themselves studied.
+A hop that passes through geometry thinner than <code class="docutils literal notranslate"><span class="pre">bisect_step</span></code> is not detected, and a reflected position is not
+tested against the domain boundary.</p>
+</div>
+</section>
+<section id="cdr-reaction-products">
+<span id="chap-itokmccdrproducts"></span><h3>CDR reaction products<a class="headerlink" href="#cdr-reaction-products" title="Link to this heading">#</a></h3>
+<p>Îto products are particles and reach the mesh through the Îto solvers’ deposition kernel.
+If the CDR products of the same reaction were added to the cell that computed them, an ionization event would spread
+the electron’s charge over a stencil while leaving the ion’s in one cell, a spurious charge separation that is largest
+at the streamer head.
+<code class="docutils literal notranslate"><span class="pre">cdr_products</span></code> selects how CDR production reaches the mesh:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">particle</span></code> (default)</dt><dd><p>The production becomes transient computational particles (at most <code class="docutils literal notranslate"><span class="pre">stepper.physics.max_new_particles</span></code> per cell
+and species, placed like the Îto products), deposited with the Îto solvers’ kernel, coarse-fine and cut-cell
+treatment.
+Both halves of a reaction then reach the mesh the same way.
+The placement is stochastic, so the deposited production carries a sampling error.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mesh</span></code></dt><dd><p>The production is added to the cell that produced it.
+<code class="docutils literal notranslate"><span class="pre">redistribute_cdr</span></code> (default <code class="docutils literal notranslate"><span class="pre">true</span></code>) then redistributes the cut-cell part that the volume fraction would damp.</p>
+</dd>
+</dl>
+<p>Only production becomes particles: losses are taken from the cell they were computed in.
+The <code class="docutils literal notranslate"><span class="pre">parent</span></code> placement does not apply to CDR products, which have no parents in the cell, and falls back to
+<code class="docutils literal notranslate"><span class="pre">random</span></code>.
+Photoionization products of CDR species are always deposited from the absorption point, nearest-grid-point under
+<code class="docutils literal notranslate"><span class="pre">mesh</span></code> and with the Îto solvers’ deposition under <code class="docutils literal notranslate"><span class="pre">particle</span></code>.
+Without Îto species, <code class="docutils literal notranslate"><span class="pre">particle</span></code> deposits nearest-grid-point.</p>
+</section>
+<section id="space-charge-and-conductivity-filtering">
+<h3>Space charge and conductivity filtering<a class="headerlink" href="#space-charge-and-conductivity-filtering" title="Link to this heading">#</a></h3>
+<p>The space charge can be filtered before the field solve, to damp particle noise:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\rho_i \rightarrow \alpha\rho_i + \frac{1-\alpha}{2}\left(\rho_{i+s} + \rho_{i-s}\right),\]</div>
+</div>
+<p>applied in each direction for strides <span class="math notranslate nohighlight">\(s = 1,\ldots,\)</span> <code class="docutils literal notranslate"><span class="pre">rho_filter_max_stride</span></code>, <code class="docutils literal notranslate"><span class="pre">rho_filter_num</span></code> times
+(default 0, off), with <span class="math notranslate nohighlight">\(\alpha =\)</span> <code class="docutils literal notranslate"><span class="pre">rho_filter_alpha</span></code> (default 0.5, a bilinear filter).
+The stride may not exceed <code class="docutils literal notranslate"><span class="pre">mesh.num_ghost</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">cond_filter_*</span></code> options filter the conductivity in the same way.
+Filtering smooths physical gradients as well as noise.</p>
+</section>
+<section id="time-step">
+<span id="chap-itokmcphysicsdt"></span><h3>Time step<a class="headerlink" href="#time-step" title="Link to this heading">#</a></h3>
+<p>The scheme has no CFL stability limit, and the time step is chosen from accuracy limits.
+With <span class="math notranslate nohighlight">\(\Delta t_A\)</span>, <span class="math notranslate nohighlight">\(\Delta t_D\)</span> and <span class="math notranslate nohighlight">\(\Delta t_{AD}\)</span> the particle advection, diffusion and
+advection-diffusion time steps (see <a class="reference internal" href="../Solvers/Ito.html#chap-itotimestep"><span class="std std-ref">Time steps</span></a>), <span class="math notranslate nohighlight">\(\Delta t_\textrm{CDR}\)</span> the CDR (and solid)
+advection-diffusion time step, <span class="math notranslate nohighlight">\(\tau = \epsilon_0/\sigma\)</span> the dielectric relaxation time and
+<span class="math notranslate nohighlight">\(\Delta t_\textrm{phys}\)</span> the physics time step, the stepper takes</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\Delta t = \min\left(C_A\Delta t_A,\, C_D\Delta t_D,\, C_{AD}\Delta t_{AD},\,
+C_\textrm{CDR}\Delta t_\textrm{CDR},\, f_\tau\tau,\, f_\textrm{phys}\Delta t_\textrm{phys}\right),\]</div>
+</div>
+<p>with the factors <code class="docutils literal notranslate"><span class="pre">max_particle_advection_cfl</span></code> (default 10), <code class="docutils literal notranslate"><span class="pre">max_particle_diffusion_cfl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">max_particle_advection_diffusion_cfl</span></code> (both unlimited by default), <code class="docutils literal notranslate"><span class="pre">fluid_advection_diffusion_cfl</span></code> (default 0.5,
+at most 0.9), <code class="docutils literal notranslate"><span class="pre">relax_dt_factor</span></code> (default 500) and <code class="docutils literal notranslate"><span class="pre">physics_dt_factor</span></code> (default 1).
+The result is then raised to the lower bounds <code class="docutils literal notranslate"><span class="pre">min_particle_*_cfl</span></code> (default 0), limited to grow or shrink by at most
+the factors <code class="docutils literal notranslate"><span class="pre">max_growth_dt</span></code> and <code class="docutils literal notranslate"><span class="pre">max_shrink_dt</span></code> from the previous step, and finally clamped to
+[<code class="docutils literal notranslate"><span class="pre">min_dt</span></code>, <code class="docutils literal notranslate"><span class="pre">max_dt</span></code>], which override everything else.</p>
+<p>The physics time step is the smallest, over all cells, of</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\Delta t_\textrm{phys} = \min_i\frac{X_i}{\left|\sum_r \nu_{ri} a_r\right|},\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\nu_{ri}\)</span> is the change in species <span class="math notranslate nohighlight">\(i\)</span> when reaction <span class="math notranslate nohighlight">\(r\)</span> fires once and the sum runs over the
+reactions selected for the time step (all, unless <code class="docutils literal notranslate"><span class="pre">include_dt_calc</span></code> says otherwise, see
+<a class="reference internal" href="#chap-itokmcjsondt"><span class="std std-ref">Reactions in the time step</span></a>).
+It is evaluated after the reactions and used in the next step.
+A cell without electrons but with ions would give a very large time step even if detachment can create electrons at
+any moment, so the bound is also evaluated on the states reached by firing each reaction until one of its reactants is
+exhausted.
+Conversely, detachment can dominate the bound outside the ionization region and make it needlessly small; excluding
+such reactions with <code class="docutils literal notranslate"><span class="pre">include_dt_calc</span></code> avoids that.</p>
+</section>
+<section id="published-variables">
+<span id="chap-itokmcvariables"></span><h3>Published variables<a class="headerlink" href="#published-variables" title="Link to this heading">#</a></h3>
+<p>The stepper publishes the variables of its solvers under their blocks (<code class="docutils literal notranslate"><span class="pre">stepper.ito.&lt;id&gt;.phi</span></code>,
+<code class="docutils literal notranslate"><span class="pre">stepper.cdr.&lt;id&gt;.phi</span></code>, <code class="docutils literal notranslate"><span class="pre">stepper.rte.&lt;id&gt;.phi</span></code>, <code class="docutils literal notranslate"><span class="pre">stepper.field.E</span></code>, <code class="docutils literal notranslate"><span class="pre">stepper.surface.phi</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">stepper.surface_species.&lt;id&gt;.phi</span></code>), together with</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">stepper.eta</span></code></p></td>
+<td><p>The Townsend ionization and attachment coefficients (1/m) from the plasma model, evaluated from the field in
+each cell.
+They are not plotted, but can be read by derived variables and the <code class="docutils literal notranslate"><span class="pre">ExpressionTagger</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.solid</span></code></p></td>
+<td><p>The solid species densities, one component per species (only with solid species).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.conductivity</span></code>, <code class="docutils literal notranslate"><span class="pre">stepper.J</span></code></p></td>
+<td><p>The conductivity and current density, computed for plot files only; enabled by <code class="docutils literal notranslate"><span class="pre">plt_vars</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.particles_per_patch</span></code></p></td>
+<td><p>The number of computational particles per patch; enabled by <code class="docutils literal notranslate"><span class="pre">plt_vars</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.physics.&lt;name&gt;</span></code></p></td>
+<td><p>The plot variables of the plasma model (for <code class="docutils literal notranslate"><span class="pre">ItoKMCJSON</span></code>: gas state, molar fractions, reaction rates and
+Townsend coefficients that the chemistry asks to plot).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Streamer cases usually refine where the ionization length is under-resolved (see <a class="reference internal" href="../Cases/Taggers.html#chap-casetaggers"><span class="std std-ref">Refining the grid</span></a>):</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"tagger"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ExpressionTagger"</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"refine"</span><span class="p">:</span><span class="w">  </span><span class="p">[{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ionization"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(stepper.alpha - stepper.eta) * dx_max"</span><span class="p">,</span><span class="w"> </span><span class="nt">"above"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="p">}],</span>
+</span><span data-line="4"><span class="w">  </span><span class="nt">"coarsen"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ionization"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(stepper.alpha - stepper.eta) * dx_max"</span><span class="p">,</span><span class="w"> </span><span class="nt">"below"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w"> </span><span class="p">}]</span>
+</span><span data-line="5"><span class="p">}</span>
+</span></pre></div>
+</div>
+</section>
+<section id="background-field-evaluation">
+<h3>Background-field evaluation<a class="headerlink" href="#background-field-evaluation" title="Link to this heading">#</a></h3>
+<p>The stepper <code class="docutils literal notranslate"><span class="pre">ItoKMCBackgroundEvaluator</span></code>
+(<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classPhysics_1_1ItoKMC_1_1ItoKMCBackgroundEvaluator.html">ItoKMCBackgroundEvaluator</a>) is
+<code class="docutils literal notranslate"><span class="pre">ItoKMCGodunovStepper</span></code> with a check on how far space charge has changed the field.
+It computes the space-charge-free field and stops the run when the largest field has grown by more than
+<code class="docutils literal notranslate"><span class="pre">max_field_exit_crit</span></code>, or the field in any cell differs from it by more than <code class="docutils literal notranslate"><span class="pre">rel_field_exit_crit</span></code> (relative).
+It is used to evolve a background ionization until it starts affecting the field.</p>
+</section>
+</section>
+<section id="the-itokmcphysics-interface">
+<span id="chap-itokmcphysics"></span><h2>The ItoKMCPhysics interface<a class="headerlink" href="#the-itokmcphysics-interface" title="Link to this heading">#</a></h2>
+<p>A plasma model derives from <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classPhysics_1_1ItoKMC_1_1ItoKMCPhysics.html">ItoKMCPhysics</a>.
+Its constructor populates the species lists (<code class="docutils literal notranslate"><span class="pre">m_itoSpecies</span></code>, <code class="docutils literal notranslate"><span class="pre">m_cdrSpecies</span></code>, <code class="docutils literal notranslate"><span class="pre">m_rtSpecies</span></code>, and optionally the
+surface and solid species) and the reaction lists (<code class="docutils literal notranslate"><span class="pre">m_kmcReactions</span></code>, and optionally <code class="docutils literal notranslate"><span class="pre">m_photoReactions</span></code> and
+<code class="docutils literal notranslate"><span class="pre">m_surfaceReactions</span></code>), and it implements</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">getNeutralDensity</span></code>, <code class="docutils literal notranslate"><span class="pre">computeAlpha</span></code> and <code class="docutils literal notranslate"><span class="pre">computeEta</span></code>: the neutral density and the Townsend coefficients, which
+the stepper publishes as <code class="docutils literal notranslate"><span class="pre">stepper.alpha</span></code> and <code class="docutils literal notranslate"><span class="pre">stepper.eta</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">computeMobilities</span></code> and <code class="docutils literal notranslate"><span class="pre">computeDiffusionCoefficients</span></code>: the plasma species’ fluid transport coefficients as
+functions of time, position and field;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">updateReactionRates</span></code>: the KMC rates <span class="math notranslate nohighlight">\(c_r\)</span> in a cell, given the field, position, particle numbers, densities
+and their gradients, time step, grid spacing and volume fraction;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">secondaryEmissionEB</span></code> and <code class="docutils literal notranslate"><span class="pre">secondaryEmissionDomain</span></code>: the secondaries released at the embedded boundary and the
+domain boundary;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">physicsOptions</span></code>: the options of the <code class="docutils literal notranslate"><span class="pre">physics</span></code> block.</p></li>
+</ul>
+<p>Virtual functions with defaults cover the initial surface charge, surface and solid species, and extra plot
+variables.
+The KMC options shared by all models (<code class="docutils literal notranslate"><span class="pre">algorithm</span></code>, <code class="docutils literal notranslate"><span class="pre">crit_num</span></code>, <code class="docutils literal notranslate"><span class="pre">SSA_num</span></code>, <code class="docutils literal notranslate"><span class="pre">SSA_lim</span></code>, <code class="docutils literal notranslate"><span class="pre">prop_eps</span></code>,
+<code class="docutils literal notranslate"><span class="pre">max_iter</span></code>, <code class="docutils literal notranslate"><span class="pre">exit_tolerance</span></code>, <code class="docutils literal notranslate"><span class="pre">max_new_particles</span></code>, <code class="docutils literal notranslate"><span class="pre">max_new_photons</span></code> and <code class="docutils literal notranslate"><span class="pre">debug</span></code>) are listed in
+<a class="reference internal" href="../Reference/PlasmaModels.html#chap-referenceplasmamodels"><span class="std std-ref">Plasma models</span></a>.</p>
+</section>
+<section id="json-chemistry-itokmcjson">
+<span id="chap-itokmcjson"></span><h2>JSON chemistry (ItoKMCJSON)<a class="headerlink" href="#json-chemistry-itokmcjson" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ItoKMCJSON</span></code> reads the species, reactions, transport data and boundary emission from JSON.
+The chemistry is given inline as <code class="docutils literal notranslate"><span class="pre">stepper.physics.chemistry</span></code>, or read from the file named by
+<code class="docutils literal notranslate"><span class="pre">stepper.physics.chemistry_file</span></code> when <code class="docutils literal notranslate"><span class="pre">chemistry</span></code> is absent.
+A chemistry file may contain comments; a case file, and a chemistry given inline in it, may not.
+Other options of the <code class="docutils literal notranslate"><span class="pre">physics</span></code> block:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">unknown_keys</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;abort&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;warn&quot;</span></code>.
+Every object in the chemistry is checked against the keys the parser reads from it, and an unknown key is reported
+with the object it appears in, the allowed key it most likely misspells, and the list of allowed keys.
+Keys that are only read for some settings of another key (e.g. <code class="docutils literal notranslate"><span class="pre">species</span></code> of <code class="docutils literal notranslate"><span class="pre">particle</span> <span class="pre">placement</span></code>, read only by
+<code class="docutils literal notranslate"><span class="pre">downstream</span></code>) are unknown otherwise.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print_rates</span></code> (default <code class="docutils literal notranslate"><span class="pre">false</span></code>): write the fluid rate <span class="math notranslate nohighlight">\(k(E/N)\)</span> of every plasma reaction, in the order of
+the chemistry, to <code class="docutils literal notranslate"><span class="pre">print_rates_filename</span></code> (default <code class="docutils literal notranslate"><span class="pre">fluid_rates.dat</span></code>), for <span class="math notranslate nohighlight">\(E/N\)</span> from
+<code class="docutils literal notranslate"><span class="pre">print_rates_minEN</span></code> to <code class="docutils literal notranslate"><span class="pre">print_rates_maxEN</span></code> (default 1 to 1000 Td) at <code class="docutils literal notranslate"><span class="pre">print_rates_num_points</span></code> points (default
+200) with <code class="docutils literal notranslate"><span class="pre">print_rates_spacing</span></code> (default <code class="docutils literal notranslate"><span class="pre">exponential</span></code>), evaluated at <code class="docutils literal notranslate"><span class="pre">print_rates_pos</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code>: trace the parser.</p></li>
+</ul>
+<p>The top level of the chemistry has the keys</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 10.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gas</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Gas law and background species.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">eta</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Townsend ionization and attachment coefficients.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plasma</span> <span class="pre">species</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Îto and CDR species.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon</span> <span class="pre">species</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Photon species and their absorption coefficients.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plasma</span> <span class="pre">reactions</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Reactions between plasma species.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photoionization</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Photo-reactions.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">particle</span> <span class="pre">placement</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Where new particles are placed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">electrode</span> <span class="pre">emission</span></code>, <code class="docutils literal notranslate"><span class="pre">dielectric</span> <span class="pre">emission</span></code>, <code class="docutils literal notranslate"><span class="pre">domain</span> <span class="pre">emission</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Secondary emission.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">field</span> <span class="pre">emission</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Field emission.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">surface</span> <span class="pre">species</span></code>, <code class="docutils literal notranslate"><span class="pre">surface</span> <span class="pre">reactions</span></code>, <code class="docutils literal notranslate"><span class="pre">solid</span> <span class="pre">species</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Surface and solid species and their reactions.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All quantities are in SI units unless stated otherwise; <span class="math notranslate nohighlight">\(E/N\)</span> is in Townsend.
+Species names are unique across all kinds of species.
+Plasma, photon, surface and solid species names consist of letters, digits and underscores, not starting with a digit,
+because expressions refer to them (<code class="docutils literal notranslate"><span class="pre">stepper.cdr.N2_plus.phi</span></code>).</p>
+<section id="tabulated-data">
+<span id="chap-itokmcjsontables"></span><h3>Tabulated data<a class="headerlink" href="#tabulated-data" title="Link to this heading">#</a></h3>
+<p>Coefficients given as <code class="docutils literal notranslate"><span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;table</span> <span class="pre">vs</span> <span class="pre">E/N&quot;</span></code> are read from column data, e.g. BOLSIG+ output, into a
+<a class="reference internal" href="../Utilities/LookupTable.html#chap-lookuptable"><span class="std std-ref">LookupTable1D</span></a>.
+The keys are the same everywhere; <code class="docutils literal notranslate"><span class="pre">&lt;q&gt;</span></code> is the name of the tabulated quantity in each context (<code class="docutils literal notranslate"><span class="pre">alpha/N</span></code>,
+<code class="docutils literal notranslate"><span class="pre">eta/N</span></code>, <code class="docutils literal notranslate"><span class="pre">mu*N</span></code>, <code class="docutils literal notranslate"><span class="pre">D*N</span></code>, <code class="docutils literal notranslate"><span class="pre">eV</span></code>, <code class="docutils literal notranslate"><span class="pre">rate/N</span></code>):</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">file</span></code></p></td>
+<td><p>Data file (required).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">header</span></code></p></td>
+<td><p>Read the data from the line that equals this string up to the next empty line, as in BOLSIG+ output. Without
+it the whole file is read. Lines starting with <code class="docutils literal notranslate"><span class="pre">#</span></code> or <code class="docutils literal notranslate"><span class="pre">/</span></code> are skipped.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">E/N</span> <span class="pre">column</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;q&gt;</span> <span class="pre">column</span></code></p></td>
+<td><p>Columns holding <span class="math notranslate nohighlight">\(E/N\)</span> and the quantity (default 0 and 1).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">E/N</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">&lt;q&gt;</span></code></p></td>
+<td><p>Scale factors applied to the columns.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min</span> <span class="pre">E/N</span></code>, <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">E/N</span></code></p></td>
+<td><p>Truncate the table, after scaling.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num</span> <span class="pre">points</span></code>, <code class="docutils literal notranslate"><span class="pre">spacing</span></code></p></td>
+<td><p>Resample to this many points (default 1000) with <code class="docutils literal notranslate"><span class="pre">exponential</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">uniform</span></code> spacing.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dump</span></code></p></td>
+<td><p>Write the resampled table to this file.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="gas">
+<h3>Gas<a class="headerlink" href="#gas" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">gas/law</span></code> holds one or more named gas laws and selects one with <code class="docutils literal notranslate"><span class="pre">id</span></code>; <code class="docutils literal notranslate"><span class="pre">plot:</span> <span class="pre">true</span></code> adds the gas pressure,
+temperature and number density to the plot files.
+The only law type is <code class="docutils literal notranslate"><span class="pre">ideal</span></code>, with <code class="docutils literal notranslate"><span class="pre">temperature</span></code> (K) and <code class="docutils literal notranslate"><span class="pre">pressure</span></code> (Pa), from which the number density
+<span class="math notranslate nohighlight">\(N = pN_\textrm{A}/(RT)\)</span> follows.</p>
+<p><code class="docutils literal notranslate"><span class="pre">gas/background</span> <span class="pre">species</span></code> lists the neutral species with densities <span class="math notranslate nohighlight">\(N_i = \chi_i(\mathbf{x})N\)</span>.
+Each has an <code class="docutils literal notranslate"><span class="pre">id</span></code>, a <code class="docutils literal notranslate"><span class="pre">molar</span> <span class="pre">fraction</span></code>, and optionally <code class="docutils literal notranslate"><span class="pre">plot</span></code> (plot the molar fraction).
+The molar fraction is either <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;constant&quot;,</span> <span class="pre">&quot;value&quot;:</span> <span class="pre">...}</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;table</span> <span class="pre">vs</span> <span class="pre">height&quot;</span></code>, read from the
+two-column file <code class="docutils literal notranslate"><span class="pre">file</span></code> versus the coordinate <code class="docutils literal notranslate"><span class="pre">axis</span></code> (<code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> or <code class="docutils literal notranslate"><span class="pre">z</span></code>), with the optional keys
+<code class="docutils literal notranslate"><span class="pre">height</span> <span class="pre">column</span></code> (default 0), <code class="docutils literal notranslate"><span class="pre">molar</span> <span class="pre">fraction</span> <span class="pre">column</span></code> (default 1), <code class="docutils literal notranslate"><span class="pre">height</span> <span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">fraction</span> <span class="pre">scale</span></code>,
+<code class="docutils literal notranslate"><span class="pre">min</span> <span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">num</span> <span class="pre">points</span></code> (default 1000), <code class="docutils literal notranslate"><span class="pre">spacing</span></code> (default <code class="docutils literal notranslate"><span class="pre">uniform</span></code>) and <code class="docutils literal notranslate"><span class="pre">dump</span></code>.
+Molar fractions are not renormalized; a warning is issued if they do not sum to one at the origin.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"gas"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"law"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"air"</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"air"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ideal"</span><span class="p">,</span><span class="w"> </span><span class="nt">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="nt">"pressure"</span><span class="p">:</span><span class="w"> </span><span class="mf">1E5</span><span class="p">}</span>
+</span><span data-line="5"><span class="w">  </span><span class="p">},</span>
+</span><span data-line="6"><span class="w">  </span><span class="nt">"background species"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="7"><span class="w">    </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"N2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"molar fraction"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.8</span><span class="p">}},</span>
+</span><span data-line="8"><span class="w">    </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"O2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"molar fraction"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">},</span><span class="w"> </span><span class="nt">"plot"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+</span><span data-line="9"><span class="w">  </span><span class="p">]</span>
+</span><span data-line="10"><span class="p">}</span>
+</span></pre></div>
+</div>
+</section>
+<section id="townsend-coefficients">
+<h3>Townsend coefficients<a class="headerlink" href="#townsend-coefficients" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">alpha</span></code> and <code class="docutils literal notranslate"><span class="pre">eta</span></code> are required.
+They give <code class="docutils literal notranslate"><span class="pre">stepper.alpha</span></code> and <code class="docutils literal notranslate"><span class="pre">stepper.eta</span></code> for refinement criteria, and the rates of <code class="docutils literal notranslate"><span class="pre">alpha*v</span></code> and <code class="docutils literal notranslate"><span class="pre">eta*v</span></code>
+reactions.
+The <code class="docutils literal notranslate"><span class="pre">type</span></code> is</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">constant</span></code> with <code class="docutils literal notranslate"><span class="pre">value</span></code> (1/m);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">table</span> <span class="pre">vs</span> <span class="pre">E/N</span></code>, tabulating <span class="math notranslate nohighlight">\(\alpha/N\)</span> (<code class="docutils literal notranslate"><span class="pre">alpha/N</span> <span class="pre">column</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">alpha/N</span></code>) or <span class="math notranslate nohighlight">\(\eta/N\)</span> (<code class="docutils literal notranslate"><span class="pre">eta/N</span>
+<span class="pre">column</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">eta/N</span></code>), see <a class="reference internal" href="#chap-itokmcjsontables"><span class="std std-ref">Tabulated data</span></a>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">auto</span></code> with <code class="docutils literal notranslate"><span class="pre">species</span></code>: computed from the reactions as <span class="math notranslate nohighlight">\(\alpha = \sum_r k_r/\left(\mu E\right)\)</span>, summed over
+the reactions whose only plasma reactant is <code class="docutils literal notranslate"><span class="pre">species</span></code> and that increase it (decrease it for <span class="math notranslate nohighlight">\(\eta\)</span>), with
+the background densities included and <span class="math notranslate nohighlight">\(\mu\)</span> the mobility of <code class="docutils literal notranslate"><span class="pre">species</span></code>.
+This keeps the coefficients consistent with the reactions.
+<code class="docutils literal notranslate"><span class="pre">alpha*v</span></code> and <code class="docutils literal notranslate"><span class="pre">eta*v</span></code> reactions cannot be used with <code class="docutils literal notranslate"><span class="pre">auto</span></code>.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">plot:</span> <span class="pre">true</span></code> plots the coefficient; <code class="docutils literal notranslate"><span class="pre">preview</span></code> writes it versus <span class="math notranslate nohighlight">\(E/N\)</span> to the named file, controlled by
+<code class="docutils literal notranslate"><span class="pre">preview</span> <span class="pre">min</span> <span class="pre">E/N</span></code>, <code class="docutils literal notranslate"><span class="pre">preview</span> <span class="pre">max</span> <span class="pre">E/N</span></code>, <code class="docutils literal notranslate"><span class="pre">preview</span> <span class="pre">num</span> <span class="pre">points</span></code>, <code class="docutils literal notranslate"><span class="pre">preview</span> <span class="pre">spacing</span></code> and <code class="docutils literal notranslate"><span class="pre">preview</span> <span class="pre">pos</span></code>.</p>
+</section>
+<section id="plasma-species">
+<h3>Plasma species<a class="headerlink" href="#plasma-species" title="Link to this heading">#</a></h3>
+<p>Each entry of <code class="docutils literal notranslate"><span class="pre">plasma</span> <span class="pre">species</span></code> has</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">Z</span></code></p></td>
+<td><p>Name and charge number (required).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solver</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ito</span></code> or <code class="docutils literal notranslate"><span class="pre">cdr</span></code> (required).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mobile</span></code>, <code class="docutils literal notranslate"><span class="pre">diffusive</span></code></p></td>
+<td><p>Whether the species drifts and diffuses (required). A mobile species needs <code class="docutils literal notranslate"><span class="pre">mobility</span></code>, a diffusive one
+<code class="docutils literal notranslate"><span class="pre">diffusion</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mobility</span></code>, <code class="docutils literal notranslate"><span class="pre">diffusion</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;constant&quot;,</span> <span class="pre">&quot;value&quot;:</span> <span class="pre">...}</span></code>, <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;constant</span> <span class="pre">mu*N&quot;,</span> <span class="pre">&quot;value&quot;:</span> <span class="pre">...}</span></code> (resp. <code class="docutils literal notranslate"><span class="pre">constant</span> <span class="pre">D*N</span></code>),
+or <code class="docutils literal notranslate"><span class="pre">table</span> <span class="pre">vs</span> <span class="pre">E/N</span></code> with <span class="math notranslate nohighlight">\(\mu N\)</span> (resp. <span class="math notranslate nohighlight">\(DN\)</span>) tabulated.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">diffusion</span> <span class="pre">model</span></code></p></td>
+<td><p>Îto species only: <code class="docutils literal notranslate"><span class="pre">isotropic</span></code> (default), <code class="docutils literal notranslate"><span class="pre">forward</span> <span class="pre">isotropic</span></code> (the component of the hop against the drift
+direction is removed), or <code class="docutils literal notranslate"><span class="pre">none</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;gas&quot;}</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;constant&quot;,</span> <span class="pre">&quot;T&quot;:</span> <span class="pre">...}</span></code>, or <code class="docutils literal notranslate"><span class="pre">table</span> <span class="pre">vs</span> <span class="pre">E/N</span></code> with the mean energy
+in eV tabulated, converted with <span class="math notranslate nohighlight">\(T = 2\epsilon/(3k_\textrm{B})\)</span>. Used by temperature-dependent rates.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">initial</span> <span class="pre">particles</span></code></p></td>
+<td><p>Initial computational particles, see below.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial</span> <span class="pre">density</span></code></p></td>
+<td><p>A uniform initial density. Îto solvers sample it with <code class="docutils literal notranslate"><span class="pre">particles_per_cell</span></code> particles per cell.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">initial</span> <span class="pre">particles</span></code> is an array whose entries add up; each entry is one of</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">single</span> <span class="pre">particle</span></code>: <code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">weight</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">uniform</span> <span class="pre">distribution</span></code>: <code class="docutils literal notranslate"><span class="pre">low</span> <span class="pre">corner</span></code>, <code class="docutils literal notranslate"><span class="pre">high</span> <span class="pre">corner</span></code>, <code class="docutils literal notranslate"><span class="pre">num</span> <span class="pre">particles</span></code>, <code class="docutils literal notranslate"><span class="pre">weight</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sphere</span> <span class="pre">distribution</span></code>: <code class="docutils literal notranslate"><span class="pre">center</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code>, <code class="docutils literal notranslate"><span class="pre">num</span> <span class="pre">particles</span></code>, <code class="docutils literal notranslate"><span class="pre">weight</span></code> (uniform in a ball);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gaussian</span> <span class="pre">distribution</span></code>: <code class="docutils literal notranslate"><span class="pre">center</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code> (the standard deviation of each coordinate), <code class="docutils literal notranslate"><span class="pre">num</span> <span class="pre">particles</span></code>,
+<code class="docutils literal notranslate"><span class="pre">weight</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code>: particles read from <code class="docutils literal notranslate"><span class="pre">file</span></code>, with <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">column</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">column</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">column</span></code> and <code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">column</span></code> (default 0 to
+3).</p></li>
+</ul>
+<p>The initial particles of a CDR species are deposited on the mesh with nearest-grid-point.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"plasma species"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Z"</span><span class="p">:</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ito"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mobile"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"diffusive"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"mobility"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"table vs E/N"</span><span class="p">,</span><span class="w"> </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bolsig_air.dat"</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">                  </span><span class="nt">"header"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E/N (Td)\tMobility *N (1/m/V/s)"</span><span class="p">},</span>
+</span><span data-line="6"><span class="w">    </span><span class="nt">"diffusion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"table vs E/N"</span><span class="p">,</span><span class="w"> </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bolsig_air.dat"</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">                  </span><span class="nt">"header"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E/N (Td)\tDiffusion coefficient *N (1/m/s)"</span><span class="p">},</span>
+</span><span data-line="8"><span class="w">    </span><span class="nt">"initial particles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="9"><span class="w">      </span><span class="p">{</span><span class="nt">"gaussian distribution"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"center"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="nt">"radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">1E-4</span><span class="p">,</span><span class="w"> </span><span class="nt">"num particles"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="nt">"weight"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}}</span>
+</span><span data-line="10"><span class="w">    </span><span class="p">]</span>
+</span><span data-line="11"><span class="w">  </span><span class="p">},</span>
+</span><span data-line="12"><span class="w">  </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"N2_plus"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Z"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"solver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cdr"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mobile"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"diffusive"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span>
+</span><span data-line="13"><span class="p">]</span>
+</span></pre></div>
+</div>
+</section>
+<section id="photon-species">
+<h3>Photon species<a class="headerlink" href="#photon-species" title="Link to this heading">#</a></h3>
+<p>Each entry of <code class="docutils literal notranslate"><span class="pre">photon</span> <span class="pre">species</span></code> has an <code class="docutils literal notranslate"><span class="pre">id</span></code> and an absorption coefficient <code class="docutils literal notranslate"><span class="pre">kappa</span></code> (1/m):</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;constant&quot;,</span> <span class="pre">&quot;value&quot;:</span> <span class="pre">...}</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stochastic</span> <span class="pre">A</span></code>, which draws a frequency <span class="math notranslate nohighlight">\(f\)</span> uniformly in <span class="math notranslate nohighlight">\([f_1,f_2]\)</span> for every photon and sets</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\kappa = \chi_\textrm{min}p_i\left(\frac{\chi_\textrm{max}}{\chi_\textrm{min}}\right)^{\frac{f-f_1}{f_2-f_1}},\]</div>
+</div>
+<p>with keys <code class="docutils literal notranslate"><span class="pre">f1</span></code>, <code class="docutils literal notranslate"><span class="pre">f2</span></code>, <code class="docutils literal notranslate"><span class="pre">chi</span> <span class="pre">min</span></code>, <code class="docutils literal notranslate"><span class="pre">chi</span> <span class="pre">max</span></code> (1/(m Pa)), and <code class="docutils literal notranslate"><span class="pre">neutral</span></code>, the background species whose partial
+pressure <span class="math notranslate nohighlight">\(p_i\)</span> is used;</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stochastic</span> <span class="pre">B</span></code>, the same with the exponent a uniform random number in <span class="math notranslate nohighlight">\([0,1]\)</span> (keys <code class="docutils literal notranslate"><span class="pre">chi</span> <span class="pre">min</span></code>, <code class="docutils literal notranslate"><span class="pre">chi</span> <span class="pre">max</span></code>,
+<code class="docutils literal notranslate"><span class="pre">neutral</span></code>).</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>Plasma reactions<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>Each entry of <code class="docutils literal notranslate"><span class="pre">plasma</span> <span class="pre">reactions</span></code> has a <code class="docutils literal notranslate"><span class="pre">reaction</span></code> string and a rate <code class="docutils literal notranslate"><span class="pre">type</span></code>.</p>
+<section id="reaction-strings">
+<h4>Reaction strings<a class="headerlink" href="#reaction-strings" title="Link to this heading">#</a></h4>
+<p>A reaction string has the form <code class="docutils literal notranslate"><span class="pre">&quot;e</span> <span class="pre">+</span> <span class="pre">N2</span> <span class="pre">-&gt;</span> <span class="pre">e</span> <span class="pre">+</span> <span class="pre">e</span> <span class="pre">+</span> <span class="pre">N2_plus&quot;</span></code>; species are separated by whitespace and <code class="docutils literal notranslate"><span class="pre">+</span></code>.
+Reactants are background or plasma species; products are plasma or photon species.
+Background species among the products are ignored, and a product in brackets, <code class="docutils literal notranslate"><span class="pre">(O)</span></code>, is ignored as well, which
+documents products that are not tracked.
+A reaction that does not conserve charge gives a warning.
+The wildcard <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> expands one entry into several: with <code class="docutils literal notranslate"><span class="pre">&quot;&#64;&quot;:</span> <span class="pre">[&quot;A&quot;,</span> <span class="pre">&quot;B&quot;]</span></code>, every <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> in the string is replaced by
+<code class="docutils literal notranslate"><span class="pre">A</span></code> in one reaction and by <code class="docutils literal notranslate"><span class="pre">B</span></code> in another.</p>
+</section>
+<section id="rates">
+<h4>Rates<a class="headerlink" href="#rates" title="Link to this heading">#</a></h4>
+<p>The rates are the fluid rates <span class="math notranslate nohighlight">\(k\)</span> of the reaction rate equation, in
+<span class="math notranslate nohighlight">\(\textrm{m}^{3(n-1)}\textrm{s}^{-1}\)</span> for a reaction with <span class="math notranslate nohighlight">\(n\)</span> reactants (background species included).</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 30.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></th>
+<th class="head"><p>Keys</p></th>
+<th class="head"><p>Rate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">constant</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">value</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha*v</span></code>, <code class="docutils literal notranslate"><span class="pre">eta*v</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">species</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha\mu E\)</span> (resp. <span class="math notranslate nohighlight">\(\eta\mu E\)</span>), with <span class="math notranslate nohighlight">\(\mu\)</span> the mobility of <code class="docutils literal notranslate"><span class="pre">species</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table</span> <span class="pre">vs</span> <span class="pre">E/N</span></code></p></td>
+<td><p>see <a class="reference internal" href="#chap-itokmcjsontables"><span class="std std-ref">Tabulated data</span></a>, with <code class="docutils literal notranslate"><span class="pre">rate/N</span> <span class="pre">column</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span> <span class="pre">rate/N</span></code></p></td>
+<td><p>tabulated <span class="math notranslate nohighlight">\(k(E/N)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">function</span> <span class="pre">E/N</span> <span class="pre">exp</span> <span class="pre">A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">c1</span></code> … <code class="docutils literal notranslate"><span class="pre">c5</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(c_1\exp\left[-\left(\frac{c_2}{c_3 + c_4E/N}\right)^{c_5}\right]\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">function</span> <span class="pre">T</span> <span class="pre">A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">c1</span></code>, <code class="docutils literal notranslate"><span class="pre">c2</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(c_1T^{c_2}\)</span>, with <span class="math notranslate nohighlight">\(T\)</span> the temperature of the species <code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">function</span> <span class="pre">T1T2</span> <span class="pre">A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">c1</span></code>, <code class="docutils literal notranslate"><span class="pre">c2</span></code>, <code class="docutils literal notranslate"><span class="pre">T1</span></code>, <code class="docutils literal notranslate"><span class="pre">T2</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(c_1\left(T_1/T_2\right)^{c_2}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The temperature of a background species is the gas temperature.
+<span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\eta\)</span> already contain the neutral density, so <code class="docutils literal notranslate"><span class="pre">alpha*v</span></code> and <code class="docutils literal notranslate"><span class="pre">eta*v</span></code> reactions should not
+list neutrals as reactants (<code class="docutils literal notranslate"><span class="pre">&quot;e</span> <span class="pre">-&gt;</span> <span class="pre">e</span> <span class="pre">+</span> <span class="pre">e</span> <span class="pre">+</span> <span class="pre">M_plus&quot;</span></code>), or the density enters twice.</p>
+</section>
+<section id="modifiers">
+<h4>Modifiers<a class="headerlink" href="#modifiers" title="Link to this heading">#</a></h4>
+<p>The following optional keys multiply the rate; they apply in combination:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scale</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\rightarrow\nu k\)</span>. With <span class="math notranslate nohighlight">\(\nu = 0\)</span> the reaction stays in the network but never fires.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">efficiency</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\rightarrow\nu k\)</span>, the same as <code class="docutils literal notranslate"><span class="pre">scale</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">efficiency</span> <span class="pre">vs</span> <span class="pre">E/N</span></code>, <code class="docutils literal notranslate"><span class="pre">efficiency</span> <span class="pre">vs</span> <span class="pre">E</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\rightarrow\nu k\)</span> with <span class="math notranslate nohighlight">\(\nu\)</span> read from a two-column file versus <span class="math notranslate nohighlight">\(E/N\)</span> (Td) or <span class="math notranslate nohighlight">\(E\)</span>
+(V/m).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quenching</span> <span class="pre">pressure</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\rightarrow k\,p_q/\left(p_q + p\right)\)</span>, with <span class="math notranslate nohighlight">\(p_q\)</span> in Pa.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quenching</span> <span class="pre">rates</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\rightarrow k\,k_r/\left(k_r + k_p + k_q\right)\)</span> with <span class="math notranslate nohighlight">\(k_q = (k_q/N)N\)</span>; keys <code class="docutils literal notranslate"><span class="pre">kr</span></code>, <code class="docutils literal notranslate"><span class="pre">kp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">kq/N</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gradient</span> <span class="pre">correction</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\rightarrow k f\)</span> with
+<span class="math notranslate nohighlight">\(f = 1 + \mathbf{E}\cdot\left(D_i\nabla n_i\right)/\left(n_i\mu_iE^2\right)\)</span>, clipped to
+<span class="math notranslate nohighlight">\([0,1]\)</span>, for the named species <span class="math notranslate nohighlight">\(i\)</span>, which must be mobile and diffusive.
+For an <code class="docutils literal notranslate"><span class="pre">alpha*v</span></code> ionization this computes the source from the full electron flux, so electrons diffusing
+against the field ionize less.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">limit</span> <span class="pre">max</span> <span class="pre">k*dt</span></code></p></td>
+<td><p>Limit <span class="math notranslate nohighlight">\(k\prod_jN_j\)</span> (the rate with the background densities <span class="math notranslate nohighlight">\(N_j\)</span> absorbed) to this value divided
+by <span class="math notranslate nohighlight">\(\Delta t\)</span>. Changes the physics; meaningful for reactions with a single plasma reactant.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ppc</span> <span class="pre">threshold</span></code></p></td>
+<td><p>Switch the reaction on or off by the number of particles in the cell, see below.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">plot:</span> <span class="pre">true</span></code> adds the rate <span class="math notranslate nohighlight">\(k\)</span> (without the background densities) to the plot files as
+<code class="docutils literal notranslate"><span class="pre">stepper.physics.&lt;description&gt;</span></code>, where <code class="docutils literal notranslate"><span class="pre">description</span></code> defaults to the reaction string.</p>
+</section>
+<section id="grid-dependent-reactions-and-hybrid-species">
+<span id="chap-itokmcjsonhybrid"></span><h4>Grid-dependent reactions and hybrid species<a class="headerlink" href="#grid-dependent-reactions-and-hybrid-species" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">ppc</span> <span class="pre">threshold</span></code> makes a reaction fire only in cells with many or few particles:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"ppc threshold"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"e"</span><span class="p">,</span><span class="w"> </span><span class="s2">"e_f"</span><span class="p">],</span><span class="w"> </span><span class="nt">"ppc"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="nt">"valid region"</span><span class="p">:</span><span class="w"> </span><span class="s2">"below"</span><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>The reaction is active where the number of physical particles of the listed species, summed, is above (<code class="docutils literal notranslate"><span class="pre">&quot;valid</span>
+<span class="pre">region&quot;:</span> <span class="pre">&quot;above&quot;</span></code>) or below (<code class="docutils literal notranslate"><span class="pre">&quot;below&quot;</span></code>) <code class="docutils literal notranslate"><span class="pre">ppc</span></code>, and inactive elsewhere.
+All three keys are required.</p>
+<p>This lets one physical species be tracked as particles where it is scarce and as a density where it is abundant.
+With an Îto species <code class="docutils literal notranslate"><span class="pre">e</span></code> and a CDR species <code class="docutils literal notranslate"><span class="pre">e_f</span></code> with the same charge and transport data, two fast first-order
+reactions convert between the two representations:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"plasma reactions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e -&gt; e_f"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">1E12</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">   </span><span class="nt">"ppc threshold"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"e"</span><span class="p">,</span><span class="w"> </span><span class="s2">"e_f"</span><span class="p">],</span><span class="w"> </span><span class="nt">"ppc"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="nt">"valid region"</span><span class="p">:</span><span class="w"> </span><span class="s2">"above"</span><span class="p">}},</span>
+</span><span data-line="4"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e_f -&gt; e"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">1E12</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">   </span><span class="nt">"ppc threshold"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"e"</span><span class="p">,</span><span class="w"> </span><span class="s2">"e_f"</span><span class="p">],</span><span class="w"> </span><span class="nt">"ppc"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="nt">"valid region"</span><span class="p">:</span><span class="w"> </span><span class="s2">"below"</span><span class="p">}},</span>
+</span><span data-line="6"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"@ -&gt; @ + @ + N2_plus"</span><span class="p">,</span><span class="w"> </span><span class="nt">"@"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"e"</span><span class="p">,</span><span class="w"> </span><span class="s2">"e_f"</span><span class="p">],</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alpha*v"</span><span class="p">,</span><span class="w"> </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e"</span><span class="p">}</span>
+</span><span data-line="7"><span class="p">]</span>
+</span></pre></div>
+</div>
+<p>The gap between the two thresholds keeps cells from switching back and forth.
+Every reaction of the species must be given for both representations, which the wildcard makes compact.</p>
+</section>
+<section id="reactions-in-the-time-step">
+<span id="chap-itokmcjsondt"></span><h4>Reactions in the time step<a class="headerlink" href="#reactions-in-the-time-step" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">include_dt_calc</span></code> (default <code class="docutils literal notranslate"><span class="pre">true</span></code>) selects whether a reaction enters the physics time step
+(<a class="reference internal" href="#chap-itokmcphysicsdt"><span class="std std-ref">Time step</span></a>).
+Excluding all but the ionizing reactions is usually sufficient, and avoids detachment limiting the time step outside
+the ionization region.</p>
+</section>
+</section>
+<section id="particle-placement">
+<span id="chap-itokmcjsonparticleplacement"></span><h3>Particle placement<a class="headerlink" href="#particle-placement" title="Link to this heading">#</a></h3>
+<p>The reactions give the number of new particles in a cell; <code class="docutils literal notranslate"><span class="pre">particle</span> <span class="pre">placement</span></code> sets where they go:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">random</span></code> (default)</dt><dd><p>Uniformly in the gas part of the cell.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">centroid</span></code></dt><dd><p>On the cell centroid. This creates no space charge inside the cell.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">parent</span></code></dt><dd><p>On top of a particle of the same species already in the cell, drawn with probability proportional to its weight.
+This introduces no sub-cell transport of its own.
+A cell without particles of that species falls back to <code class="docutils literal notranslate"><span class="pre">random</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">downstream</span></code></dt><dd><p>Uniformly in the part of the cell downstream of the particles of <code class="docutils literal notranslate"><span class="pre">species</span></code> (an Îto species, usually the
+electrons), computed from an upstream position in the cell.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">random</span></code> and <code class="docutils literal notranslate"><span class="pre">centroid</span></code> can put secondary particles in the wake of the primaries, a source of numerical diffusion
+that <code class="docutils literal notranslate"><span class="pre">parent</span></code> and <code class="docutils literal notranslate"><span class="pre">downstream</span></code> avoid.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"particle placement"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"downstream"</span><span class="p">,</span><span class="w"> </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e"</span><span class="p">}</span>
+</span></pre></div>
+</div>
+</section>
+<section id="id3">
+<h3>Photoionization<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>Each entry of <code class="docutils literal notranslate"><span class="pre">photoionization</span></code> has a <code class="docutils literal notranslate"><span class="pre">reaction</span></code> and optionally an <code class="docutils literal notranslate"><span class="pre">efficiency</span></code> (default 1); <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> wildcards are
+allowed.
+The left-hand side is one photon species, optionally with background species, which are ignored; plasma species are not
+allowed.
+The products are plasma species.
+With photon production pre-scaled by the photoionization probability:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"plasma reactions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e + N2 -&gt; e + Y + (N2)"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alpha*v"</span><span class="p">,</span><span class="w"> </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e"</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">   </span><span class="nt">"efficiency"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.06</span><span class="p">,</span><span class="w"> </span><span class="nt">"quenching pressure"</span><span class="p">:</span><span class="w"> </span><span class="mf">4000.0</span><span class="p">}</span>
+</span><span data-line="4"><span class="p">],</span>
+</span><span data-line="5"><span class="nt">"photoionization"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="6"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y + (O2) -&gt; e + O2_plus"</span><span class="p">}</span>
+</span><span data-line="7"><span class="p">]</span>
+</span></pre></div>
+</div>
+<p>With late evaluation, all photons are created and the pathways carry the probabilities; the null pathway must be
+written explicitly:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"photoionization"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y -&gt; e + O2_plus"</span><span class="p">,</span><span class="w"> </span><span class="nt">"efficiency"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y -&gt; (null)"</span><span class="p">,</span><span class="w">      </span><span class="nt">"efficiency"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9</span><span class="p">}</span>
+</span><span data-line="4"><span class="p">]</span>
+</span></pre></div>
+</div>
+</section>
+<section id="secondary-emission">
+<span id="chap-itokmcjsonsecondaryemission"></span><h3>Secondary emission<a class="headerlink" href="#secondary-emission" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">electrode</span> <span class="pre">emission</span></code>, <code class="docutils literal notranslate"><span class="pre">dielectric</span> <span class="pre">emission</span></code> and <code class="docutils literal notranslate"><span class="pre">domain</span> <span class="pre">emission</span></code> list the reactions triggered when an Îto
+particle or a photon reaches an electrode, a dielectric, or a face of the domain.
+Each entry has a <code class="docutils literal notranslate"><span class="pre">reaction</span></code> with one impinging Îto or photon species on the left-hand side and Îto species (or
+<code class="docutils literal notranslate"><span class="pre">(null)</span></code>) on the right-hand side, and either an <code class="docutils literal notranslate"><span class="pre">efficiency</span></code> or, with an <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> wildcard, an <code class="docutils literal notranslate"><span class="pre">efficiencies</span></code> array
+with one value per wildcard expansion.
+When an impinging particle is absorbed, one of its reactions is drawn with probabilities <span class="math notranslate nohighlight">\(\nu_j/\sum_j\nu_j\)</span>;
+the efficiencies need not sum to one, so a null pathway is required to get an emission probability below one:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"dielectric emission"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y -&gt; @"</span><span class="p">,</span><span class="w"> </span><span class="nt">"@"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"e"</span><span class="p">,</span><span class="w"> </span><span class="s2">"(null)"</span><span class="p">],</span><span class="w"> </span><span class="nt">"efficiencies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.9</span><span class="p">]}</span>
+</span><span data-line="3"><span class="p">]</span>
+</span></pre></div>
+</div>
+<p>Charged secondaries are released only where the field pushes them away from the surface (negative ones from cathodes,
+positive ones from anodes); neutral secondaries are always released.
+Secondaries are placed randomly in the gas part of the cut cell.
+CDR species neither trigger nor receive secondary emission; their flux into the embedded boundary is outflow.</p>
+<section id="emission-on-the-domain-boundary">
+<span id="chap-itokmcdomainemission"></span><h4>Emission on the domain boundary<a class="headerlink" href="#emission-on-the-domain-boundary" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">domain</span> <span class="pre">emission</span></code> entries also list the faces they apply to in <code class="docutils literal notranslate"><span class="pre">boundaries</span></code>, from <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">lo</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">hi</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">lo</span></code>,
+<code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">hi</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">lo</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">hi</span></code>; faces in a direction the build does not have are skipped, so one chemistry serves 2D
+and 3D.
+The primaries are the particles and photons that leave the domain through that face; a primary leaving through an edge
+or corner cell is assigned to the nearest face, and periodic faces do not emit.
+Secondaries are released uniformly in the cell next to the face (in its gas part if the cell is cut).
+Domain faces carry no surface charge, and CDR fluxes through them are set by the CDR solver’s boundary conditions.</p>
+</section>
+</section>
+<section id="surface-species">
+<span id="chap-itokmcsurfacespecies"></span><h3>Surface species<a class="headerlink" href="#surface-species" title="Link to this heading">#</a></h3>
+<p>Charged states bound to dielectric surfaces, such as trapped electrons or adsorbed ions, are declared in
+<code class="docutils literal notranslate"><span class="pre">surface</span> <span class="pre">species</span></code>, each with an <code class="docutils literal notranslate"><span class="pre">id</span></code>, a charge number <code class="docutils literal notranslate"><span class="pre">Z</span></code> and an optional <code class="docutils literal notranslate"><span class="pre">initial</span> <span class="pre">density</span></code>
+(<span class="math notranslate nohighlight">\(\textrm{m}^{-2}\)</span>, default 0).
+Each is stored as an areal density on the dielectric cut cells, with its own <code class="docutils literal notranslate"><span class="pre">SurfaceODESolver</span></code>.</p>
+<p>The surface charge <span class="math notranslate nohighlight">\(\sigma\)</span> remains the record of the charge on the surface; it is updated by the primaries and
+secondaries exactly as without surface species, and the initial surface species densities are added to it.
+The surface species are a breakdown of <span class="math notranslate nohighlight">\(\sigma\)</span>.
+The step report lists the charge of each surface species and the unassigned part of the surface charge,
+<span class="math notranslate nohighlight">\(\sigma - \sum_s Z_sq_\textrm{e}n_s\)</span> integrated over the surface.
+A charged particle that hits a dielectric is always absorbed and its charge always goes into <span class="math notranslate nohighlight">\(\sigma\)</span>; unless a
+reaction assigns it to a surface species, it is unassigned.
+Unassigned charge acts on the field but no reaction can consume it.
+A warning is issued at start-up for every charged Îto species that has no <code class="docutils literal notranslate"><span class="pre">dielectric</span> <span class="pre">emission</span></code> reaction with a
+surface species.</p>
+<p>Surface species may appear on both sides of <code class="docutils literal notranslate"><span class="pre">dielectric</span> <span class="pre">emission</span></code> reactions, next to the one impinging species, but
+not in <code class="docutils literal notranslate"><span class="pre">electrode</span> <span class="pre">emission</span></code> or <code class="docutils literal notranslate"><span class="pre">domain</span> <span class="pre">emission</span></code>.
+Typical reactions are capture, neutralization and photodetachment:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"dielectric emission"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e -&gt; e_s"</span><span class="p">,</span><span class="w">                </span><span class="nt">"efficiency"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"O2_plus + e_s -&gt; (null)"</span><span class="p">,</span><span class="w"> </span><span class="nt">"efficiency"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">},</span>
+</span><span data-line="4"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y + e_s -&gt; e"</span><span class="p">,</span><span class="w">            </span><span class="nt">"efficiency"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">},</span>
+</span><span data-line="5"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y -&gt; (null)"</span><span class="p">,</span><span class="w">             </span><span class="nt">"efficiency"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.99</span><span class="p">}</span>
+</span><span data-line="6"><span class="p">]</span>
+</span></pre></div>
+</div>
+<p>In each cut cell the surface densities are converted to whole numbers of surface particles, and a pathway that
+consumes surface species fires at most as often as these are available; where it does not fire, the primary is
+absorbed and its charge is unassigned.
+A pathway with surface species fires only if all its charged products can be released, and must conserve charge or
+the run stops.
+Without a neutralization reaction, a positive ion landing on trapped electrons leaves them in place: the total charge
+is right, but the number of trapped electrons is too high.</p>
+<p><code class="docutils literal notranslate"><span class="pre">surface</span> <span class="pre">reactions</span></code> holds first-order reactions of the surface species, such as desorption.
+Each has one surface species on the left-hand side, Îto or surface species (or <code class="docutils literal notranslate"><span class="pre">(null)</span></code>) on the right-hand side,
+and a <code class="docutils literal notranslate"><span class="pre">rate</span></code> (<span class="math notranslate nohighlight">\(\textrm{s}^{-1}\)</span>):</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"surface reactions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e_s -&gt; e"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">1E3</span><span class="p">}</span>
+</span><span data-line="3"><span class="p">]</span>
+</span></pre></div>
+</div>
+<p>They are sampled exactly over the step: of the <span class="math notranslate nohighlight">\(N\)</span> surface particles in a cut cell, a binomial number with
+probability <span class="math notranslate nohighlight">\(1-\exp\left(-K\Delta t\right)\)</span>, <span class="math notranslate nohighlight">\(K = \sum_jk_j\)</span>, reacts, distributed over the reactions by a
+multinomial draw with probabilities <span class="math notranslate nohighlight">\(k_j/K\)</span>.
+A reaction whose charged products the field would push back onto the surface does not fire.
+Surface reactions do not restrict the time step.
+Restarting from a checkpoint without surface species sets them to zero, with a warning.</p>
+</section>
+<section id="solid-species">
+<span id="chap-itokmcsolidspecies"></span><h3>Solid species<a class="headerlink" href="#solid-species" title="Link to this heading">#</a></h3>
+<p>Charge carriers inside dielectrics are declared in <code class="docutils literal notranslate"><span class="pre">solid</span> <span class="pre">species</span></code>, each with an <code class="docutils literal notranslate"><span class="pre">id</span></code>, a charge number <code class="docutils literal notranslate"><span class="pre">Z</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mobility</span></code> and <code class="docutils literal notranslate"><span class="pre">diffusion</span></code> (both <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;constant&quot;,</span> <span class="pre">&quot;value&quot;:</span> <span class="pre">...}</span></code>; zero turns that transport off), an optional
+<code class="docutils literal notranslate"><span class="pre">initial</span> <span class="pre">density</span></code> (<span class="math notranslate nohighlight">\(\textrm{m}^{-3}\)</span>, default 0), and optional <code class="docutils literal notranslate"><span class="pre">domain</span> <span class="pre">bc</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"solid species"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e_d"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Z"</span><span class="p">:</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">   </span><span class="nt">"mobility"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">1E-10</span><span class="p">},</span>
+</span><span data-line="4"><span class="w">   </span><span class="nt">"diffusion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">},</span>
+</span><span data-line="5"><span class="w">   </span><span class="nt">"domain bc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"y.lo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wall"</span><span class="p">}}</span>
+</span><span data-line="6"><span class="p">]</span>
+</span></pre></div>
+</div>
+<p>Each solid species is transported explicitly by its own CDR solver on the solid phase, with drift
+<span class="math notranslate nohighlight">\(\textrm{sgn}(Z)\mu\mathbf{E}\)</span> in the field inside the dielectric, and restricts the time step through its CFL
+condition and its relaxation time <span class="math notranslate nohighlight">\(\epsilon_0/\sigma_s\)</span>, <span class="math notranslate nohighlight">\(\sigma_s = \sum_s|Z_s|q_\textrm{e}\mu_sn_s\)</span>.
+The diffusive flux is zero through all boundaries.
+<code class="docutils literal notranslate"><span class="pre">domain</span> <span class="pre">bc</span></code> sets <code class="docutils literal notranslate"><span class="pre">outflow</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">wall</span></code> per side (<code class="docutils literal notranslate"><span class="pre">x.lo</span></code>, <code class="docutils literal notranslate"><span class="pre">x.hi</span></code>, <code class="docutils literal notranslate"><span class="pre">y.lo</span></code>, …); the <code class="docutils literal notranslate"><span class="pre">bc</span></code> options of
+the CDR solver class apply to the gas species only.
+Their space charge enters the field solve, but their conductivity is not part of the semi-implicit solve.</p>
+<p>Solid species exchange charge with the plasma only through the surface species, by <code class="docutils literal notranslate"><span class="pre">surface</span> <span class="pre">reactions</span></code> entries:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"surface reactions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e_s -&gt; e_d"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">1E3</span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e_d -&gt; e_s"</span><span class="p">}</span>
+</span><span data-line="4"><span class="p">]</span>
+</span></pre></div>
+</div>
+<p>An injection entry (a surface species to solid and optionally surface species, with a <code class="docutils literal notranslate"><span class="pre">rate</span></code>) is sampled like the
+other surface reactions, and moves its charge from the surface charge to the solid species.
+Solid species that drift out of the dielectric where it meets the gas arrive at the surface and their charge is added
+to the surface charge; an arrival entry (a solid species to surface species, without <code class="docutils literal notranslate"><span class="pre">rate</span></code>, at most one per solid
+species) assigns it to surface species.
+Solid species that leave the dielectric elsewhere, e.g. into an electrode or through an <code class="docutils literal notranslate"><span class="pre">outflow</span></code> side, leave the
+simulation.
+Injection and arrival must conserve charge.
+In a cut cell with several gas or solid volumes the surface exchanges with the first of each.
+The step report lists the solid charge <code class="docutils literal notranslate"><span class="pre">Qsolid</span></code> and includes it in <code class="docutils literal notranslate"><span class="pre">Qtot</span></code>.
+Solid species are only solved for when the geometry has dielectrics; restarting from a checkpoint without them sets
+them to zero, with a warning.</p>
+</section>
+<section id="field-emission">
+<h3>Field emission<a class="headerlink" href="#field-emission" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">field</span> <span class="pre">emission</span></code> entries emit a negatively charged Îto <code class="docutils literal notranslate"><span class="pre">species</span></code> from cathode surfaces.
+<code class="docutils literal notranslate"><span class="pre">surface</span></code> is <code class="docutils literal notranslate"><span class="pre">electrode</span></code>, <code class="docutils literal notranslate"><span class="pre">dielectric</span></code>, <code class="docutils literal notranslate"><span class="pre">domain</span></code> (with a <code class="docutils literal notranslate"><span class="pre">boundaries</span></code> array as for <code class="docutils literal notranslate"><span class="pre">domain</span> <span class="pre">emission</span></code>), or a
+material name (<a class="reference internal" href="#chap-itokmcmaterials"><span class="std std-ref">Surface physics per material</span></a>).
+In each boundary cell a Poisson-distributed number of particles with mean <span class="math notranslate nohighlight">\(JA\Delta t/q_\textrm{e}\)</span> is placed at
+the cell centroid, <span class="math notranslate nohighlight">\(A\)</span> being the boundary area.
+The <code class="docutils literal notranslate"><span class="pre">type</span></code> is</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">fowler-nordheim</span></code> with <code class="docutils literal notranslate"><span class="pre">work</span></code> (<span class="math notranslate nohighlight">\(\phi\)</span>, eV) and <code class="docutils literal notranslate"><span class="pre">beta</span></code>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[J = \frac{aF^2}{\phi}\exp\left(-\frac{v(f)\,b\,\phi^{3/2}}{F}\right),\qquad
+F = \beta E\times 10^{-9}\,\textrm{V}/\textrm{nm},\]</div>
+</div>
+<p>with <span class="math notranslate nohighlight">\(a = 1.541434\times 10^{-6}\,\textrm{A}\,\textrm{eV}\,\textrm{V}^{-2}\)</span>,
+<span class="math notranslate nohighlight">\(b = 6.830890\,\textrm{eV}^{-3/2}\textrm{V}\,\textrm{nm}^{-1}\)</span>, <span class="math notranslate nohighlight">\(v(f) = 1 - f + \tfrac{1}{6}f\ln f\)</span> and
+<span class="math notranslate nohighlight">\(f = 1.439964\,F/\phi^2\)</span>;</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">schottky</span></code> with <code class="docutils literal notranslate"><span class="pre">work</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">temperature</span></code> (<span class="math notranslate nohighlight">\(T\)</span>, K) and <code class="docutils literal notranslate"><span class="pre">lambda</span></code>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[J = \lambda A_0T^2\exp\left(-\frac{\left(\phi-\Delta\phi\right)q_\textrm{e}}{k_\textrm{B}T}\right),\qquad
+\Delta\phi = \sqrt{\frac{q_\textrm{e}\beta E}{4\pi\epsilon_0}},\]</div>
+</div>
+<p>with <span class="math notranslate nohighlight">\(A_0 = 1.20173\times 10^6\,\textrm{A}\,\textrm{m}^{-2}\textrm{K}^{-2}\)</span>.</p>
+</li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"field emission"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e"</span><span class="p">,</span><span class="w"> </span><span class="nt">"surface"</span><span class="p">:</span><span class="w"> </span><span class="s2">"electrode"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fowler-nordheim"</span><span class="p">,</span><span class="w"> </span><span class="nt">"work"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"beta"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="p">{</span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e"</span><span class="p">,</span><span class="w"> </span><span class="nt">"surface"</span><span class="p">:</span><span class="w"> </span><span class="s2">"domain"</span><span class="p">,</span><span class="w"> </span><span class="nt">"boundaries"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"y lo"</span><span class="p">],</span>
+</span><span data-line="4"><span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"schottky"</span><span class="p">,</span><span class="w"> </span><span class="nt">"work"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"beta"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="nt">"lambda"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">}</span>
+</span><span data-line="5"><span class="p">]</span>
+</span></pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The emitted current scales with the emitter area, which the model takes as the cut-cell boundary area.
+<span class="math notranslate nohighlight">\(\beta\)</span> describes field enhancement at unresolved protrusions, but the model has no notion of their effective
+area.</p>
+</div>
+</section>
+<section id="surface-physics-per-material">
+<span id="chap-itokmcmaterials"></span><h3>Surface physics per material<a class="headerlink" href="#surface-physics-per-material" title="Link to this heading">#</a></h3>
+<p>A geometry can name the materials of its electrodes and dielectrics; a geometry read from an <code class="docutils literal notranslate"><span class="pre">.ebg</span></code> file names them
+after the file’s materials (see <a class="reference internal" href="../Source/ComputationalGeometry.html#chap-ebgfile"><span class="std std-ref">Geometries from .ebg files</span></a>).
+Entries of <code class="docutils literal notranslate"><span class="pre">electrode</span> <span class="pre">emission</span></code>, <code class="docutils literal notranslate"><span class="pre">dielectric</span> <span class="pre">emission</span></code> and <code class="docutils literal notranslate"><span class="pre">surface</span> <span class="pre">reactions</span></code> then take an optional
+<code class="docutils literal notranslate"><span class="pre">&quot;surface&quot;:</span> <span class="pre">&quot;&lt;material&gt;&quot;</span></code>, which must be a material of the section’s kind; an entry without it applies to every
+material of that kind.
+In <code class="docutils literal notranslate"><span class="pre">field</span> <span class="pre">emission</span></code>, <code class="docutils literal notranslate"><span class="pre">surface</span></code> takes a material of either kind.
+Each material gets the entries for all materials of its kind and the entries naming it, in file order, and the entries
+add up.
+A material the geometry does not have, one of the wrong kind, a geometry material named <code class="docutils literal notranslate"><span class="pre">electrode</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dielectric</span></code> or <code class="docutils literal notranslate"><span class="pre">domain</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;surface&quot;:</span> <span class="pre">&quot;dielectric&quot;</span></code> in a material entry stops the run.
+A cut cell takes the material whose implicit function is closest to zero at its boundary centroid.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"dielectric emission"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="2"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e -&gt; e_s"</span><span class="p">,</span><span class="w"> </span><span class="nt">"efficiency"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"surface"</span><span class="p">:</span><span class="w"> </span><span class="s2">"glass"</span><span class="p">}</span>
+</span><span data-line="3"><span class="p">],</span>
+</span><span data-line="4"><span class="nt">"surface reactions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="5"><span class="w">  </span><span class="p">{</span><span class="nt">"reaction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e_s -&gt; e"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">1E8</span><span class="p">,</span><span class="w"> </span><span class="nt">"surface"</span><span class="p">:</span><span class="w"> </span><span class="s2">"glass"</span><span class="p">}</span>
+</span><span data-line="6"><span class="p">]</span>
+</span></pre></div>
+</div>
+</section>
+</section>
+<section id="caveats">
+<span id="chap-itokmcwarnings"></span><h2>Caveats<a class="headerlink" href="#caveats" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Rate consistency is the user’s responsibility.</strong>
+<code class="docutils literal notranslate"><span class="pre">ItoKMCJSON</span></code> does not check that the Townsend coefficients agree with the reactions, nor the units of
+three-body rates.
+BOLSIG+ output for three-body reactions may need rescaling, depending on how the cross sections were scaled, and
+that rescaling is invisible to the <span class="math notranslate nohighlight">\(\eta/N\)</span> that BOLSIG+ reports.
+<code class="docutils literal notranslate"><span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;auto&quot;</span></code> for the Townsend coefficients avoids the inconsistency.</p></li>
+<li><p><strong>Higher-order reactions in cut cells</strong> use the full cell volume <span class="math notranslate nohighlight">\(\Delta V\)</span> in the conversion from <span class="math notranslate nohighlight">\(k\)</span> to
+<span class="math notranslate nohighlight">\(c\)</span>, while the particle numbers count only the gas part of the cell.</p></li>
+<li><p><strong>Photoionization probabilities are constants</strong>, and mobilities and diffusion coefficients cannot depend on the
+species densities.</p></li>
+<li><p><strong>Diffusion models other than</strong> <code class="docutils literal notranslate"><span class="pre">isotropic</span></code> change the physical diffusion against the drift, not only the
+numerical one.</p></li>
+</ul>
+<section id="stabilizing-simulations">
+<h3>Stabilizing simulations<a class="headerlink" href="#stabilizing-simulations" title="Link to this heading">#</a></h3>
+<p>As with fluid models, the plasma density can grow without bound, which is linked to the local field approximation and
+to numerical diffusion.
+The following measures help, at a cost in fidelity that must be checked by convergence studies:</p>
+<ul class="simple">
+<li><p>gradient corrections on the ionization reactions;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">downstream</span></code> or <code class="docutils literal notranslate"><span class="pre">parent</span></code> particle placement, and Îto rather than CDR species for the ions, so that new charge is
+not placed upstream;</p></li>
+<li><p>a kd-tree merge method (<code class="docutils literal notranslate"><span class="pre">stepper.ito.*.merge_method</span></code>) rather than <code class="docutils literal notranslate"><span class="pre">reinitialize</span></code>, which redraws particles in the
+wake of the old ones;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">forward</span> <span class="pre">isotropic</span></code> diffusion;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">limit</span> <span class="pre">max</span> <span class="pre">k*dt</span></code> on the fast reactions, which permits larger time steps.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="CdrPlasmaModel.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">CDR plasma model</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="DischargeInceptionModel.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Discharge inception model</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

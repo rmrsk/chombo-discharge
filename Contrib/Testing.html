@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Code testing - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="References" href="../ZZReferences.html" /><link rel="prev" title="Code standard" href="CodeStandard.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Code testing"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#test-suite">Test suite</a><ul>
+<li><a class="reference internal" href="#running-the-test-suite">Running the test suite</a></li>
+<li><a class="reference internal" href="#advanced-configuration">Advanced configuration</a></li>
+<li><a class="reference internal" href="#test-definitions">Test definitions</a></li>
+<li><a class="reference internal" href="#using-benchmark-files">Using benchmark files</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#automated-testing">Automated testing</a></li>
+<li><a class="reference internal" href="#convergence-testing">Convergence testing</a></li>
+<li><a class="reference internal" href="#performance-profiling">Performance profiling</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Code testing</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="code-testing">
+<span id="chap-testing"></span><h1>Code testing<a class="headerlink" href="#code-testing" title="Link to this heading">#</a></h1>
+<p>To ensure the integrity of <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>, we include tests in</p>
+<ul class="simple">
+<li><p><code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Tests</span></code> for a functional test suite.</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Convergence</span></code> for code verification tests.</p></li>
+</ul>
+<section id="test-suite">
+<span id="chap-testsuite"></span><h2>Test suite<a class="headerlink" href="#test-suite" title="Link to this heading">#</a></h2>
+<p>To make sure <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> compiles and runs as expected, we include a test suite that runs functional tests of many <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> components.
+The tests are defined in <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Tests</span></code>, and are organized by application type.
+Most tests are case files run by the shared executable of <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Discharge</span></code>, which <code class="docutils literal notranslate"><span class="pre">--compile</span></code> builds; a few tests have a <code class="file docutils literal notranslate"><span class="pre">main.cpp</span></code> of their own, typically to compare with an exact solution.
+Without <code class="docutils literal notranslate"><span class="pre">--compare</span></code>, every test is a crash check: it must run to the end without failing.</p>
+<section id="running-the-test-suite">
+<h3>Running the test suite<a class="headerlink" href="#running-the-test-suite" title="Link to this heading">#</a></h3>
+<p>To do a clean compile and run of all tests, navigate to <code class="docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Tests</span></code> and execute the following:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">python3<span class="w"> </span>tests.py<span class="w"> </span>--compile<span class="w"> </span>--clean<span class="w"> </span>--silent<span class="w"> </span>--no_exec<span class="w"> </span>-cores<span class="w"> </span>X
+</span></pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">X</span></code> is the number of cores to use when compiling.
+The build options that are not given (<code class="docutils literal notranslate"><span class="pre">-mpi</span></code>, <code class="docutils literal notranslate"><span class="pre">-hdf</span></code>, <code class="docutils literal notranslate"><span class="pre">-dim</span></code> and so on) are taken from <code class="file docutils literal notranslate"><span class="pre">Make.defs.local</span></code>.</p>
+</section>
+<section id="advanced-configuration">
+<h3>Advanced configuration<a class="headerlink" href="#advanced-configuration" title="Link to this heading">#</a></h3>
+<p>The following options are available for running the various tests:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--compile</span></code> Compile all tests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--clean</span></code> Do a clean recompilation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--silent</span></code> Turn off terminal output.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--benchmark</span></code> Generate benchmark files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--no_exec</span></code> Compile, but do not run the test.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--compare</span></code> Run, and compare with benchmark files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-tolerance</span> <span class="pre">&lt;number&gt;</span></code> With <code class="docutils literal notranslate"><span class="pre">--compare</span></code>, accept differences up to this fraction of the largest value of each plotted variable: the files match if <span class="math notranslate nohighlight">\(\max|a-b| \leq \epsilon \max|b|\)</span> for every variable, where <span class="math notranslate nohighlight">\(b\)</span> is the benchmark and the maxima are over the finite values. NaNs and infinities must be at the same places, and the grids must be identical. This needs the Python modules <code class="docutils literal notranslate"><span class="pre">h5py</span></code> and <code class="docutils literal notranslate"><span class="pre">numpy</span></code>. Without it, the comparison is exact.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-dim</span> <span class="pre">&lt;2/3/RZ&gt;</span></code> Run only the tests of one dimension; <code class="docutils literal notranslate"><span class="pre">RZ</span></code> selects the axisymmetric tests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-mpi</span> <span class="pre">&lt;true/false&gt;</span></code> Use MPI or not.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-hdf</span> <span class="pre">&lt;true/false&gt;</span></code> Use HDF5 or not.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-openmp</span> <span class="pre">&lt;true/false&gt;</span></code> Use OpenMP or not.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-petsc</span> <span class="pre">&lt;true/false&gt;</span></code> Compile with PETSc.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-debug</span> <span class="pre">&lt;true/false&gt;</span></code> Build with debug symbols and assertions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-opt</span> <span class="pre">&lt;high/true/false&gt;</span></code> Optimization level.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-particle_precision</span> <span class="pre">&lt;double/float&gt;</span></code> Particle payload precision, see <a class="reference internal" href="../GettingStarted/Installation.html#chap-particleprecision"><span class="std std-ref">Particle precision</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-cores</span> <span class="pre">&lt;number&gt;</span></code> The number of cores, used both for <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-j</span></code> and for <code class="docutils literal notranslate"><span class="pre">mpirun</span> <span class="pre">-np</span></code> (default 2). Benchmarks and comparisons must use the same value, since the domain decomposition depends on it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-exec_mpi</span> <span class="pre">&lt;string&gt;</span></code> MPI run command (default <code class="docutils literal notranslate"><span class="pre">mpirun</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-suites</span> <span class="pre">&lt;string&gt;</span></code> Run a specific application test suite.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-tests</span> <span class="pre">&lt;string&gt;</span></code> Run a specific test.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-names_report</span> <span class="pre">&lt;file&gt;</span></code> With <code class="docutils literal notranslate"><span class="pre">--compare</span></code>, compare the data of files whose variable names differ but whose number of variables agrees, and append the pairs of names to the file.</p></li>
+</ul>
+<p>For example, to compile with MPI and HDF5 enabled:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">python3 tests.py --compile --clean --silent --no_exec -mpi=true -hdf=true -cores 8
+</span></pre></div>
+</div>
+<p>If one only wants to compile a specified test suite:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">python3 tests.py --compile --clean --silent --no_exec -mpi=true -hdf=true -cores 8 -suites Electrostatics
+</span></pre></div>
+</div>
+<p>One can also restrict the tests to specific dimensionality, e.g.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">python3 tests.py --compile --clean --silent --no_exec -mpi=true -hdf=true -cores 8 -suites Electrostatics -dim=2
+</span></pre></div>
+</div>
+</section>
+<section id="test-definitions">
+<h3>Test definitions<a class="headerlink" href="#test-definitions" title="Link to this heading">#</a></h3>
+<p>Each suite is a file <code class="file docutils literal notranslate"><span class="pre">Exec/Tests/&lt;Suite&gt;.ini</span></code>, with one section per test:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">[AdvectionDiffusion/Godunov2d]</span>
+</span><span data-line="2"><span class="w">  </span><span class="na">directory</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">AdvectionDiffusion/Godunov</span>
+</span><span data-line="3"><span class="w">  </span><span class="na">dim</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s">2</span>
+</span><span data-line="4"><span class="w">  </span><span class="na">exec</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="s">main</span>
+</span><span data-line="5"><span class="w">  </span><span class="na">binary</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s">shared</span>
+</span><span data-line="6"><span class="w">  </span><span class="na">input</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="s">regression2d.json</span>
+</span><span data-line="7"><span class="w">  </span><span class="na">output</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s">AdvectionDiffusion2d</span>
+</span><span data-line="8"><span class="w">  </span><span class="na">benchmark</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">AdvectionDiffusion2d_benchmark</span>
+</span><span data-line="9"><span class="w">  </span><span class="na">nsteps</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s">10</span>
+</span><span data-line="10"><span class="w">  </span><span class="na">plot_interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">5</span>
+</span><span data-line="11"><span class="w">  </span><span class="na">restart</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
+</span><span data-line="12"><span class="w">  </span><span class="na">restart_check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">5</span>
+</span><span data-line="13"><span class="w">  </span><span class="na">restart_exact</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+</span></pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">directory</span></code>: the directory of the test, relative to <code class="file docutils literal notranslate"><span class="pre">Exec/Tests</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dim</span></code>: the dimension, <code class="docutils literal notranslate"><span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code> or <code class="docutils literal notranslate"><span class="pre">RZ</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">binary</span></code>: <code class="docutils literal notranslate"><span class="pre">shared</span></code> runs the case with the shared executable; without it, the test runs the executable compiled from the <code class="file docutils literal notranslate"><span class="pre">main.cpp</span></code> of its directory, named by <code class="docutils literal notranslate"><span class="pre">exec</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">input</span></code>: the case file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">output</span></code> and <code class="docutils literal notranslate"><span class="pre">benchmark</span></code>: the names of the plot files of the run and of the benchmark, written to <code class="file docutils literal notranslate"><span class="pre">plt</span></code> in the test directory.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nsteps</span></code> and <code class="docutils literal notranslate"><span class="pre">plot_interval</span></code>: the number of time steps and the steps between plot files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">restart</span></code>: the step the run restarts from; 0 starts fresh.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">restart_check</span></code>: after the run, restart from the checkpoint of this step under the name <code class="docutils literal notranslate"><span class="pre">&lt;output&gt;_restart</span></code>. With <code class="docutils literal notranslate"><span class="pre">--compare</span></code>, the plot files of the restart are compared with those of the benchmark’s restart.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">restart_exact</span></code>: also compare the plot files of the restart with those of the run that did not restart. Tests that draw random numbers set it to <code class="docutils literal notranslate"><span class="pre">false</span></code>, because the random numbers are seeded anew on restart.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">restart_relative</span></code>: accept differences up to this fraction of each value in that comparison, for tests whose restart sums in another order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">petsc</span></code>: the test needs PETSc.</p></li>
+</ul>
+<p>A plot file without a counterpart, or a restart check that writes no plot files, fails the comparison.
+The names of the plotted variables are compared as well as the data.</p>
+</section>
+<section id="using-benchmark-files">
+<h3>Using benchmark files<a class="headerlink" href="#using-benchmark-files" title="Link to this heading">#</a></h3>
+<p>The test suite can generate benchmark files which can later be compared against new test suite output files.
+This is often a good idea if one wants to ensure that modifications to the <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> source code do not unintentionally change the output of computer simulations.
+In this case one can run the test suite and generate benchmark files <em>before</em> adding changes to <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>.
+Once the code development is completed, the benchmark files can later be bit-wise (using <a class="reference external" href="https://support.hdfgroup.org/HDF5/doc/RM/Tools/h5diff.htm">h5diff</a>) compared against the results of a later test suite.
+The comparison is run with <code class="docutils literal notranslate"><span class="pre">--exclude-attribute</span> <span class="pre">/</span></code>, which skips the attributes of the HDF5 root group.
+Those attributes include the version of the code that wrote the file (see <a class="reference internal" href="../Cases/Running.html#chap-version"><span class="std std-ref">Version reporting</span></a>), which differs between the benchmark and the comparison run by construction.
+The simulation data itself, and the per-level attributes, are compared as usual.</p>
+<p>This consists of the following steps:</p>
+<ol class="arabic">
+<li><p><em>Before</em> making changes to <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>, generate benchmark files with</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">python3 tests.py --compile --clean --silent --benchmark -mpi=true -hdf=true -cores 8
+</span></pre></div>
+</div>
+</li>
+<li><p>Make the required changes to the <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> code.</p></li>
+<li><p>Run the test suite again, and compare benchmark and output files as follows:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">python3 tests.py --compile --clean --silent --compare -mpi=true -hdf=true -cores 8
+</span></pre></div>
+</div>
+</li>
+</ol>
+<p>When running the tests this way, the output files are bit-wise compared and a warning is issued if the files do not exactly match.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Benchmark files are not part of the repository; they are generated locally.
+A test that fails to compile is not compared, so check that every test has benchmark and output files before trusting a clean comparison.</p>
+</div>
+</section>
+</section>
+<section id="automated-testing">
+<span id="chap-automatedtests"></span><h2>Automated testing<a class="headerlink" href="#automated-testing" title="Link to this heading">#</a></h2>
+<p>On <a class="reference external" href="https://github.com/chombo-discharge/chombo-discharge">GitHub</a>, the test suite is integrated with GitHub actions and is automatically run when opening a pull request for review.
+In general, all tests must pass before a pull request can be merged.
+The test status can be observed either in the pull request, or at <a class="reference external" href="https://github.com/chombo-discharge/chombo-discharge/actions">https://github.com/chombo-discharge/chombo-discharge/actions</a>.
+The automated tests run <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> with <code class="docutils literal notranslate"><span class="pre">DEBUG=TRUE</span></code> and <code class="docutils literal notranslate"><span class="pre">OPT=FALSE</span></code> in order to catch assertion errors or other places where the code might break.
+An <code class="docutils literal notranslate"><span class="pre">Install</span></code> job installs <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install</span></code>, then checks every template and builds and checks a custom binary against the installation.</p>
+<p>The automated tests will clone, build, and run the <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> test suite for various configurations:</p>
+<ul class="simple">
+<li><p>Parallel and serial.</p></li>
+<li><p>With or without HDF5 and OpenMP.</p></li>
+<li><p>In 2D and 3D, and one axisymmetric configuration.</p></li>
+</ul>
+<p>The runs are crash checks; they do not compare with benchmark files.</p>
+<p>The tests are run with the following compiler suites:</p>
+<ul class="simple">
+<li><p>GNU.</p></li>
+<li><p>Intel oneAPI.</p></li>
+</ul>
+</section>
+<section id="convergence-testing">
+<span id="chap-convergencetests"></span><h2>Convergence testing<a class="headerlink" href="#convergence-testing" title="Link to this heading">#</a></h2>
+<p>To ensure that the various components in <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> converge at desired truncation order, many modules are equipped with their own convergence tests.
+These are located in <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Convergence</span></code>.
+The tests are too extensive to include in continuous integration, and they must be run locally like a regular <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> application.
+Our approach for convergence testing is found in <a class="reference internal" href="../Source/VV.html#chap-vv"><span class="std std-ref">Verification and validation</span></a>.</p>
+</section>
+<section id="performance-profiling">
+<span id="chap-performanceprofiling"></span><h2>Performance profiling<a class="headerlink" href="#performance-profiling" title="Link to this heading">#</a></h2>
+<p>There are two ways to run performance profiling of <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>:</p>
+<ul>
+<li><p>A posteriori profiling using Chombo macros.
+Most routines in <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> use these macros and they will compute the wall clock time spent in each routine.</p>
+<p>The timers are compiled out by the provided makefiles.
+To use them, build with <code class="docutils literal notranslate"><span class="pre">USE_TIMER=TRUE</span></code>, either in <code class="file docutils literal notranslate"><span class="pre">Make.defs.local</span></code> or on the command line, and set <code class="docutils literal notranslate"><span class="pre">CH_TIMER=1</span></code> in the shell where you run your application.
+E.g,</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">make<span class="w"> </span>-j8<span class="w"> </span><span class="nv">USE_TIMER</span><span class="o">=</span>TRUE
+</span><span data-line="2"><span class="nb">export</span><span class="w"> </span><span class="nv">CH_TIMER</span><span class="o">=</span><span class="m">1</span>
+</span></pre></div>
+</div>
+<p>The library names do not depend on <code class="docutils literal notranslate"><span class="pre">USE_TIMER</span></code>, so changing it requires a clean rebuild of <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> and <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pristine</span></code>).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> will not only compute the time spent in each function, but also figure out the parent-child relation between functions, and present the output as a hierarchical structure.
+This is often useful when optimizing functions at the development stage.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">Chombo</span></code>’s timers are not meant to be used with many time steps.
+For efficient use, it is best to use it for a single time step.</p>
+</div>
+</li>
+<li><p>In-place profiling using the <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> <code class="docutils literal notranslate"><span class="pre">Timer</span></code> class (see <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classTimer.html">Timer</a> for the C++ API).</p>
+<p>Some classes in <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> use the <code class="docutils literal notranslate"><span class="pre">Timer</span></code> class, and can be used for run-time evaluations of function costs and load imbalance.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Timer</span></code> class incurs large performance penalties at high concurrencies (1K CPU cores and above).</p>
+</div>
+</li>
+</ul>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="CodeStandard.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Code standard</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="../ZZReferences.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">References</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

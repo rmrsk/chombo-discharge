@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AmrMesh - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Realm" href="Realm.html" /><link rel="prev" title="Driver" href="Driver.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="AmrMesh"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Driver.html">Driver</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#class-options">Class options</a></li>
+<li><a class="reference internal" href="#coarse-grid-decomposition">Coarse-grid decomposition</a></li>
+<li><a class="reference internal" href="#domain-decomposition">Domain decomposition</a></li>
+<li><a class="reference internal" href="#ghost-cells">Ghost cells</a></li>
+<li><a class="reference internal" href="#multigrid-interpolation">Multigrid interpolation</a></li>
+<li><a class="reference internal" href="#cut-cell-redistribution">Cut-cell redistribution</a></li>
+<li><a class="reference internal" href="#interpolation-near-the-eb">Interpolation near the EB</a></li>
+<li><a class="reference internal" href="#temporaries">Temporaries</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">AmrMesh</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="amrmesh">
+<span id="chap-amrmesh"></span><h1>AmrMesh<a class="headerlink" href="#amrmesh" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code> holds the AMR and cut-cell infrastructure of a simulation.
+It</p>
+<ol class="arabic simple">
+<li><p>generates the grids from the cell tags, and assigns their boxes to MPI ranks,</p></li>
+<li><p>holds the cut-cell geometry on the grids,</p></li>
+<li><p>keeps one <a class="reference internal" href="Realm.html#chap-realm"><span class="std std-ref">Realm</span></a> per registered realm name, each with the same boxes but its own rank assignment,</p></li>
+<li><p>builds the registered operators of each realm: ghost-cell interpolation, coarsening, coarse-to-fine interpolation, interpolation to centroids, cut-cell redistribution, gradients, particle-mesh operators and more,</p></li>
+<li><p>allocates mesh data (cell, face and EB centered) and particle containers on a realm, and lends out temporaries (see <a class="reference internal" href="#temporaries">Temporaries</a>).</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code> does not discretize equations; that is left to the solvers.
+Some of its operators do have a discretization, e.g. the gradient with its least squares stencils near the embedded boundary, but they are generic operations on mesh and particle data.</p>
+<p><code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code> is built by the executable from the <code class="docutils literal notranslate"><span class="pre">mesh</span></code> block of the case file (see <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a>), and is handed to the time stepper, the solvers and the cell tagger, which reach the grids and operators only through it.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Here is the <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classAmrMesh.html">AmrMesh C++ API</a>, declared in <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/CD__AmrMesh_8H.html">CD_AmrMesh.H</a>.</p>
+</div>
+<section id="class-options">
+<h2>Class options<a class="headerlink" href="#class-options" title="Link to this heading">#</a></h2>
+<p>The options of <code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code> are set in the <code class="docutils literal notranslate"><span class="pre">mesh</span></code> block of the case file, for example</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"mesh"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"lo_corner"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"hi_corner"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span>
+</span><span data-line="4"><span class="w">  </span><span class="nt">"coarsest_domain"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span>
+</span><span data-line="5"><span class="w">  </span><span class="nt">"max_eb_depth"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">  </span><span class="nt">"ref_rat"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span>
+</span><span data-line="7"><span class="w">  </span><span class="nt">"min_block_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">  </span><span class="nt">"max_block_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span>
+</span><span data-line="9"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>Every option is listed with its default and description in <a class="reference internal" href="../Reference/CaseBlocks.html#chap-referencecase"><span class="std std-ref">Case blocks</span></a>, and the sections below explain them by topic:</p>
+<ul class="simple">
+<li><p>The domain and the coarsest grid: <code class="docutils literal notranslate"><span class="pre">lo_corner</span></code>, <code class="docutils literal notranslate"><span class="pre">hi_corner</span></code> and <code class="docutils literal notranslate"><span class="pre">coarsest_domain</span></code> (see <a class="reference internal" href="#coarse-grid-decomposition">Coarse-grid decomposition</a>).</p></li>
+<li><p>The levels and how grids are generated: <code class="docutils literal notranslate"><span class="pre">max_eb_depth</span></code>, <code class="docutils literal notranslate"><span class="pre">max_sim_depth</span></code>, <code class="docutils literal notranslate"><span class="pre">ref_rat</span></code>, <code class="docutils literal notranslate"><span class="pre">grid_algorithm</span></code>, <code class="docutils literal notranslate"><span class="pre">box_sorting</span></code>, <code class="docutils literal notranslate"><span class="pre">fill_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">buffer_size</span></code>, <code class="docutils literal notranslate"><span class="pre">min_block_size</span></code>, <code class="docutils literal notranslate"><span class="pre">max_block_size</span></code>, <code class="docutils literal notranslate"><span class="pre">max_ebis_box</span></code>, <code class="docutils literal notranslate"><span class="pre">eb_min_block_size</span></code> and <code class="docutils literal notranslate"><span class="pre">eb_max_block_size</span></code> (see <a class="reference internal" href="#domain-decomposition">Domain decomposition</a> and <a class="reference internal" href="SpatialDiscretization.html#chap-meshgeneration"><span class="std std-ref">Mesh generation</span></a>).</p></li>
+<li><p>Ghost cells: <code class="docutils literal notranslate"><span class="pre">num_ghost</span></code>, <code class="docutils literal notranslate"><span class="pre">eb_ghost</span></code> and <code class="docutils literal notranslate"><span class="pre">lsf_ghost</span></code> (see <a class="reference internal" href="#ghost-cells">Ghost cells</a>).</p></li>
+<li><p>Multigrid interpolation: <code class="docutils literal notranslate"><span class="pre">mg_interp_order</span></code>, <code class="docutils literal notranslate"><span class="pre">mg_interp_radius</span></code> and <code class="docutils literal notranslate"><span class="pre">mg_interp_weight</span></code> (see <a class="reference internal" href="#multigrid-interpolation">Multigrid interpolation</a>).</p></li>
+<li><p>Cut-cell redistribution: <code class="docutils literal notranslate"><span class="pre">srd_order</span></code> and <code class="docutils literal notranslate"><span class="pre">srd_target_volfrac</span></code> (see <a class="reference internal" href="#cut-cell-redistribution">Cut-cell redistribution</a>).</p></li>
+<li><p>Interpolation to centroids: <code class="docutils literal notranslate"><span class="pre">centroid_interp</span></code> and <code class="docutils literal notranslate"><span class="pre">eb_interp</span></code> (see <a class="reference internal" href="#interpolation-near-the-eb">Interpolation near the EB</a>).</p></li>
+<li><p>Mirror deposition of particles near the cut cells: <code class="docutils literal notranslate"><span class="pre">mirror_band_radius</span></code>, <code class="docutils literal notranslate"><span class="pre">mirror_cond_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">mirror_crease_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">mirror_max_jacobian</span></code> and <code class="docutils literal notranslate"><span class="pre">mirror_min_denom</span></code>, which normally do not need adjusting.</p></li>
+<li><p>Diagnostics: <code class="docutils literal notranslate"><span class="pre">verbosity</span></code>, and the sub-blocks <code class="docutils literal notranslate"><span class="pre">realm</span></code> and <code class="docutils literal notranslate"><span class="pre">phase_realm</span></code>, which set the verbosity and profiling of the realms (see <a class="reference internal" href="Realm.html#chap-realm"><span class="std std-ref">Realm</span></a>).</p></li>
+</ul>
+<p>The options most often adjusted are the physical domain, the number of levels, and how grids are generated.</p>
+</section>
+<section id="coarse-grid-decomposition">
+<h2>Coarse-grid decomposition<a class="headerlink" href="#coarse-grid-decomposition" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mesh.lo_corner</span></code> and <code class="docutils literal notranslate"><span class="pre">mesh.hi_corner</span></code> are the physical corners of the simulation domain.
+<code class="docutils literal notranslate"><span class="pre">mesh.coarsest_domain</span></code> is the number of grid cells on the coarsest grid level (i.e., without AMR).
+The grid spacing in each direction is the domain length in that direction divided by the number of cells in it.
+With polyhedral geometry generation (<code class="docutils literal notranslate"><span class="pre">driver.geometry_generation</span></code> set to <code class="docutils literal notranslate"><span class="pre">&quot;polyhedral&quot;</span></code>) the spacing may differ between directions; with the other generators it must be the same, <span class="math notranslate nohighlight">\(\Delta x = \Delta y = \Delta z\)</span>.
+This means that <code class="docutils literal notranslate"><span class="pre">mesh.lo_corner</span></code>, <code class="docutils literal notranslate"><span class="pre">mesh.hi_corner</span></code>, and <code class="docutils literal notranslate"><span class="pre">mesh.coarsest_domain</span></code> must all be consistently defined. Moreover, it is normally desirable to make <code class="docutils literal notranslate"><span class="pre">mesh.coarsest_domain</span></code> a factor of 2 (e.g., 64, 128, 256, etc.), since this permits arbitrarily deep multigrid coarsening.
+This is not a requirement, however, although we do note that <code class="docutils literal notranslate"><span class="pre">mesh.coarsest_domain</span></code> <em>must</em> be divisible by <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code>.</p>
+</section>
+<section id="domain-decomposition">
+<h2>Domain decomposition<a class="headerlink" href="#domain-decomposition" title="Link to this heading">#</a></h2>
+<p>With Cartesian AMR, each grid level is decomposed into grid blocks of constant size, or sizes that potentially vary between some min/max size along each dimension.
+In <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> this is encapsulated by <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code>, which is the smallest grid box that can be generated when meshing the domain.
+Likewise, <code class="docutils literal notranslate"><span class="pre">mesh.max_block_size</span></code> is the maximum box size that can be produced.
+When <code class="docutils literal notranslate"><span class="pre">mesh.max_block_size</span></code> is larger than <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code> the grids may contain variable-sized (and anisotropic) boxes, each box being a union of aligned <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code> tiles; see <a class="reference internal" href="SpatialDiscretization.html#chap-meshgeneration"><span class="std std-ref">Mesh generation</span></a>.
+This is supported by all solvers, including the particle infrastructure.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Setting <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code> equal to <code class="docutils literal notranslate"><span class="pre">mesh.max_block_size</span></code> yields fixed-size boxes. The defaults, 8 and 16, give boxes of 8 to 16 cells per side.</p>
+</div>
+<p>The block sizes must satisfy a few requirements, which are checked at run time:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code> must be a multiple of every refinement ratio in <code class="docutils literal notranslate"><span class="pre">mesh.ref_rat</span></code> (so refined boxes coarsen cleanly), which in particular requires <code class="docutils literal notranslate"><span class="pre">min_block_size</span></code> <span class="math notranslate nohighlight">\(\geq\)</span> the refinement ratio.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mesh.max_block_size</span></code> must be greater than or equal to <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code> and an integer multiple of it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mesh.coarsest_domain</span></code> must be a multiple of <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code> in every direction.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code> must be larger than <code class="docutils literal notranslate"><span class="pre">mesh.num_ghost</span></code>.</p></li>
+</ul>
+<p>There is no lower bound of 8 on the box sizes; e.g. <code class="docutils literal notranslate"><span class="pre">&quot;min_block_size&quot;:</span> <span class="pre">4</span></code> with <code class="docutils literal notranslate"><span class="pre">&quot;max_block_size&quot;:</span> <span class="pre">4</span></code> is permitted (with factor-2 refinement).</p>
+<p>The cut-cell geometry is generated on grids of its own.
+With the polyhedral generator their boxes are set by <code class="docutils literal notranslate"><span class="pre">mesh.eb_min_block_size</span></code> and <code class="docutils literal notranslate"><span class="pre">mesh.eb_max_block_size</span></code>; with the <code class="docutils literal notranslate"><span class="pre">chombo</span></code> and <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> generators <code class="docutils literal notranslate"><span class="pre">mesh.max_ebis_box</span></code> is the largest such box.
+Very large simulations may need larger geometry boxes to trim the geometry metadata.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mesh.ref_rat</span></code> lists the refinement ratio between each level and the next finer one; ratios of 2 and 4 are supported, and may be mixed.</p>
+<p>Two depths bound the grid levels:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code> is the finest level the geometry is resolved on.
+The cut-cell geometry is generated down to this level, and geometric refinement (<code class="docutils literal notranslate"><span class="pre">driver.refine_electrodes</span></code> and <code class="docutils literal notranslate"><span class="pre">driver.refine_dielectrics</span></code>) reaches at most one level finer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mesh.max_sim_depth</span></code> is the finest level the simulation may refine to, and equals <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code> when set to -1.
+With the polyhedral geometry generator (<code class="docutils literal notranslate"><span class="pre">driver.geometry_generation</span></code> set to <code class="docutils literal notranslate"><span class="pre">&quot;polyhedral&quot;</span></code>) it may be finer than <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code>.
+The geometry of the finer levels is then cut from the resolved levels where a level needs it, and kept for the rest of the run.
+The other generators require <code class="docutils literal notranslate"><span class="pre">mesh.max_sim_depth</span></code> to be at most <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code>.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If the finer of <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code> and <code class="docutils literal notranslate"><span class="pre">mesh.max_sim_depth</span></code> is greater than the number of refinement ratios specified in <code class="docutils literal notranslate"><span class="pre">mesh.ref_rat</span></code>, <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> will automatically fill in the remaining refinement ratios (padding with the last entry). I.e., one obtains factor 2 refinement everywhere if <code class="docutils literal notranslate"><span class="pre">mesh.ref_rat</span></code> is <code class="docutils literal notranslate"><span class="pre">[2]</span></code>.</p>
+</div>
+<p>Two gridding algorithms are supported, called Tiled mesh refinement and the classical Berger-Rigoutsos refinement algorithm.
+These are discussed in <a class="reference internal" href="SpatialDiscretization.html#chap-meshgeneration"><span class="std std-ref">Mesh generation</span></a>, and <code class="docutils literal notranslate"><span class="pre">mesh.grid_algorithm</span></code> (<code class="docutils literal notranslate"><span class="pre">tiled</span></code>, the default, or <code class="docutils literal notranslate"><span class="pre">br</span></code>) chooses between them.
+The tiled algorithm is much faster at large scales.
+After the boxes are made, they are ordered by <code class="docutils literal notranslate"><span class="pre">mesh.box_sorting</span></code> (a Morton curve by default) and assigned to ranks by their number of cells; a time stepper can reassign them per realm (see <a class="reference internal" href="TimeStepper.html#chap-timestepper"><span class="std std-ref">TimeStepper</span></a>).</p>
+</section>
+<section id="ghost-cells">
+<h2>Ghost cells<a class="headerlink" href="#ghost-cells" title="Link to this heading">#</a></h2>
+<p>The discretizations need at most 2 ghost cells, the default of <code class="docutils literal notranslate"><span class="pre">mesh.num_ghost</span></code>, so it rarely needs adjusting.
+<code class="docutils literal notranslate"><span class="pre">mesh.eb_ghost</span></code> is the number of ghost cells of the cut-cell geometry data, which the cut-cell stencils reach into.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>One must always have <code class="docutils literal notranslate"><span class="pre">mesh.eb_ghost</span></code> <span class="math notranslate nohighlight">\(\geq\)</span> <code class="docutils literal notranslate"><span class="pre">mesh.num_ghost</span></code>, because mesh data with <code class="docutils literal notranslate"><span class="pre">num_ghost</span></code> ghost cells is defined on geometry data with <code class="docutils literal notranslate"><span class="pre">eb_ghost</span></code> ghost cells; the run stops at setup otherwise.</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mesh.lsf_ghost</span></code> is the number of ghost cells of the level-set (distance) data that <code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code> evaluates on the mesh.</p>
+</section>
+<section id="multigrid-interpolation">
+<h2>Multigrid interpolation<a class="headerlink" href="#multigrid-interpolation" title="Link to this heading">#</a></h2>
+<p>Ghost cells across refinement boundaries in the multigrid solvers are filled by least squares reconstruction, see <a class="reference internal" href="LinearSolvers.html#chap-multigridinterpolation"><span class="std std-ref">Ghost cells on refinement boundaries</span></a>.
+<code class="docutils literal notranslate"><span class="pre">mesh.mg_interp_order</span></code>, <code class="docutils literal notranslate"><span class="pre">mesh.mg_interp_radius</span></code> and <code class="docutils literal notranslate"><span class="pre">mesh.mg_interp_weight</span></code> set its order, radius and weighting.
+<code class="docutils literal notranslate"><span class="pre">mesh.mg_interp_radius</span></code> is the number of ghost cells the interpolation fills, so it must be at most <code class="docutils literal notranslate"><span class="pre">mesh.num_ghost</span></code>; the run stops at setup otherwise.</p>
+</section>
+<section id="cut-cell-redistribution">
+<h2>Cut-cell redistribution<a class="headerlink" href="#cut-cell-redistribution" title="Link to this heading">#</a></h2>
+<p>The cut-cell stabilization of explicit updates (see <a class="reference internal" href="../Solvers/CDR.html#chap-explicitdivergence"><span class="std std-ref">Cut-cell divergences and redistribution</span></a>) is configured through <code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code>.
+The mass redistribution and the non-conservative divergence always use a radius of one cell; the operators accept larger radii, but these are not verified or validated.
+The state redistribution is configured by:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mesh.srd_order</span></code> is the reconstruction order of state redistribution, 0 (constant) or 2 (linear, limited).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mesh.srd_target_volfrac</span></code> is the target volume fraction of state redistribution: cut cells with smaller volume fractions are merged with neighbors.</p></li>
+</ul>
+</section>
+<section id="interpolation-near-the-eb">
+<h2>Interpolation near the EB<a class="headerlink" href="#interpolation-near-the-eb" title="Link to this heading">#</a></h2>
+<p>Most data is cell-centered, and is interpolated to the cut-cell centroids for plot files (<code class="docutils literal notranslate"><span class="pre">mesh.centroid_interp</span></code>) and to the EB centroids for boundary fluxes (<code class="docutils literal notranslate"><span class="pre">mesh.eb_interp</span></code>).
+Both take one of</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">constant</span></code> i.e., use the cell centered value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">linear</span></code>, using bi/tri-linear interpolation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">taylor</span></code>, using the Taylor series evaluated at the cell center.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lsq</span></code>, using a first order unweighted least squares polynomial.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pwl</span></code>, using piecewise linear reconstruction.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">minmod</span></code>, using a minmod slope limiter.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">superbee</span></code>, using a superbee slope limiter.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">monotonized_central</span></code>, using a van Leer slope limiter.</p></li>
+</ol>
+<p>The default, <code class="docutils literal notranslate"><span class="pre">minmod</span></code>, rarely needs changing.</p>
+</section>
+<section id="temporaries">
+<h2>Temporaries<a class="headerlink" href="#temporaries" title="Link to this heading">#</a></h2>
+<p>Solvers and time steppers get their temporary mesh data from a pool of temporaries that <code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code> keeps for each realm, rather than allocating it on every call or keeping it as class members.
+<code class="docutils literal notranslate"><span class="pre">AmrMesh::fetchScratch</span></code> returns a <code class="docutils literal notranslate"><span class="pre">Scratch&lt;T&gt;</span></code> handle, which owns a temporary until the handle is destroyed and then returns it to the pool:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">Scratch</span><span class="o">&lt;</span><span class="n">EBAMRCellData</span><span class="o">&gt;</span><span class="w"> </span><span class="n">scratch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">fetchScratch</span><span class="o">&lt;</span><span class="n">EBAMRCellData</span><span class="o">&gt;</span><span class="p">(</span><span class="n">m_realm</span><span class="p">,</span><span class="w"> </span><span class="n">m_phase</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">m_amr</span><span class="o">-&gt;</span><span class="n">getNumberOfGhostCells</span><span class="p">());</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">DataOps</span><span class="o">::</span><span class="n">setValue</span><span class="p">(</span><span class="n">scratch</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>The handle converts to a reference to the data, so it can be passed to functions that take the data by reference.
+<code class="docutils literal notranslate"><span class="pre">fetchScratch</span></code> exists for <code class="docutils literal notranslate"><span class="pre">EBAMRCellData</span></code>, <code class="docutils literal notranslate"><span class="pre">EBAMRFluxData</span></code>, <code class="docutils literal notranslate"><span class="pre">EBAMRIVData</span></code> and <code class="docutils literal notranslate"><span class="pre">EBAMRIFData</span></code> (with a phase), and for <code class="docutils literal notranslate"><span class="pre">EBAMRFAB</span></code>, <code class="docutils literal notranslate"><span class="pre">MFAMRCellData</span></code>, <code class="docutils literal notranslate"><span class="pre">MFAMRFluxData</span></code> and <code class="docutils literal notranslate"><span class="pre">MFAMRIVData</span></code> (without one).
+<code class="docutils literal notranslate"><span class="pre">AmrMesh::fetchLevelScratch</span></code> returns a single level.</p>
+<p>The following rules apply:</p>
+<ul class="simple">
+<li><p>The data is uninitialized when it is fetched. A caller that reads a value before writing it, including ghost cells, sets it first.</p></li>
+<li><p>The data has exactly the number of components and ghost cells that were asked for.</p></li>
+<li><p>A handle is never stored in a class member. Data that must live longer than the function that fetches it is fetched by a caller that spans all of its uses, and passed down by reference.</p></li>
+<li><p>References and aliases taken from a handle must not outlive it. A shallow copy of the data that outlives its handle makes the pool abort when the handle is destroyed. Aliases made with <code class="docutils literal notranslate"><span class="pre">AmrMesh::alias</span></code>, <code class="docutils literal notranslate"><span class="pre">EBAMRData::slice</span></code> or <code class="docutils literal notranslate"><span class="pre">aliasLevelData</span></code> are not detected.</p></li>
+<li><p>The pool is emptied whenever the grids change, so a handle cannot be held across a regrid.</p></li>
+</ul>
+<p>In debug builds every fetched temporary is filled with NaN, which shows reads of values that were never written.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="Driver.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Driver</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="Realm.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Realm</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

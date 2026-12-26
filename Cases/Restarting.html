@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Restarting simulations - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Reference" href="../Reference/Reference.html" /><link rel="prev" title="Output" href="Output.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Restarting simulations"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Output.html">Output</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#checkpoint-file-format">Checkpoint file format</a></li>
+<li><a class="reference internal" href="#run-segments-and-the-run-log">Run segments and the run log</a></li>
+<li><a class="reference internal" href="#parameter-table">Parameter table</a></li>
+<li><a class="reference internal" href="#restarting-with-polyhedral-geometry">Restarting with polyhedral geometry</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Restarting simulations</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="restarting-simulations">
+<span id="chap-restartingsimulations"></span><h1>Restarting simulations<a class="headerlink" href="#restarting-simulations" title="Link to this heading">#</a></h1>
+<p>A simulation is restarted by running its case again with <code class="docutils literal notranslate"><span class="pre">driver.restart</span></code> set to the step of a checkpoint file.
+For example,</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span><span class="k">case</span>.json<span class="w"> </span>-np<span class="w"> </span><span class="m">32</span><span class="w"> </span>driver.restart<span class="o">=</span><span class="m">10</span>
+</span></pre></div>
+</div>
+<p>will restart from step 10.</p>
+<p>The checkpoint file is <code class="file docutils literal notranslate"><span class="pre">chk/&lt;output_names&gt;.check&lt;step&gt;.&lt;dim&gt;d.hdf5</span></code> in the output directory (<code class="docutils literal notranslate"><span class="pre">driver.output_directory</span></code>), where <code class="docutils literal notranslate"><span class="pre">&lt;output_names&gt;</span></code> is <code class="docutils literal notranslate"><span class="pre">driver.output_names</span></code>.
+If it is not found, the run aborts.
+<code class="docutils literal notranslate"><span class="pre">driver.output_names</span></code> and <code class="docutils literal notranslate"><span class="pre">driver.output_directory</span></code> can therefore only be changed for a restart if the checkpoint file is renamed and moved with them.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you set <code class="docutils literal notranslate"><span class="pre">driver.restart=0</span></code>, you will get a fresh simulation.</p>
+</div>
+<section id="checkpoint-file-format">
+<h2>Checkpoint file format<a class="headerlink" href="#checkpoint-file-format" title="Link to this heading">#</a></h2>
+<p>The solvers and time steppers declare the data they checkpoint, and <code class="docutils literal notranslate"><span class="pre">Driver</span></code> writes it with the mesh variables of a level as one multi-component data set per realm and phase, and every particle set as a data set of its own.
+This makes far fewer HDF5 operations per checkpoint file than one data set per variable.
+A restart also reads files in which every mesh variable and every particle set is a data set of its own; the file header tells which format a file has.</p>
+<p>A restart stops with an error that names the variable or particle set if the checkpoint file lacks one that the simulation reads.
+This happens, for example, when <code class="docutils literal notranslate"><span class="pre">stepper.ito.*.checkpointing</span></code> is changed between <code class="docutils literal notranslate"><span class="pre">particles</span></code> and <code class="docutils literal notranslate"><span class="pre">numbers</span></code>, or when a species is added.</p>
+</section>
+<section id="run-segments-and-the-run-log">
+<span id="chap-runsegments"></span><h2>Run segments and the run log<a class="headerlink" href="#run-segments-and-the-run-log" title="Link to this heading">#</a></h2>
+<p>Every launch of a simulation is a numbered <em>run segment</em> of its output directory.
+The first launch in a directory is segment 0, and each further launch gets the next number.
+The parent of a restarted segment is the segment that wrote the checkpoint file it restarts from; every checkpoint file records the segment that wrote it.</p>
+<p>The output directory holds the run log <code class="file docutils literal notranslate"><span class="pre">run.log</span></code>, to which every launch appends.
+Each line is one JSON object with a <code class="docutils literal notranslate"><span class="pre">record</span></code> field and the <code class="docutils literal notranslate"><span class="pre">segment</span></code> it belongs to:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">segment_start</span></code>: the wall-clock time, the git description of the executable, the executable, the case, the number of MPI ranks and OpenMP threads, and for a restart the checkpoint file with its step and time and the parent segment.
+The parent is <code class="docutils literal notranslate"><span class="pre">null</span></code> if the checkpoint file records no segment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code>: a plot file (<code class="docutils literal notranslate"><span class="pre">kind</span></code> is <code class="docutils literal notranslate"><span class="pre">plot</span></code>) or checkpoint file (<code class="docutils literal notranslate"><span class="pre">kind</span></code> is <code class="docutils literal notranslate"><span class="pre">checkpoint</span></code>) that the segment wrote, with its step and time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">regrid</span></code>: a regrid, with the step, the time and the finest level.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">superseded</span></code>: the outputs of earlier segments that the segment superseded (see below).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parameters</span></code>: the parameter table of the segment (see <a class="reference internal" href="#chap-parametertable"><span class="std std-ref">Parameter table</span></a>), with the differences from the table of the checkpoint file it restarts from, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for a fresh start or a checkpoint file without a table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parameters_changed</span></code>: the differences in the parameter table after the case file changed while running, with the step after which it was read again.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">segment_end</span></code>: the reason the segment ended, with the final step and time.
+The reason is <code class="docutils literal notranslate"><span class="pre">stop_time</span></code>, <code class="docutils literal notranslate"><span class="pre">max_steps</span></code>, <code class="docutils literal notranslate"><span class="pre">time_stepper</span></code> (the time stepper stopped the simulation), <code class="docutils literal notranslate"><span class="pre">geometry_only</span></code> or <code class="docutils literal notranslate"><span class="pre">aborted</span></code>.</p></li>
+</ul>
+<p>A segment without a <code class="docutils literal notranslate"><span class="pre">segment_end</span></code> record did not finish: it was killed or stopped by an error.</p>
+<p>A launch that restarts from step <code class="docutils literal notranslate"><span class="pre">N</span></code> supersedes the outputs of earlier segments with a step beyond <code class="docutils literal notranslate"><span class="pre">N</span></code>, which it would otherwise overwrite one at a time or leave mixed with its own.
+A fresh start supersedes all of them.
+Only outputs of the current dimension are superseded:</p>
+<ul class="simple">
+<li><p>in <code class="file docutils literal notranslate"><span class="pre">plt</span></code>, <code class="file docutils literal notranslate"><span class="pre">chk</span></code>, <code class="file docutils literal notranslate"><span class="pre">regrid</span></code>, <code class="file docutils literal notranslate"><span class="pre">restart</span></code>, <code class="file docutils literal notranslate"><span class="pre">crash</span></code>, <code class="file docutils literal notranslate"><span class="pre">mpi/memory</span></code> and <code class="file docutils literal notranslate"><span class="pre">mpi/loads</span></code> of the output directory, the files named <code class="docutils literal notranslate"><span class="pre">&lt;output_names&gt;.&lt;kind&gt;&lt;step&gt;.&lt;dim&gt;d.&lt;ext&gt;</span></code> as <code class="docutils literal notranslate"><span class="pre">Driver</span></code> writes them, where <code class="docutils literal notranslate"><span class="pre">&lt;output_names&gt;</span></code> is <code class="docutils literal notranslate"><span class="pre">driver.output_names</span></code> exactly;</p></li>
+<li><p>the particle plot files <code class="file docutils literal notranslate"><span class="pre">particles/&lt;species&gt;/&lt;species&gt;.step&lt;step&gt;.&lt;dim&gt;d.h5part</span></code>.</p></li>
+</ul>
+<p>The particle plot files are written to <code class="file docutils literal notranslate"><span class="pre">particles</span></code> in the directory the simulation runs in, not the output directory, and their names carry no <code class="docutils literal notranslate"><span class="pre">driver.output_names</span></code>.
+Runs that share a run directory therefore share them, and a launch sets aside the particle plot files of the other runs as well.</p>
+<p>The input <code class="docutils literal notranslate"><span class="pre">driver.superseded</span></code> says what happens to the superseded files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">move</span></code> (the default): they are moved to <code class="file docutils literal notranslate"><span class="pre">superseded/segment_&lt;s&gt;/</span></code> in the output directory, where <code class="docutils literal notranslate"><span class="pre">&lt;s&gt;</span></code> is the superseding segment, under the same relative paths.
+<code class="file docutils literal notranslate"><span class="pre">plt</span></code> and <code class="file docutils literal notranslate"><span class="pre">chk</span></code> then hold one consistent series.
+A superseded checkpoint file of a simulation with polyhedral geometry reads its graph file from its own directory, so the graph file goes with it: it is copied on a restart, which still reads it, and moved on a fresh start, which writes a new one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">keep</span></code>: they are left where they are.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">delete</span></code>: they are deleted.
+The graph file of a simulation with polyhedral geometry is not deleted, because every checkpoint file of the simulation reads the same graph file: a restart still reads it, and a fresh start replaces it.</p></li>
+</ul>
+<p>Either way, the <code class="docutils literal notranslate"><span class="pre">superseded</span></code> record lists them.
+No file is ever overwritten.
+If a file cannot be moved or deleted, the launch stops with an error before it writes any output.
+No file is overwritten or lost: the files handled before the failure are listed in the <code class="docutils literal notranslate"><span class="pre">superseded</span></code> record, and the files that could not be handled in <code class="file docutils literal notranslate"><span class="pre">pout/segment_&lt;s&gt;/pout.0</span></code> (standard output for a serial run).
+A launch with <code class="docutils literal notranslate"><span class="pre">driver.geometry_only</span></code> set to <code class="docutils literal notranslate"><span class="pre">true</span></code> supersedes nothing.</p>
+<p>To restart from a superseded checkpoint file, copy it back into <code class="file docutils literal notranslate"><span class="pre">chk</span></code> in the output directory, together with its graph file for polyhedral geometry, and restart as usual.
+Pointing <code class="docutils literal notranslate"><span class="pre">driver.output_directory</span></code> into <code class="file docutils literal notranslate"><span class="pre">superseded</span></code> instead starts a separate run log there, whose parent segment refers to the run log of the original output directory.</p>
+</section>
+<section id="parameter-table">
+<span id="chap-parametertable"></span><h2>Parameter table<a class="headerlink" href="#parameter-table" title="Link to this heading">#</a></h2>
+<p>Once every class has read its block, a launch writes the case with the value of every option, defaults included, to <code class="file docutils literal notranslate"><span class="pre">parameters.&lt;s&gt;.json</span></code> in the output directory, where <code class="docutils literal notranslate"><span class="pre">&lt;s&gt;</span></code> is the run segment.
+The blocks that classes read whole, such as an inline chemistry, are as in the case.
+Every checkpoint file stores the table of the run that wrote it.</p>
+<p>A restart takes its values from the case, never from the checkpoint file.
+The <code class="docutils literal notranslate"><span class="pre">parameters</span></code> record of the restarted segment lists each value that differs from the table of the checkpoint file, by its JSON pointer, with the value in each table:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span><span class="nt">"record"</span><span class="p">:</span><span class="w"> </span><span class="s2">"parameters"</span><span class="p">,</span><span class="w"> </span><span class="nt">"segment"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"parameters.1.json"</span><span class="p">,</span>
+</span><span data-line="2"><span class="w"> </span><span class="nt">"changes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"/driver/restart"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">},</span><span class="w"> </span><span class="nt">"/stepper/cfl"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">}}}</span>
+</span></pre></div>
+</div>
+<p>The differences are also written to <code class="file docutils literal notranslate"><span class="pre">pout.0</span></code>.
+When the case file changes while running, the differences in the table are recorded in a <code class="docutils literal notranslate"><span class="pre">parameters_changed</span></code> record.
+Values given on the command line take precedence over the case file, so changing them in the file changes nothing.</p>
+</section>
+<section id="restarting-with-polyhedral-geometry">
+<h2>Restarting with polyhedral geometry<a class="headerlink" href="#restarting-with-polyhedral-geometry" title="Link to this heading">#</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">driver.geometry_generation</span> <span class="pre">=</span> <span class="pre">polyhedral</span></code>, the default, a simulation that writes checkpoints (<code class="docutils literal notranslate"><span class="pre">driver.checkpoint_interval</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>) also writes the geometry, once, to <code class="file docutils literal notranslate"><span class="pre">chk/&lt;output_names&gt;.graph.&lt;dim&gt;d.hdf5</span></code>.
+The file holds the grids the geometry was generated on and, for every cell the implicit function was evaluated in, what it gave: the cell and face states and the surface of every cut cell.
+Every checkpoint records the file, relative to its own directory, together with an identifier the file carries.
+Any simulation that generates its geometry – a new one, or a restart from a checkpoint without a graph file – writes a new graph file and replaces one of the same name.</p>
+<p>A restart reads the geometry from that file instead of generating it, so the simulation continues on exactly the geometry it was checkpointed with, on any number of MPI ranks.
+The settings the geometry was generated with – the refinement angle (<code class="docutils literal notranslate"><span class="pre">geometry.refine_angles</span></code>), <code class="docutils literal notranslate"><span class="pre">driver.refine_electrodes</span></code>, <code class="docutils literal notranslate"><span class="pre">driver.refine_dielectrics</span></code>, and the EB tile sizes and ghost cells – are then taken from the file for the geometry, and each one that differs in the case is reported in <code class="file docutils literal notranslate"><span class="pre">pout.0</span></code>.
+The grid tags still use the values in the case, since they may change during a run; only the geometry is fixed by the file.
+The restart aborts if</p>
+<ul class="simple">
+<li><p>the graph file is missing, or carries another identifier, which happens when another simulation with the same <code class="docutils literal notranslate"><span class="pre">driver.output_names</span></code> has written over it;</p></li>
+<li><p>the graph file lacks part of its header, or its tables are inconsistent, so it is not a complete graph file;</p></li>
+<li><p>the case adds or removes a dielectric, so that the geometry has other phases than the file holds;</p></li>
+<li><p>the domain, its lower corner, the grid spacing or <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code> differ from those the file was written with, since the stored geometry does not fit another index space;</p></li>
+<li><p>the case asks for more EB ghost cells than the file was written with.</p></li>
+</ul>
+<p>A checkpoint written without a graph file, for example by another geometry generator, is restarted with the geometry generated from the case.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="Output.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Output</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="../Reference/Reference.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Reference</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

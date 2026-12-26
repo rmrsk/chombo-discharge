@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Time steppers - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Plasma models" href="PlasmaModels.html" /><link rel="prev" title="Case blocks" href="CaseBlocks.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Time steppers"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="Reference.html">Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#advectiondiffusion"><code class="docutils literal notranslate"><span class="pre">AdvectionDiffusion</span></code></a></li>
+<li><a class="reference internal" href="#brownianwalker"><code class="docutils literal notranslate"><span class="pre">BrownianWalker</span></code></a></li>
+<li><a class="reference internal" href="#cdrplasmagodunovstepper"><code class="docutils literal notranslate"><span class="pre">CdrPlasmaGodunovStepper</span></code></a></li>
+<li><a class="reference internal" href="#cdrplasmaimexsdcstepper"><code class="docutils literal notranslate"><span class="pre">CdrPlasmaImExSdcStepper</span></code></a></li>
+<li><a class="reference internal" href="#dischargeinceptionstepper"><code class="docutils literal notranslate"><span class="pre">DischargeInceptionStepper</span></code></a></li>
+<li><a class="reference internal" href="#fieldstepper"><code class="docutils literal notranslate"><span class="pre">FieldStepper</span></code></a></li>
+<li><a class="reference internal" href="#geometrystepper"><code class="docutils literal notranslate"><span class="pre">GeometryStepper</span></code></a></li>
+<li><a class="reference internal" href="#itokmcgodunovstepper"><code class="docutils literal notranslate"><span class="pre">ItoKMCGodunovStepper</span></code></a></li>
+<li><a class="reference internal" href="#itokmcbackgroundevaluator"><code class="docutils literal notranslate"><span class="pre">ItoKMCBackgroundEvaluator</span></code></a></li>
+<li><a class="reference internal" href="#meshodestepper"><code class="docutils literal notranslate"><span class="pre">MeshODEStepper</span></code></a></li>
+<li><a class="reference internal" href="#radiativetransferstepper"><code class="docutils literal notranslate"><span class="pre">RadiativeTransferStepper</span></code></a></li>
+<li><a class="reference internal" href="#tracerparticlestepper"><code class="docutils literal notranslate"><span class="pre">TracerParticleStepper</span></code></a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="Reference.html"><span itemprop="name">Reference</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Time steppers</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="time-steppers">
+<span id="chap-referencetimesteppers"></span><h1>Time steppers<a class="headerlink" href="#time-steppers" title="Link to this heading">#</a></h1>
+<p>The classes that <code class="docutils literal notranslate"><span class="pre">stepper.type</span></code> selects.</p>
+<section id="advectiondiffusion">
+<span id="chap-referenceadvectiondiffusion"></span><h2><code class="docutils literal notranslate"><span class="pre">AdvectionDiffusion</span></code><a class="headerlink" href="#advectiondiffusion" title="Link to this heading">#</a></h2>
+<p>Advances one advection-diffusion equation.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">debug</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Print the relative change of the total mass after every step (rank 0, standard output). Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the time stepper; above 5 every function call is traced. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.8</span></code></p></td>
+<td><p>Time step as a fraction of the stability limit: for heun the combined advection-diffusion limit, for imex the advective limit only, since diffusion is implicit. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Lower bound on the time step. It is applied after the stability limit, so a positive value can make the step unstable. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Upper bound on the time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">advection</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Transport the density with the velocity field. advection and diffusion cannot both be false.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">diffusion</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Diffuse the density with the diffusion coefficient.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">integrator</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">imex</span></code></p></td>
+<td><p>Time integrator: ‘heun’ (explicit second-order Runge-Kutta for advection and diffusion) or ‘imex’ (explicit CTU advection and implicit Crank-Nicolson diffusion; needs advection). One of <code class="docutils literal notranslate"><span class="pre">heun</span></code>, <code class="docutils literal notranslate"><span class="pre">imex</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">diffco</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.001</span></code></p></td>
+<td><p>Constant diffusion coefficient, used when the case gives no diffusion_coefficient. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: m^2/s.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">omega</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Angular velocity of the rotation about the z axis, used when the case gives no velocity. Unit: 1/s.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blob_amplitude</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Peak value a of the initial blob a exp(-|x - x0|^4 / (2 R^4)), used when the case gives no initial_data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blob_radius</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
+<td><p>Radius R of the initial blob. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: m.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blob_center</span></code></p></td>
+<td><p>list of 3 numbers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0.0,</span> <span class="pre">0.25,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Center x0 of the initial blob. Unit: m.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cdr</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>Options of the CDR solver.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tagger</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>Options of the cell tagger.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_data</span></code></p></td>
+<td><p>object or array</p></td>
+<td></td>
+<td><p>Initial density as a function of position; replaces the blob.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code></p></td>
+<td><p>object or array</p></td>
+<td></td>
+<td><p>Velocity as a function of position; replaces the rotation set by omega.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diffusion_coefficient</span></code></p></td>
+<td><p>object or array</p></td>
+<td></td>
+<td><p>Diffusion coefficient as a function of position; replaces diffco.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="brownianwalker">
+<span id="chap-referencebrownianwalker"></span><h2><code class="docutils literal notranslate"><span class="pre">BrownianWalker</span></code><a class="headerlink" href="#brownianwalker" title="Link to this heading">#</a></h2>
+<p>Advances Brownian walkers.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">realm</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">primal</span></code></p></td>
+<td><p>Realm of the solver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diffco</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Diffusion coefficient. Unit: m^2/s.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">omega</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Angular velocity of the rotational velocity field, which rotates about the z-axis. Unit: 1/s.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">velocity_field</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rotational</span></code></p></td>
+<td><p>Velocity field. One of <code class="docutils literal notranslate"><span class="pre">rotational</span></code>, <code class="docutils literal notranslate"><span class="pre">constant</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">constant_velocity</span></code></p></td>
+<td><p>list of 3 numbers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Velocity of the constant velocity field. Unit: m/s.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the stepper; above 5 every function call is traced. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>CFL number of the time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">load_balance</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Load balance the realm of the solver. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">which_balance</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mesh</span></code></p></td>
+<td><p>How loads are estimated. One of <code class="docutils literal notranslate"><span class="pre">mesh</span></code>, <code class="docutils literal notranslate"><span class="pre">particle</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verify_conservation</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Check that the particle weight is conserved.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_particles</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the particles at every plot. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diffusion</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Particles diffuse.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">advection</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Particles drift.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_particles</span></code></p></td>
+<td><p>integer</p></td>
+<td><p>required</p></td>
+<td><p>Number of initial particles. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blob_radius</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Radius of the initial Gaussian blob. Unit: m.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blob_center</span></code></p></td>
+<td><p>list of 3 numbers</p></td>
+<td><p>required</p></td>
+<td><p>Center of the initial Gaussian blob. Unit: m.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ito</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The Ito solver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tagger</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The cell tagger.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="cdrplasmagodunovstepper">
+<span id="chap-referencecdrplasmagodunovstepper"></span><h2><code class="docutils literal notranslate"><span class="pre">CdrPlasmaGodunovStepper</span></code><a class="headerlink" href="#cdrplasmagodunovstepper" title="Link to this heading">#</a></h2>
+<p>Advances the CDR plasma equations with a Godunov splitting.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>How much the stepper prints to the pout files. -1 prints nothing; values above 5 trace every function call. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.8</span></code></p></td>
+<td><p>Courant number. The time step is this fraction of the largest stable explicit transport step (advection, plus diffusion when diffusion is explicit). Values of 1 or more are generally unstable. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">relax_time</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Limits the time step to this multiple of the dielectric relaxation time eps0/sigma. Use a value of about 1 or less with explicit field coupling. With semi-implicit coupling the limit is not needed, and a large value switches it off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Smallest time step. It overrides the stability limits, so keep it at 0 unless the run must not slow down. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest time step. It also limits how far the plasma moves between two regrids. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fast_rte</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Solve the radiative transfer equations every this many time steps, reusing the last photon densities in between. 1 solves every step. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fast_poisson</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Solve the Poisson equation every this many time steps, reusing the last field in between. Ignored with semi-implicit field coupling, which solves the field every step. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">source_comp</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;interp&quot;]</span></code></p></td>
+<td><p>How densities enter the reaction terms. [“interp”] uses cell-centered densities, interpolated to cut-cell centroids. [“upwind”, p] uses, for the first plasma species only, an upwind density weighted by face velocity to the power p, which can stabilize the electron drift-ionization coupling. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physics</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The plasma model: species, reactions, transport data and boundary conditions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">field</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The field solver.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cdr</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The CDR solvers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rte</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The radiative transfer solvers, required when the plasma model has photon species.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">surface</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>Options of the solver for the surface charge on dielectric surfaces. Leave it out to use the solver defaults.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tagger</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The cell tagger.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">diffusion</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">explicit</span></code></p></td>
+<td><p>Treatment of diffusion. ‘explicit’ limits the time step by the diffusion CFL condition. ‘implicit’ solves a Helmholtz equation per diffusive species and lifts that limit. ‘auto’ chooses implicit diffusion, per species and step, only where it permits a larger step. One of <code class="docutils literal notranslate"><span class="pre">explicit</span></code>, <code class="docutils literal notranslate"><span class="pre">implicit</span></code>, <code class="docutils literal notranslate"><span class="pre">auto</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diffusion_thresh</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.2</span></code></p></td>
+<td><p>Only with diffusion ‘auto’: a species diffuses implicitly when its advection-only time step exceeds its advection-diffusion time step by more than this factor. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">diffusion_order</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Order of the time integration of diffusion: 1 is (forward or backward) Euler, 2 is Heun for explicit diffusion and Crank-Nicolson for implicit diffusion. The stepper as a whole stays first order because of the splitting. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">2.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">field_coupling</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">semi_implicit</span></code></p></td>
+<td><p>Coupling of the field to the charge transport. ‘semi_implicit’ solves the field with the conductivity of the step, which removes the dielectric relaxation time-step limit. ‘explicit’ uses the field from the start of the step and requires relax_time of about 1 or less. One of <code class="docutils literal notranslate"><span class="pre">explicit</span></code>, <code class="docutils literal notranslate"><span class="pre">semi_implicit</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">advection</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">muscl</span></code></p></td>
+<td><p>Time integrator for advection. ‘muscl’ extrapolates face states in time with transverse terms: one flux evaluation, the largest stable step. ‘euler’ uses one evaluation without time extrapolation. ‘rk2’ (Heun) uses two. The latter two take the smaller unsplit time step. One of <code class="docutils literal notranslate"><span class="pre">euler</span></code>, <code class="docutils literal notranslate"><span class="pre">rk2</span></code>, <code class="docutils literal notranslate"><span class="pre">muscl</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">floor_cdr</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Set negative densities to zero after each substep. This keeps densities physical at the cost of adding mass; turn on debug to print how much. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">debug</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>With floor_cdr, print the relative mass that flooring adds to each species at every step. This costs extra reductions. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Print a timing breakdown of every time step to the pout files. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_regrid_slopes</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Only with semi-implicit field coupling: interpolate the stored conductivity and space charge to new grids with limited slopes (true) or piecewise constant (false). CDR densities follow the CDR solvers’ own use_regrid_slopes. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">filter_rho</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Only with semi-implicit field coupling: number of smoothing passes over the space charge before the field solve. They damp grid-scale noise, e.g. from discrete photons. 0 turns filtering off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">filter_compensate</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>With filter_rho &gt; 0: add a compensating pass that restores the long-wavelength amplitude lost to the smoothing passes. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="cdrplasmaimexsdcstepper">
+<span id="chap-referencecdrplasmaimexsdcstepper"></span><h2><code class="docutils literal notranslate"><span class="pre">CdrPlasmaImExSdcStepper</span></code><a class="headerlink" href="#cdrplasmaimexsdcstepper" title="Link to this heading">#</a></h2>
+<p>Advances the CDR plasma equations with implicit-explicit spectral deferred corrections.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>How much the stepper prints to the pout files. -1 prints nothing; values above 5 trace every function call. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.8</span></code></p></td>
+<td><p>Courant number. The time step is this fraction of the largest stable explicit transport step (advection, plus diffusion when diffusion is explicit). Values of 1 or more are generally unstable. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">relax_time</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Limits the time step to this multiple of the dielectric relaxation time eps0/sigma. Use a value of about 1 or less with explicit field coupling. With semi-implicit coupling the limit is not needed, and a large value switches it off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Smallest time step. It overrides the stability limits, so keep it at 0 unless the run must not slow down. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest time step. It also limits how far the plasma moves between two regrids. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fast_rte</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Solve the radiative transfer equations every this many time steps, reusing the last photon densities in between. 1 solves every step. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fast_poisson</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Solve the Poisson equation every this many time steps, reusing the last field in between. Ignored with semi-implicit field coupling, which solves the field every step. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">source_comp</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;interp&quot;]</span></code></p></td>
+<td><p>How densities enter the reaction terms. [“interp”] uses cell-centered densities, interpolated to cut-cell centroids. [“upwind”, p] uses, for the first plasma species only, an upwind density weighted by face velocity to the power p, which can stabilize the electron drift-ionization coupling. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physics</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The plasma model: species, reactions, transport data and boundary conditions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">field</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The field solver.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cdr</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The CDR solvers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rte</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The radiative transfer solvers, required when the plasma model has photon species.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">surface</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>Options of the solver for the surface charge on dielectric surfaces. Leave it out to use the solver defaults.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tagger</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The cell tagger.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quad_nodes</span></code></p></td>
+<td><p>string</p></td>
+<td><p>required</p></td>
+<td><p>Quadrature nodes. One of <code class="docutils literal notranslate"><span class="pre">lobatto</span></code>, <code class="docutils literal notranslate"><span class="pre">uniform</span></code>, <code class="docutils literal notranslate"><span class="pre">chebyshev</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">subintervals</span></code></p></td>
+<td><p>integer</p></td>
+<td><p>required</p></td>
+<td><p>Number of subintervals. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corr_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p>required</p></td>
+<td><p>Number of correction iterations. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_tga</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Use the TGA scheme for diffusion. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">error_norm</span></code></p></td>
+<td><p>integer</p></td>
+<td><p>required</p></td>
+<td><p>Norm of the error estimate. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_corr</span></code></p></td>
+<td><p>integer</p></td>
+<td><p>required</p></td>
+<td><p>Smallest number of corrections with adaptive time steps. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_retries</span></code></p></td>
+<td><p>integer</p></td>
+<td><p>required</p></td>
+<td><p>Largest number of retries of a step. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_growth</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Largest relative growth of the time step. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decrease_safety</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Safety factor when the time step decreases. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Smallest CFL number. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Largest CFL number. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_error</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Largest error of a step. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">error_index</span></code></p></td>
+<td><p>integer</p></td>
+<td><p>required</p></td>
+<td><p>Species whose error controls the time step. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">safety</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Safety factor of the time step. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">print_report</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Print a report of every step. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">adaptive_dt</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Adapt the time step to the error. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_D</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Recompute diffusion coefficients at every node. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_v</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Recompute velocities at every node. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compute_S</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Recompute source terms at every node. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">consistent_E</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Recompute the field at every node. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">consistent_rte</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Solve the radiative transfer equations at every node. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">do_advec_src</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Do the advection-reaction step. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">do_diffusion</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Do the diffusion step. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">do_rte</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Solve the radiative transfer equations. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">do_poisson</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Solve the Poisson equation. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile_steps</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Profile the substeps. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">extrap_advect</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p>required</p></td>
+<td><p>Extrapolate the advective term to the half interval. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="dischargeinceptionstepper">
+<span id="chap-referencedischargeinceptionstepper"></span><h2><code class="docutils literal notranslate"><span class="pre">DischargeInceptionStepper</span></code><a class="headerlink" href="#dischargeinceptionstepper" title="Link to this heading">#</a></h2>
+<p>Computes inception voltages, or evolves the inception integrals in time.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the stepper: -1 is silent, above 5 traces every call. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Print the timings of each transient step. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">debug</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Run consistency checks of the field superposition and the particle integration, at extra cost. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stationary</span></code></p></td>
+<td><p>‘stationary’ finds the inception voltage by sweeping the voltage; ‘transient’ evolves the inception integral and the ions in time along the voltage curve. One of <code class="docutils literal notranslate"><span class="pre">stationary</span></code>, <code class="docutils literal notranslate"><span class="pre">transient</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rel_step_dU</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
+<td><p>Stationary mode: largest relative increase of the voltage from one step of the sweep to the next. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">step_dK</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Stationary mode: increase of the largest inception integral aimed for in each voltage step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">limit_max_K</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">15.0</span></code></p></td>
+<td><p>Stationary mode: the voltage sweep stops when the largest inception integral reaches this. Must be larger than K_inception.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">K_inception</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Value of the inception integral, ln of the critical avalanche size, at which a streamer incepts. Typically 9 to 18 in air.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eval_townsend</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Also evaluate the Townsend criterion for self-sustained discharges by ion feedback. Costs a second integration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">report.txt</span></code></p></td>
+<td><p>File the inception voltages (stationary) or the time series of K and T (transient) are written to.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">full_integration</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Integrate the inception integral along the whole field line. When false, integration stops where the integral reaches K_inception, which is cheaper but caps the reported values there. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inception_alg</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">trapz</span></code></p></td>
+<td><p>Integration rule for the inception integral along field lines; ‘trapz’ is second order. One of <code class="docutils literal notranslate"><span class="pre">euler</span></code>, <code class="docutils literal notranslate"><span class="pre">trapz</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_phys_dx</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>Smallest step along a field line; takes precedence over the grid bounds. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: m. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_phys_dx</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest step along a field line; takes precedence over the grid bounds. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: m. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_grid_dx</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Smallest step along a field line in units of the grid spacing; also the precision of the boundary intersection. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_grid_dx</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code></p></td>
+<td><p>Largest step along a field line in units of the grid spacing. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alpha_dx</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code></p></td>
+<td><p>Step along a field line in units of the avalanche length 1/alpha_eff. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">grad_alpha_dx</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
+<td><p>Step along a field line in units of the length over which alpha_eff changes, alpha_eff/|grad alpha_eff|. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">townsend_grid_dx</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
+<td><p>Step of the ion tracking for the Townsend criterion, in units of the grid spacing. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transport_alg</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">heun</span></code></p></td>
+<td><p>Transient mode: time integrator of the ion transport. One of <code class="docutils literal notranslate"><span class="pre">euler</span></code>, <code class="docutils literal notranslate"><span class="pre">heun</span></code>, <code class="docutils literal notranslate"><span class="pre">imex</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ion_transport</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Transient mode: transport the negative ions that seed avalanches. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.8</span></code></p></td>
+<td><p>Transient mode: CFL number of the ion transport. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">first_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-09</span></code></p></td>
+<td><p>Transient mode: first time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Transient mode: smallest time step; overrides the CFL limit. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Transient mode: largest time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_dt_growth</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
+<td><p>Transient mode: largest relative change of the voltage-curve time step from one step to the next, as a fraction (0.05 is 5 %). At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">voltage_eps</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.02</span></code></p></td>
+<td><p>Transient mode: largest relative change of the voltage in one time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Extra variables in the plot files: field, poisson, tracer, ions, K (inception integral), Uinc (inception voltage), bg_rate, detachment, emission, alpha, eta, T (Townsend criterion). Each element one of <code class="docutils literal notranslate"><span class="pre">field</span></code>, <code class="docutils literal notranslate"><span class="pre">poisson</span></code>, <code class="docutils literal notranslate"><span class="pre">tracer</span></code>, <code class="docutils literal notranslate"><span class="pre">ions</span></code>, <code class="docutils literal notranslate"><span class="pre">K</span></code>, <code class="docutils literal notranslate"><span class="pre">Uinc</span></code>, <code class="docutils literal notranslate"><span class="pre">bg_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">detachment</span></code>, <code class="docutils literal notranslate"><span class="pre">emission</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">eta</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">field</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The field solver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cdr</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The ion solver.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tracer</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The tracer particle solver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physics</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>Transport data and voltage curve, as function settings.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tagger</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The cell tagger.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="fieldstepper">
+<span id="chap-referencefieldstepper"></span><h2><code class="docutils literal notranslate"><span class="pre">FieldStepper</span></code><a class="headerlink" href="#fieldstepper" title="Link to this heading">#</a></h2>
+<p>Solves the Poisson equation once.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load_balance</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Distribute boxes over ranks by the estimated cost of the field solve, instead of by cell count.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">box_sorting</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">morton</span></code></p></td>
+<td><p>Order of the boxes before they are distributed, when load_balance is true: morton or hilbert keep neighboring boxes on the same rank. One of <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">std</span></code>, <code class="docutils literal notranslate"><span class="pre">shuffle</span></code>, <code class="docutils literal notranslate"><span class="pre">morton</span></code>, <code class="docutils literal notranslate"><span class="pre">hilbert</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">realm</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">primal</span></code></p></td>
+<td><p>Name of the grid realm of the field solver. Use the default unless the field solve should be load balanced separately from the rest.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the stepper. The field and surface-charge solvers have their own verbosity.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">field</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The field solver; its type (FieldSolverGMG, FieldSolverMG or FieldSolverAMG) selects the method.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">surface</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>Solver holding the surface charge on dielectric surfaces.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tagger</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>Optional cell tagger that refines the grid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rho</span></code></p></td>
+<td><p>object or array</p></td>
+<td></td>
+<td><p>Space charge density as a function of position, in the gas and in the dielectrics. Zero if absent.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sigma</span></code></p></td>
+<td><p>object or array</p></td>
+<td></td>
+<td><p>Surface charge density on dielectric surfaces as a function of position. Zero if absent.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="geometrystepper">
+<span id="chap-referencegeometrystepper"></span><h2><code class="docutils literal notranslate"><span class="pre">GeometryStepper</span></code><a class="headerlink" href="#geometrystepper" title="Link to this heading">#</a></h2>
+<p>Generates the geometry and the grids, and advances nothing.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="itokmcgodunovstepper">
+<span id="chap-referenceitokmcgodunovstepper"></span><h2><code class="docutils literal notranslate"><span class="pre">ItoKMCGodunovStepper</span></code><a class="headerlink" href="#itokmcgodunovstepper" title="Link to this heading">#</a></h2>
+<p>Advances the ItoKMC equations with a Godunov splitting.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>How much the stepper writes to the log. -1 is silent; values above 5 trace every function call, which is only useful for debugging. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Print timings of the stages of each time step. Adds MPI barriers between the stages, so it slows the run; use it to find where the time goes. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">abort_on_failure</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Abort when the field solve does not converge. Otherwise a warning is printed and the run continues with the unconverged field. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redistribute_cdr</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Redistribute the reaction products of the CDR species in cut cells, so that the small volume fraction does not damp them. Only applies when cdr_products is ‘mesh’. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cdr_products</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">particle</span></code></p></td>
+<td><p>How the production of CDR species by the reactions reaches the mesh. ‘particle’ deposits it as particles with the Ito solvers’ deposition and cut-cell treatment; ‘mesh’ adds it to the cell where it was produced. One of <code class="docutils literal notranslate"><span class="pre">mesh</span></code>, <code class="docutils literal notranslate"><span class="pre">particle</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Extra stepper variables in the plot files: conductivity, current_density, particles_per_patch. Each element one of <code class="docutils literal notranslate"><span class="pre">conductivity</span></code>, <code class="docutils literal notranslate"><span class="pre">current_density</span></code>, <code class="docutils literal notranslate"><span class="pre">particles_per_patch</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">merge_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Merge and split the computational particles to the target of ito.*.particles_per_cell every this many time steps. 1 merges every step; 0 or less never merges. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_grid</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Put the particles and the particle solvers on their own grids, load balanced separately from the field and CDR solvers. Pays off when the particles are unevenly distributed; costs copies between the two sets of grids.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load_balance_particles</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Load balance the particle grids by the number of computational particles. Without dual_grid these are the only grids. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">load_balance_fluid</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Load balance the field and CDR grids by the field solver’s cost per box. Only applies with dual_grid, or when load_balance_particles is false. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load_per_cell</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Cost of one grid cell relative to one computational particle, in particle load balancing. Raise it when the mesh work dominates the particle work. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">box_sorting</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">morton</span></code></p></td>
+<td><p>Order of the boxes before they are assigned to ranks in load balancing. Space-filling curves (morton, hilbert) keep neighboring boxes on the same rank. One of <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">std</span></code>, <code class="docutils literal notranslate"><span class="pre">shuffle</span></code>, <code class="docutils literal notranslate"><span class="pre">morton</span></code>, <code class="docutils literal notranslate"><span class="pre">hilbert</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load_indices</span></code></p></td>
+<td><p>list of integers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[-1]</span></code></p></td>
+<td><p>Indices of the Ito species whose computational particles count as load. -1 counts every species. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_particle_advection_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Smallest time step in units of the particle advection time step. It overrides the relaxation and physics limits, so leave it at 0 unless the step must not collapse. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_particle_advection_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
+<td><p>Largest time step in units of the particle advection time step, the time a particle takes to drift one cell. Values above 1 let particles drift several cells per step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_particle_diffusion_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Smallest time step in units of the particle diffusion time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_particle_diffusion_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest time step in units of the particle diffusion time step. The default places no limit. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_particle_advection_diffusion_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Smallest time step in units of the particle advection-diffusion time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_particle_advection_diffusion_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest time step in units of the particle advection-diffusion time step. The default places no limit. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fluid_advection_diffusion_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>CFL number of the explicit transport of the CDR and solid species. At most 0.9. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">0.9</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">relax_dt_factor</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">500.0</span></code></p></td>
+<td><p>Largest time step in units of the dielectric relaxation time. The field update is semi-implicit, so values much larger than 1 are stable; lower it if the space charge oscillates. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Smallest time step. It overrides every other restriction, including the stability limits, so leave it at 0 unless the step must not collapse. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_growth_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest factor by which the time step may grow from one step to the next; must be at least 1. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_shrink_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest factor by which the time step may shrink from one step to the next; must be at least 1. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physics_dt_factor</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Largest time step in units of the time step the reactions give. Large values effectively disable the restriction. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eb_tolerance</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Distance, in units of the grid spacing, that a particle may lie behind the embedded boundary of a cut cell and still be kept. 0 removes every particle behind the boundary. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physics</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The plasma model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ito</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The Ito solvers, required when the plasma model has Ito species.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cdr</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The CDR solvers, required when the plasma model has CDR or solid species.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rte</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The radiative transfer solvers, required when the plasma model has photon species.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">field</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The field solver.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">surface</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The surface charge solver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tagger</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The cell tagger.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">extend_conductivity</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Include the particles absorbed by the embedded boundary in this step’s conductivity, which avoids an artificial drop of the conductivity next to the boundary. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">euler_maruyama</span></code></p></td>
+<td><p>Integrator of the particle transport. Only ‘euler_maruyama’ is available. One of <code class="docutils literal notranslate"><span class="pre">euler_maruyama</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">abort_max_field</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Stop the run when the largest reduced electric field exceeds this. 0 or less never stops. Unit: Td. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rho_filter_num</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Number of filter passes over the space charge, to damp particle noise. 0 disables the filter. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rho_filter_max_stride</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Each pass over the space charge filters with strides 1 up to this. It may not exceed mesh.num_ghost. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rho_filter_alpha</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Weight of the cell itself in the space charge filter, between 0 and 1 exclusive; 0.5 is a bilinear filter. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cond_filter_num</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Number of filter passes over the conductivity, to damp particle noise. 0 disables the filter. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cond_filter_max_stride</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Each pass over the conductivity filters with strides 1 up to this. It may not exceed mesh.num_ghost. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cond_filter_alpha</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Weight of the cell itself in the conductivity filter, between 0 and 1 exclusive; 0.5 is a bilinear filter. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">checkpoint_particles</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Write the point particles of the semi-implicit field update to checkpoint files. Without them a restart cannot regrid at once. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">secondary_emission</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">after_reactions</span></code></p></td>
+<td><p>Whether secondary particles from the boundaries are emitted before the reactions, so they react in the same step, or after. One of <code class="docutils literal notranslate"><span class="pre">before_reactions</span></code>, <code class="docutils literal notranslate"><span class="pre">after_reactions</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diffusive_deposit</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reflect_ito</span></code></p></td>
+<td><p>How a particle whose diffusion step crosses the embedded boundary is treated in the semi-implicit field update. ‘reflect_ito’ reflects the diffusion step; ‘reflect_rho’ reflects only the charge deposit; ‘cancel’ deposits the charge where the particle started; ‘inside’ deposits it inside the solid, where it is lost to the field. One of <code class="docutils literal notranslate"><span class="pre">inside</span></code>, <code class="docutils literal notranslate"><span class="pre">cancel</span></code>, <code class="docutils literal notranslate"><span class="pre">reflect_rho</span></code>, <code class="docutils literal notranslate"><span class="pre">reflect_ito</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rho_dagger_hop</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Include the stochastic diffusion step in the predicted space charge of the semi-implicit field update. Turning it off makes the predicted charge less noisy but ignores diffusion in the field update. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reactive_E_centering</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Where in the step the field used by the reactions is taken: 0 is the field at the start of the step, 1 the field at the end, 0.5 the time-centered field. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_particles</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the Ito particles to H5Part files in particles/ at every plot file. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="itokmcbackgroundevaluator">
+<span id="chap-referenceitokmcbackgroundevaluator"></span><h2><code class="docutils literal notranslate"><span class="pre">ItoKMCBackgroundEvaluator</span></code><a class="headerlink" href="#itokmcbackgroundevaluator" title="Link to this heading">#</a></h2>
+<p>Evolves the background ionization until the field settles.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>How much the stepper writes to the log. -1 is silent; values above 5 trace every function call, which is only useful for debugging. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Print timings of the stages of each time step. Adds MPI barriers between the stages, so it slows the run; use it to find where the time goes. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">abort_on_failure</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Abort when the field solve does not converge. Otherwise a warning is printed and the run continues with the unconverged field. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redistribute_cdr</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Redistribute the reaction products of the CDR species in cut cells, so that the small volume fraction does not damp them. Only applies when cdr_products is ‘mesh’. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cdr_products</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">particle</span></code></p></td>
+<td><p>How the production of CDR species by the reactions reaches the mesh. ‘particle’ deposits it as particles with the Ito solvers’ deposition and cut-cell treatment; ‘mesh’ adds it to the cell where it was produced. One of <code class="docutils literal notranslate"><span class="pre">mesh</span></code>, <code class="docutils literal notranslate"><span class="pre">particle</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Extra stepper variables in the plot files: conductivity, current_density, particles_per_patch. Each element one of <code class="docutils literal notranslate"><span class="pre">conductivity</span></code>, <code class="docutils literal notranslate"><span class="pre">current_density</span></code>, <code class="docutils literal notranslate"><span class="pre">particles_per_patch</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">merge_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Merge and split the computational particles to the target of ito.*.particles_per_cell every this many time steps. 1 merges every step; 0 or less never merges. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_grid</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Put the particles and the particle solvers on their own grids, load balanced separately from the field and CDR solvers. Pays off when the particles are unevenly distributed; costs copies between the two sets of grids.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load_balance_particles</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Load balance the particle grids by the number of computational particles. Without dual_grid these are the only grids. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">load_balance_fluid</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Load balance the field and CDR grids by the field solver’s cost per box. Only applies with dual_grid, or when load_balance_particles is false. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load_per_cell</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Cost of one grid cell relative to one computational particle, in particle load balancing. Raise it when the mesh work dominates the particle work. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">box_sorting</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">morton</span></code></p></td>
+<td><p>Order of the boxes before they are assigned to ranks in load balancing. Space-filling curves (morton, hilbert) keep neighboring boxes on the same rank. One of <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">std</span></code>, <code class="docutils literal notranslate"><span class="pre">shuffle</span></code>, <code class="docutils literal notranslate"><span class="pre">morton</span></code>, <code class="docutils literal notranslate"><span class="pre">hilbert</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load_indices</span></code></p></td>
+<td><p>list of integers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[-1]</span></code></p></td>
+<td><p>Indices of the Ito species whose computational particles count as load. -1 counts every species. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_particle_advection_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Smallest time step in units of the particle advection time step. It overrides the relaxation and physics limits, so leave it at 0 unless the step must not collapse. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_particle_advection_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
+<td><p>Largest time step in units of the particle advection time step, the time a particle takes to drift one cell. Values above 1 let particles drift several cells per step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_particle_diffusion_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Smallest time step in units of the particle diffusion time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_particle_diffusion_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest time step in units of the particle diffusion time step. The default places no limit. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_particle_advection_diffusion_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Smallest time step in units of the particle advection-diffusion time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_particle_advection_diffusion_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest time step in units of the particle advection-diffusion time step. The default places no limit. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fluid_advection_diffusion_cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>CFL number of the explicit transport of the CDR and solid species. At most 0.9. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">0.9</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">relax_dt_factor</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">500.0</span></code></p></td>
+<td><p>Largest time step in units of the dielectric relaxation time. The field update is semi-implicit, so values much larger than 1 are stable; lower it if the space charge oscillates. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Smallest time step. It overrides every other restriction, including the stability limits, so leave it at 0 unless the step must not collapse. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_growth_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest factor by which the time step may grow from one step to the next; must be at least 1. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_shrink_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e+99</span></code></p></td>
+<td><p>Largest factor by which the time step may shrink from one step to the next; must be at least 1. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physics_dt_factor</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Largest time step in units of the time step the reactions give. Large values effectively disable the restriction. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eb_tolerance</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Distance, in units of the grid spacing, that a particle may lie behind the embedded boundary of a cut cell and still be kept. 0 removes every particle behind the boundary. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physics</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The plasma model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ito</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The Ito solvers, required when the plasma model has Ito species.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cdr</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The CDR solvers, required when the plasma model has CDR or solid species.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rte</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The radiative transfer solvers, required when the plasma model has photon species.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">field</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>The field solver.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">surface</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The surface charge solver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tagger</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>The cell tagger.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">extend_conductivity</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Include the particles absorbed by the embedded boundary in this step’s conductivity, which avoids an artificial drop of the conductivity next to the boundary. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">algorithm</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">euler_maruyama</span></code></p></td>
+<td><p>Integrator of the particle transport. Only ‘euler_maruyama’ is available. One of <code class="docutils literal notranslate"><span class="pre">euler_maruyama</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">abort_max_field</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Stop the run when the largest reduced electric field exceeds this. 0 or less never stops. Unit: Td. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rho_filter_num</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Number of filter passes over the space charge, to damp particle noise. 0 disables the filter. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rho_filter_max_stride</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Each pass over the space charge filters with strides 1 up to this. It may not exceed mesh.num_ghost. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rho_filter_alpha</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Weight of the cell itself in the space charge filter, between 0 and 1 exclusive; 0.5 is a bilinear filter. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cond_filter_num</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Number of filter passes over the conductivity, to damp particle noise. 0 disables the filter. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cond_filter_max_stride</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Each pass over the conductivity filters with strides 1 up to this. It may not exceed mesh.num_ghost. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cond_filter_alpha</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Weight of the cell itself in the conductivity filter, between 0 and 1 exclusive; 0.5 is a bilinear filter. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">checkpoint_particles</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Write the point particles of the semi-implicit field update to checkpoint files. Without them a restart cannot regrid at once. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">secondary_emission</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">after_reactions</span></code></p></td>
+<td><p>Whether secondary particles from the boundaries are emitted before the reactions, so they react in the same step, or after. One of <code class="docutils literal notranslate"><span class="pre">before_reactions</span></code>, <code class="docutils literal notranslate"><span class="pre">after_reactions</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diffusive_deposit</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reflect_ito</span></code></p></td>
+<td><p>How a particle whose diffusion step crosses the embedded boundary is treated in the semi-implicit field update. ‘reflect_ito’ reflects the diffusion step; ‘reflect_rho’ reflects only the charge deposit; ‘cancel’ deposits the charge where the particle started; ‘inside’ deposits it inside the solid, where it is lost to the field. One of <code class="docutils literal notranslate"><span class="pre">inside</span></code>, <code class="docutils literal notranslate"><span class="pre">cancel</span></code>, <code class="docutils literal notranslate"><span class="pre">reflect_rho</span></code>, <code class="docutils literal notranslate"><span class="pre">reflect_ito</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rho_dagger_hop</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Include the stochastic diffusion step in the predicted space charge of the semi-implicit field update. Turning it off makes the predicted charge less noisy but ignores diffusion in the field update. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reactive_E_centering</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Where in the step the field used by the reactions is taken: 0 is the field at the start of the step, 1 the field at the end, 0.5 the time-centered field. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_particles</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the Ito particles to H5Part files in particles/ at every plot file. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_field_exit_crit</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Stop when the largest field has grown by more than this fraction of the largest background (space-charge-free) field. 0 or less never stops.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rel_field_exit_crit</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Stop when the field in any cell differs from the background field by more than this fraction. 0 or less never stops.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">optical_solver</span></code></p></td>
+<td><p>string</p></td>
+<td></td>
+<td><p>Name of the CDR species whose density and source are integrated and reported each step, e.g. an optically emitting excited state. Nothing is reported when absent.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_initial_time_step</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Largest first time step. 0 places no limit. Unit: s.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="meshodestepper">
+<span id="chap-referencemeshodestepper"></span><h2><code class="docutils literal notranslate"><span class="pre">MeshODEStepper</span></code><a class="headerlink" href="#meshodestepper" title="Link to this heading">#</a></h2>
+<p>Integrates an ordinary differential equation in every cell.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">init_phi</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Initial value of every component in every cell. Ignored when initial_data is given.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frequency</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Frequency f of the default right-hand side dy/dt = cos(2 pi f t). Ignored when rhs is given. Unit: 1/s.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Fixed time step. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">components</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Number of coupled ODEs per cell; initial_data and rhs then need one entry per component, and rhs can use y0, y1, … At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">integration</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rk2</span></code></p></td>
+<td><p>Time integrator: ‘euler’ (first order) or ‘rk2’ (Heun, second order). One of <code class="docutils literal notranslate"><span class="pre">euler</span></code>, <code class="docutils literal notranslate"><span class="pre">rk2</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the stepper; above 5 every call is traced. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ode</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>Options of the ODE solver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_data</span></code></p></td>
+<td><p>object or array</p></td>
+<td></td>
+<td><p>One function of position per component; replaces init_phi.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rhs</span></code></p></td>
+<td><p>object or array</p></td>
+<td></td>
+<td><p>One function per component of time t and the components y0, y1, …; replaces the default cos(2 pi frequency t).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="radiativetransferstepper">
+<span id="chap-referenceradiativetransferstepper"></span><h2><code class="docutils literal notranslate"><span class="pre">RadiativeTransferStepper</span></code><a class="headerlink" href="#radiativetransferstepper" title="Link to this heading">#</a></h2>
+<p>Solves the radiative transfer equation.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the time stepper. Negative is silent. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">realm</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">primal</span></code></p></td>
+<td><p>Name of the grid realm the radiative transfer solver lives on.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>Fixed time step. Sets the implicit step of a time-dependent EddingtonSP1 solver and the photon flight time of a non-instantaneous McPhoto solver; for stationary solvers it only sets the output cadence. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kappa</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Absorption coefficient: the inverse of the photon mean free path. Unit: 1/m.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blob_amplitude</span></code></p></td>
+<td><p>number</p></td>
+<td><p>required</p></td>
+<td><p>Peak value of the Gaussian source term (photons produced per unit volume and time, as the solver interprets its source).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blob_radius</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
+<td><p>Standard deviation R of the Gaussian source exp(-|x-x0|^2/(2R^2)). Unit: m.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blob_center</span></code></p></td>
+<td><p>list of 3 numbers</p></td>
+<td><p>required</p></td>
+<td><p>Center x0 of the Gaussian source. Unit: m.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rte</span></code></p></td>
+<td><p>block</p></td>
+<td><p>required</p></td>
+<td><p>Options of the radiative transfer solver; its type selects EddingtonSP1 or McPhoto.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="tracerparticlestepper">
+<span id="chap-referencetracerparticlestepper"></span><h2><code class="docutils literal notranslate"><span class="pre">TracerParticleStepper</span></code><a class="headerlink" href="#tracerparticlestepper" title="Link to this heading">#</a></h2>
+<p>Advects tracer particles.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the time stepper. Negative is silent. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cfl</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Time step as a fraction of the largest step at which no particle moves more than one cell in any direction. Must be positive. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">integration</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rk4</span></code></p></td>
+<td><p>Time integrator for the particle positions: ‘euler’ (first order), ‘rk2’ (Heun, second order) or ‘rk4’ (classical fourth-order Runge-Kutta). One of <code class="docutils literal notranslate"><span class="pre">euler</span></code>, <code class="docutils literal notranslate"><span class="pre">rk2</span></code>, <code class="docutils literal notranslate"><span class="pre">rk4</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">velocity_field</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rotational</span></code></p></td>
+<td><p>Prescribed velocity field: ‘diagonal’ (unit velocity in every coordinate direction) or ‘rotational’ (rotation about the z-axis with angular velocity 1/s). One of <code class="docutils literal notranslate"><span class="pre">diagonal</span></code>, <code class="docutils literal notranslate"><span class="pre">rotational</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">initial_particles</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10000</span></code></p></td>
+<td><p>Number of particles drawn uniformly over the domain at start; those inside the embedded boundary are removed. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tracer</span></code></p></td>
+<td><p>block</p></td>
+<td></td>
+<td><p>Options of the tracer particle solver.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="CaseBlocks.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Case blocks</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="PlasmaModels.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Plasma models</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

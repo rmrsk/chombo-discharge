@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Variables, derived variables and diagnostics - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Refining the grid" href="Taggers.html" /><link rel="prev" title="Functions and expressions" href="Functions.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Variables, derived variables and diagnostics"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#published-variables">Published variables</a></li>
+<li><a class="reference internal" href="#mesh-variables">Mesh variables</a></li>
+<li><a class="reference internal" href="#derived-variables">Derived variables</a></li>
+<li><a class="reference internal" href="#diagnostics">Diagnostics</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Variables, derived variables and diagnostics</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="variables-derived-variables-and-diagnostics">
+<span id="chap-casevariables"></span><h1>Variables, derived variables and diagnostics<a class="headerlink" href="#variables-derived-variables-and-diagnostics" title="Link to this heading">#</a></h1>
+<section id="published-variables">
+<h2>Published variables<a class="headerlink" href="#published-variables" title="Link to this heading">#</a></h2>
+<p>The time stepper, its solvers and physics, the cell tagger and the driver each publish their variables, under the path of their block in the case.
+These are the variables of the plot files, and the variables that derived variables, diagnostics and the <code class="docutils literal notranslate"><span class="pre">ExpressionTagger</span></code> read:</p>
+<div class="table-wrapper colwidths-given docutils container" id="id1">
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 5 </span><span class="caption-text">Examples of published variables.</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Variable</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.field.phi</span></code></p></td>
+<td><p>The electric potential, from the field solver in <code class="docutils literal notranslate"><span class="pre">stepper.field</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.field.E</span></code></p></td>
+<td><p>The electric field, a vector.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.cdr.e.phi</span></code></p></td>
+<td><p>The density of the CDR species <code class="docutils literal notranslate"><span class="pre">e</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.cdr.e.vel</span></code></p></td>
+<td><p>The drift velocity of <code class="docutils literal notranslate"><span class="pre">e</span></code>, a vector.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.rte.Bourdon1.phi</span></code></p></td>
+<td><p>The isotropic photon density of the radiative transfer species <code class="docutils literal notranslate"><span class="pre">Bourdon1</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.surface.phi</span></code></p></td>
+<td><p>The surface charge.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stepper.physics.&lt;name&gt;</span></code></p></td>
+<td><p>A variable of the physics model, named by the model, such as <code class="docutils literal notranslate"><span class="pre">stepper.physics.Townsend</span> <span class="pre">ionization</span> <span class="pre">coefficient</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tagger.&lt;name&gt;</span></code></p></td>
+<td><p>A variable of the cell tagger.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">driver.levelset</span></code>, <code class="docutils literal notranslate"><span class="pre">driver.ranks</span></code>, <code class="docutils literal notranslate"><span class="pre">driver.loads</span></code>, <code class="docutils literal notranslate"><span class="pre">driver.tags</span></code></p></td>
+<td><p>The level-set functions, the MPI ranks and computational loads of each realm, and the tagged cells.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A solver of a single species, such as the CDR solver of <code class="docutils literal notranslate"><span class="pre">AdvectionDiffusion</span></code>, has no species name in the path: <code class="docutils literal notranslate"><span class="pre">stepper.cdr.phi</span></code>.</p>
+<p>In a plot file, a vector variable is written as one component per direction, with <code class="docutils literal notranslate"><span class="pre">.x</span></code>, <code class="docutils literal notranslate"><span class="pre">.y</span></code> and <code class="docutils literal notranslate"><span class="pre">.z</span></code> appended (<code class="docutils literal notranslate"><span class="pre">stepper.field.E.x</span></code>), and a variable with named components with the component name appended (<code class="docutils literal notranslate"><span class="pre">driver.levelset.gas</span></code>).</p>
+<p>A solver publishes every variable it can plot, and its <code class="docutils literal notranslate"><span class="pre">plt_vars</span></code> option selects the ones that go into the plot files; the driver’s <code class="docutils literal notranslate"><span class="pre">driver.plt_vars</span></code> does the same for the driver.
+Derived variables, diagnostics and tagger conditions can read every published variable that is a scalar or a vector and that is defined in the cells (not only on the embedded boundary), whether it is plotted or not.
+The exceptions are <code class="docutils literal notranslate"><span class="pre">stepper.conductivity</span></code> and <code class="docutils literal notranslate"><span class="pre">stepper.J</span></code> of <code class="docutils literal notranslate"><span class="pre">ItoKMC</span></code>, which are computed only for the plot files and can be read only when they are plotted.</p>
+<p>The plotted variables of a run are listed in its plot files; <code class="docutils literal notranslate"><span class="pre">h5dump</span> <span class="pre">-A</span> <span class="pre">-g</span> <span class="pre">/</span> <span class="pre">&lt;plot</span> <span class="pre">file&gt;</span></code> shows them as the <code class="docutils literal notranslate"><span class="pre">component_&lt;n&gt;</span></code> attributes.</p>
+</section>
+<section id="mesh-variables">
+<h2>Mesh variables<a class="headerlink" href="#mesh-variables" title="Link to this heading">#</a></h2>
+<p>Derived variables, integrands and tagger conditions may also use these variables of the mesh:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pos</span></code></p></td>
+<td><p>The cell center, a vector. In RZ, <code class="docutils literal notranslate"><span class="pre">pos.x</span></code> is the radius and <code class="docutils literal notranslate"><span class="pre">pos.y</span></code> the axial coordinate.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code></p></td>
+<td><p>The components of <code class="docutils literal notranslate"><span class="pre">pos</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">t</span></code></p></td>
+<td><p>The time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dx</span></code></p></td>
+<td><p>The cell size in each direction, a vector.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dx_max</span></code>, <code class="docutils literal notranslate"><span class="pre">dx_min</span></code></p></td>
+<td><p>The largest and smallest cell size of the cell.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">level</span></code></p></td>
+<td><p>The level of the cell.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
+<td><p>The unit normal of the embedded boundary, out of the gas, in cut cells; 0 in other cells.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="derived-variables">
+<span id="chap-derivedvariables"></span><h2>Derived variables<a class="headerlink" href="#derived-variables" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">derived</span></code> block of a case defines variables by expressions, which are written to every plot file under their names:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"derived"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"grad_phi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"grad(stepper.cdr.phi)"</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"relative_gradient"</span><span class="p">:</span><span class="w"> </span><span class="s2">"norm(grad_phi) * dx_max / max_all(stepper.cdr.phi)"</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">  </span><span class="nt">"radius"</span><span class="p">:</span><span class="w"> </span><span class="s2">"norm(pos)"</span>
+</span><span data-line="5"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>An expression may use</p>
+<ul class="simple">
+<li><p>the published variables (above), with the values they plot;</p></li>
+<li><p>the derived variables before it in the block;</p></li>
+<li><p>the mesh variables (above);</p></li>
+<li><p>the functions, constants and parameters of the case (<a class="reference internal" href="Functions.html#chap-caseexpressions"><span class="std std-ref">Expressions</span></a>).</p></li>
+</ul>
+<p>Six operators take the name of a published or derived variable, or of one component of a vector variable such as <code class="docutils literal notranslate"><span class="pre">stepper.field.E.y</span></code>, not an expression:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">grad(phi)</span></code>, the gradient of a scalar, computed with the cell-centered gradient of <code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code> after the ghost cells of <code class="docutils literal notranslate"><span class="pre">phi</span></code> are filled;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">div(v)</span></code>, the divergence of a vector, as the sum of the gradients of its components, with the term <span class="math notranslate nohighlight">\(v_r/r\)</span> in axisymmetric coordinates;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_all(phi)</span></code> and <code class="docutils literal notranslate"><span class="pre">min_all(phi)</span></code>, the largest and smallest value over the valid cells of every level that are not covered: a number for a scalar, and for a vector a vector of the largest or smallest value of each component, which may come from different cells;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">argmax(phi)</span></code> and <code class="docutils literal notranslate"><span class="pre">argmin(phi)</span></code>, the position of the cell center where a scalar is largest or smallest, as <code class="docutils literal notranslate"><span class="pre">pos</span></code> gives it. Ties go to the first such cell, counting the levels from the coarsest and the boxes in order, on the lowest MPI rank that has one. They take a scalar; for a vector, take its norm in a derived variable, or one component.</p></li>
+</ul>
+<p>The results of <code class="docutils literal notranslate"><span class="pre">max_all</span></code>, <code class="docutils literal notranslate"><span class="pre">min_all</span></code>, <code class="docutils literal notranslate"><span class="pre">argmax</span></code> and <code class="docutils literal notranslate"><span class="pre">argmin</span></code> are the same in every cell, so <code class="docutils literal notranslate"><span class="pre">norm(pos</span> <span class="pre">-</span> <span class="pre">argmax(phi))</span> <span class="pre">&lt;</span> <span class="pre">1e-3</span></code> is true near the maximum of <code class="docutils literal notranslate"><span class="pre">phi</span></code>.</p>
+<p>A derived name may not contain dots. A vector derived variable is written as <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.x</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.y</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;.z</span></code>.</p>
+<p>Derived variables are evaluated at cell centers on the gas phase, for each plot file, on the valid cells of every level.
+Covered cells are 0, and the values are averaged from finer to coarser levels, weighted by volume fraction.
+Each variable an expression reads is filled once per plot file; nothing is kept from one plot file to the next.
+In a cell with several volumes, the volumes are not evaluated separately.</p>
+</section>
+<section id="diagnostics">
+<span id="chap-diagnostics"></span><h2>Diagnostics<a class="headerlink" href="#diagnostics" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">diagnostics</span></code> block of a case names the columns of <code class="file docutils literal notranslate"><span class="pre">diagnostics.csv</span></code> in the output directory, a table of numbers against time.
+A column is an integral of a scalar expression over the gas volume or the embedded boundary, or a value:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"derived"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"Emag"</span><span class="p">:</span><span class="w"> </span><span class="s2">"norm(stepper.field.E)"</span>
+</span><span data-line="3"><span class="p">},</span>
+</span><span data-line="4"><span class="nt">"diagnostics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="5"><span class="w">  </span><span class="nt">"mass"</span><span class="p">:</span><span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"integrand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stepper.cdr.phi"</span><span class="p">,</span><span class="w"> </span><span class="nt">"over"</span><span class="p">:</span><span class="w"> </span><span class="s2">"volume"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="6"><span class="w">  </span><span class="nt">"area_left"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"integrand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"over"</span><span class="p">:</span><span class="w"> </span><span class="s2">"surface"</span><span class="p">,</span><span class="w"> </span><span class="nt">"surface_group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"left"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="7"><span class="w">  </span><span class="nt">"flux_left"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"integrand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dot(n, stepper.field.E)"</span><span class="p">,</span><span class="w"> </span><span class="nt">"over"</span><span class="p">:</span><span class="w"> </span><span class="s2">"surface"</span><span class="p">,</span><span class="w"> </span><span class="nt">"surface_group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"left"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="8"><span class="w">  </span><span class="nt">"E_max"</span><span class="p">:</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max_all(Emag)"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="9"><span class="w">  </span><span class="nt">"E_max_at"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"argmax(Emag)"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="10"><span class="w">  </span><span class="nt">"Ey_min"</span><span class="p">:</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"min_all(stepper.field.E.y)"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="11"><span class="w">  </span><span class="nt">"E_range"</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max_all(stepper.field.E)"</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="12"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>The names are letters, digits and underscores, not starting with a digit.
+Each row holds the time step, the time and the columns, in the order of the case.</p>
+<ul class="simple">
+<li><p>An integrand may use whatever a derived variable may use, including the derived variables.</p></li>
+<li><p>A value is evaluated once per row, not in every cell.
+It may use <code class="docutils literal notranslate"><span class="pre">max_all</span></code>, <code class="docutils literal notranslate"><span class="pre">min_all</span></code>, <code class="docutils literal notranslate"><span class="pre">argmax</span></code> and <code class="docutils literal notranslate"><span class="pre">argmin</span></code> of any published or derived variable, the time <code class="docutils literal notranslate"><span class="pre">t</span></code>, and the functions, constants and parameters of the case, but no variable outside these operators.</p></li>
+<li><p>A vector value is written as one column per component, named with <code class="docutils literal notranslate"><span class="pre">.x</span></code>, <code class="docutils literal notranslate"><span class="pre">.y</span></code> and <code class="docutils literal notranslate"><span class="pre">.z</span></code> appended as in the plot files: <code class="docutils literal notranslate"><span class="pre">E_max_at.x</span></code> and <code class="docutils literal notranslate"><span class="pre">E_max_at.y</span></code> in 2D.
+In axisymmetric coordinates <code class="docutils literal notranslate"><span class="pre">.x</span></code> is the radius and <code class="docutils literal notranslate"><span class="pre">.y</span></code> the axial coordinate.</p></li>
+</ul>
+<p>When rows are written:</p>
+<ul class="simple">
+<li><p>by default, with each plot file;</p></li>
+<li><p>every <code class="docutils literal notranslate"><span class="pre">driver.diagnostics_interval</span></code> steps, if it is positive: 1 writes a row every step;</p></li>
+<li><p>when <code class="docutils literal notranslate"><span class="pre">driver.diagnostics_dt</span></code> is positive, at the first step that reaches or passes each multiple of it, with the time of that step. Diagnostics never shorten the time step, so the rows are not exactly <code class="docutils literal notranslate"><span class="pre">diagnostics_dt</span></code> apart.</p></li>
+</ul>
+<p>With either option, rows are written on their own schedule and not with the plot files, and a fresh run starts with a row for the initial state.
+A row outside a plot file prepares the plot-time data of the time stepper and the cell tagger, as a plot file does, but writes no plot file.</p>
+<p>Integrals:</p>
+<ul>
+<li><p>A volume integral sums the value times the volume fraction and the cell volume over the valid cells of every level that are not covered.</p></li>
+<li><p>A surface integral sums the value times the area of the embedded boundary over the valid cut cells of every level.
+With <code class="docutils literal notranslate"><span class="pre">surface_group</span></code>, it is restricted to the cut cells whose boundary centroid lies closest to that surface group of the domain that <code class="docutils literal notranslate"><span class="pre">geometry.domain</span></code> names in the <code class="docutils literal notranslate"><span class="pre">.ebg</span></code> file:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">domain surfaces {
+</span><span data-line="2">  group left  = label("left")
+</span><span data-line="3">  group right = remaining()
+</span><span data-line="4">}
+</span></pre></div>
+</div>
+</li>
+</ul>
+<p>Volumes and areas are those of the coordinate system, so in axisymmetric coordinates they include the factor <span class="math notranslate nohighlight">\(2\pi r\)</span>.
+The sums are taken box by box and then over the MPI ranks, so the number of OpenMP threads does not change them; the number of ranks may change their last bits.</p>
+<p>The file and restarts:</p>
+<ul class="simple">
+<li><p>A fresh run writes <code class="file docutils literal notranslate"><span class="pre">diagnostics.csv</span></code> afresh.</p></li>
+<li><p>A restart from step <span class="math notranslate nohighlight">\(N\)</span> keeps the rows up to step <span class="math notranslate nohighlight">\(N\)</span>, drops the rest, and appends, so that the file describes the run that led to the current state without repeated times.</p></li>
+<li><p>If the columns differ from those of the file, the restart renames the old file <code class="file docutils literal notranslate"><span class="pre">diagnostics.to_step_&lt;step&gt;.csv</span></code>, after its last step, and starts a new one.</p></li>
+<li><p>Changes to the diagnostics block take effect when the run is restarted, as for the derived block.</p></li>
+</ul>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="Functions.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Functions and expressions</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="Taggers.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Refining the grid</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

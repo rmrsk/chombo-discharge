@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Case blocks - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Time steppers" href="TimeSteppers.html" /><link rel="prev" title="Reference" href="Reference.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Case blocks"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="Reference.html">Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#version"><code class="docutils literal notranslate"><span class="pre">version</span></code></a></li>
+<li><a class="reference internal" href="#dim"><code class="docutils literal notranslate"><span class="pre">dim</span></code></a></li>
+<li><a class="reference internal" href="#driver"><code class="docutils literal notranslate"><span class="pre">driver</span></code></a></li>
+<li><a class="reference internal" href="#mesh"><code class="docutils literal notranslate"><span class="pre">mesh</span></code></a><ul>
+<li><a class="reference internal" href="#mesh-realm"><code class="docutils literal notranslate"><span class="pre">mesh.realm</span></code></a></li>
+<li><a class="reference internal" href="#mesh-phase-realm"><code class="docutils literal notranslate"><span class="pre">mesh.phase_realm</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#geometry"><code class="docutils literal notranslate"><span class="pre">geometry</span></code></a><ul>
+<li><a class="reference internal" href="#geometry-polyhedral"><code class="docutils literal notranslate"><span class="pre">geometry.polyhedral</span></code></a></li>
+<li><a class="reference internal" href="#geometry-scan"><code class="docutils literal notranslate"><span class="pre">geometry.scan</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#random"><code class="docutils literal notranslate"><span class="pre">random</span></code></a></li>
+<li><a class="reference internal" href="#voltage"><code class="docutils literal notranslate"><span class="pre">voltage</span></code></a></li>
+<li><a class="reference internal" href="#parameters"><code class="docutils literal notranslate"><span class="pre">parameters</span></code></a></li>
+<li><a class="reference internal" href="#app"><code class="docutils literal notranslate"><span class="pre">app</span></code></a></li>
+<li><a class="reference internal" href="#stepper"><code class="docutils literal notranslate"><span class="pre">stepper</span></code></a></li>
+<li><a class="reference internal" href="#derived"><code class="docutils literal notranslate"><span class="pre">derived</span></code></a></li>
+<li><a class="reference internal" href="#diagnostics"><code class="docutils literal notranslate"><span class="pre">diagnostics</span></code></a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="Reference.html"><span itemprop="name">Reference</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Case blocks</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="case-blocks">
+<span id="chap-referencecase"></span><h1>Case blocks<a class="headerlink" href="#case-blocks" title="Link to this heading">#</a></h1>
+<p>The top-level blocks of a case file. The time stepper and its solvers and tagger are listed in <a class="reference internal" href="TimeSteppers.html#chap-referencetimesteppers"><span class="std std-ref">Time steppers</span></a>, <a class="reference internal" href="CellTaggers.html#chap-referencecelltaggers"><span class="std std-ref">Cell taggers</span></a> and <a class="reference internal" href="Solvers.html#chap-referencesolvers"><span class="std std-ref">Solvers</span></a>.</p>
+<section id="version">
+<h2><code class="docutils literal notranslate"><span class="pre">version</span></code><a class="headerlink" href="#version" title="Link to this heading">#</a></h2>
+<p>Format version of the case.</p>
+<p>Type: integer.</p>
+</section>
+<section id="dim">
+<h2><code class="docutils literal notranslate"><span class="pre">dim</span></code><a class="headerlink" href="#dim" title="Link to this heading">#</a></h2>
+<p>Dimension the case is written for: 2, 3, or RZ for axisymmetric.</p>
+<p>Type: string.</p>
+</section>
+<section id="driver">
+<h2><code class="docutils literal notranslate"><span class="pre">driver</span></code><a class="headerlink" href="#driver" title="Link to this heading">#</a></h2>
+<p>Time stepping, output and regrids.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>How much the Driver writes to pout. 0 or less writes nothing, 1 adds a report of the grids and of every time step, and higher values trace the Driver’s work in more detail. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the time spent in each part of every regrid, plot file and checkpoint file to pout. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geometry_generation</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">polyhedral</span></code></p></td>
+<td><p>The cut-cell geometry generator: ‘polyhedral’ (polyhedral cut cells; needed in RZ, for a cell spacing that differs between directions, and for simulation levels finer than mesh.max_eb_depth), ‘chombo-discharge’ (Chombo’s moments, generated in parallel), or ‘chombo’ (Chombo’s own serial generator, for testing). One of <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>, <code class="docutils literal notranslate"><span class="pre">chombo</span></code>, <code class="docutils literal notranslate"><span class="pre">polyhedral</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">geometry_scan_level</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Level where the geometry generator starts looking for cut cells: 0 is the coarsest AMR level, a positive value a finer AMR level (at most mesh.max_eb_depth), and a negative value that many coarsenings of the coarsest level. Starting coarser can speed up large domains. Not used by the ‘chombo’ generator. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ebis_memory_load_balance</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>With the ‘chombo’ generator, balance the geometry generation by memory instead of by cell count. Ignored by the other generators. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1.0</span></code></p></td>
+<td><p>Simulation time between plot files. When positive, plot files are written at every multiple of it, the time step is shortened to land there, and plot_interval is not used. Zero or less writes plot files by step count. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>Steps between plot files; the last step always writes one. Zero or less writes no plot files, unless output_dt is positive. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diagnostics_dt</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1.0</span></code></p></td>
+<td><p>Simulation time between rows of the diagnostics file. When positive, a row is written at the first step that reaches or passes each multiple of it; the time step is not changed, and diagnostics_interval is not used. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">diagnostics_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Steps between rows of the diagnostics file, when diagnostics_dt is not positive: 1 writes a row every step. Zero or less writes a row with each plot file. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">checkpoint_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">500</span></code></p></td>
+<td><p>Steps between checkpoint files; the last step always writes one. Zero or less writes none, and with polyhedral geometry no graph file either. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">regrid_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Steps between regrids. Zero or less never regrids. Has no effect when mesh.max_sim_depth is 0, and without a cell tagger a regrid only follows changes of the geometric refinement. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_regrid_files</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write a plot file just before and just after every regrid, into regrid/. For debugging regrids. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_restart_files</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write a plot file right after a restart has read its checkpoint, into restart/. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_regrids</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Regrids done before the first time step, on a fresh run and on a restart. On a fresh run the initial data is set again on the new grids, so the cell tagger can refine the initial data. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">do_init_load_balance</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>On a fresh run, load balance the grids with the time stepper’s loads once the initial data is set, before the first step.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">start_time</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Simulation time at the start of a fresh run. A restart uses the time in the checkpoint file. Unit: s.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stop_time</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Simulation time at which the run stops; the last step is shortened to end there. The run stops at whichever of stop_time and max_steps comes first. Unit: s. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_steps</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
+<td><p>Step number at which the run stops, counted from the start of the simulation, so a restart from step N takes max_steps - N more steps. 0 sets up, writes the initial output and stops. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">geometry_only</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Build the geometry and the grids it refines, write them to a plot file in geo/ and stop, without setting up the time stepper.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_memory</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the peak and unfreed memory of every rank to mpi/memory/ at every step. Needs a build with memory tracking, and plot files switched on. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_loads</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the computational load of every rank to mpi/loads/ at every step. Needs plot files switched on. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_directory</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">./</span></code></p></td>
+<td><p>Directory of the plot files, checkpoint files, run log and other output. Created if it does not exist.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_names</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simulation</span></code></p></td>
+<td><p>Stem of the output file names, as in &lt;stem&gt;.step0000010.2d.hdf5. A restart reads chk/&lt;stem&gt;.check&lt;step&gt;.&lt;dim&gt;d.hdf5.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_plot_depth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Finest level written to plot files; negative writes every level. Lowering it makes plot files smaller. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_plot_ghost</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Ghost cells around every box in plot files. 0 makes the files smaller; visualization tools use the ghost cells to render smoothly across boxes. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;levelset&quot;]</span></code></p></td>
+<td><p>Driver variables written to plot files: ‘tags’ (cells tagged for refinement), ‘mpi_rank’ (rank owning each box), ‘levelset’ (the level-set function of the geometry) and ‘loads’ (computational load of each box). An empty list writes none. Each element one of <code class="docutils literal notranslate"><span class="pre">tags</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi_rank</span></code>, <code class="docutils literal notranslate"><span class="pre">levelset</span></code>, <code class="docutils literal notranslate"><span class="pre">loads</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restart</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Step of the checkpoint file to restart from; 0 or less starts a fresh run.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">superseded</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">move</span></code></p></td>
+<td><p>What a run does with output files of earlier runs whose step is later than its own start step: ‘move’ them to superseded/segment_&lt;s&gt;/, ‘keep’ them in place, where they may be overwritten, or ‘delete’ them. One of <code class="docutils literal notranslate"><span class="pre">move</span></code>, <code class="docutils literal notranslate"><span class="pre">keep</span></code>, <code class="docutils literal notranslate"><span class="pre">delete</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">allow_coarsening</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>If true, the geometric refinement (refine_electrodes, refine_dielectrics, refine_angles) is kept only up to the finest level the cell tagger tags, so levels are removed when the tagger no longer asks for them. If false, the geometric refinement is always kept. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">grow_geo_tags</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Cells by which the geometric refinement tags are grown, so that refined regions extend this far from the surface. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">refine_angles</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30.0</span></code></p></td>
+<td><p>Refine cut cells whose normal differs by more than this angle from that of a nearby cut cell, i.e. refine curved surfaces. 180 or more refines none by curvature. Where the polyhedral geometry is resolved is geometry.refine_angles. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: degree. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">refine_electrodes</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Level to which every electrode surface is refined. 0 refines none, and a negative value refines to mesh.max_eb_depth. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">refine_dielectrics</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Level to which every dielectric surface is refined. 0 refines none, and a negative value refines to mesh.max_eb_depth. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_prob_lo</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the lower corner of the domain to the plot files, so that visualization tools show the domain at its true position. Without it the domain is drawn with its lower corner at the origin. Advanced.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="mesh">
+<h2><code class="docutils literal notranslate"><span class="pre">mesh</span></code><a class="headerlink" href="#mesh" title="Link to this heading">#</a></h2>
+<p>The AMR mesh.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lo_corner</span></code></p></td>
+<td><p>list of 3 numbers</p></td>
+<td><p>required</p></td>
+<td><p>Lower corner of the domain. In RZ the first component is the radius, at least 0; 0 puts the axis on the domain’s low side. Unit: m.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hi_corner</span></code></p></td>
+<td><p>list of 3 numbers</p></td>
+<td><p>required</p></td>
+<td><p>Upper corner of the domain. With coarsest_domain it sets the grid spacing, which must be the same in every direction unless driver.geometry_generation is ‘polyhedral’. Unit: m.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>How much AmrMesh writes to pout; 0 or less writes nothing, higher values trace more of its work. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coarsest_domain</span></code></p></td>
+<td><p>list of 3 integers</p></td>
+<td><p>required</p></td>
+<td><p>Number of cells in each direction on the coarsest level. Each must be a multiple of min_block_size; powers of two allow the most multigrid coarsening. The third component is not used in 2D and RZ.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_eb_depth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Finest level on which the geometry is generated. It bounds the geometric refinement (driver.refine_*) and is the default finest simulation level. 0 gives a single level. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_sim_depth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Finest level the simulation may refine to; negative means max_eb_depth. Can be lowered while running, but not raised beyond its value at the start. Finer than max_eb_depth only with the polyhedral geometry generator. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_ratio</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>With grid_algorithm ‘br’, the smallest fraction of tagged cells in a box; lower values give fewer, larger boxes. Not used by the tiled algorithm. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">buffer_size</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>With grid_algorithm ‘br’, the number of cells kept between a finer level and the edge of the next coarser level. Not used by the tiled algorithm. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grid_algorithm</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tiled</span></code></p></td>
+<td><p>How grids are made from tags: ‘tiled’ covers the tags with min_block_size tiles, and ‘br’ uses Berger-Rigoutsos clustering, which gives fewer, larger boxes. One of <code class="docutils literal notranslate"><span class="pre">br</span></code>, <code class="docutils literal notranslate"><span class="pre">tiled</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">box_sorting</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">morton</span></code></p></td>
+<td><p>Order of the boxes before they are distributed to ranks: along a Morton or Hilbert space-filling curve, which keeps neighboring boxes on the same rank, lexicographic (‘std’), random (‘shuffle’) or as generated (‘none’). One of <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">std</span></code>, <code class="docutils literal notranslate"><span class="pre">shuffle</span></code>, <code class="docutils literal notranslate"><span class="pre">morton</span></code>, <code class="docutils literal notranslate"><span class="pre">hilbert</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_block_size</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Smallest box edge, in cells, and the tile size of the tiled algorithm. Must be a multiple of every refinement ratio, larger than num_ghost, and divide coarsest_domain. Smaller values refine more tightly around the tags, with more boxes. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_block_size</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>Largest box edge, in cells; a multiple of min_block_size. Equal to min_block_size gives boxes of one size. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_ebis_box</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>With the ‘chombo’ and ‘chombo-discharge’ geometry generators, the largest box the geometry is generated on. Even, and at least 4. Not used by the polyhedral generator. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eb_min_block_size</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>With the polyhedral geometry generator, the tile size of the geometry grids. At least twice eb_ghost. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eb_max_block_size</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>With the polyhedral geometry generator, the largest box of the geometry grids; a multiple of eb_min_block_size. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ref_rat</span></code></p></td>
+<td><p>list of integers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[2]</span></code></p></td>
+<td><p>Refinement ratio between each level and the next finer one, 2 or 4. A list shorter than the number of levels is extended with its last entry, so [2] refines by 2 everywhere. Each element at least <code class="docutils literal notranslate"><span class="pre">2.0</span></code>. Each element at most <code class="docutils literal notranslate"><span class="pre">4.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_ghost</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Ghost cells around every box of mesh data. Must be smaller than min_block_size, and at least mg_interp_radius. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lsf_ghost</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Ghost cells around every box of the level-set (distance) data on the mesh. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eb_ghost</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Ghost cells around every box of the cut-cell geometry data; at least num_ghost. Larger values cost geometry memory. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mg_interp_order</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Polynomial order of the least-squares interpolation that fills ghost cells at refinement boundaries for the multigrid solvers. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mg_interp_radius</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Number of ghost cells at refinement boundaries that the multigrid interpolation fills; at most num_ghost. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mg_interp_weight</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Power of the inverse distance that weights the least-squares fit of the multigrid interpolation; 0 is unweighted. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">centroid_interp</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">minmod</span></code></p></td>
+<td><p>How cell-centered data is interpolated to the centroids of cut cells, for plot files: ‘constant’, ‘linear’, ‘taylor’, ‘lsq’, ‘pwl’, or a limited reconstruction ‘minmod’, ‘monotonized_central’ or ‘superbee’, which create no new extrema. One of <code class="docutils literal notranslate"><span class="pre">constant</span></code>, <code class="docutils literal notranslate"><span class="pre">linear</span></code>, <code class="docutils literal notranslate"><span class="pre">taylor</span></code>, <code class="docutils literal notranslate"><span class="pre">lsq</span></code>, <code class="docutils literal notranslate"><span class="pre">pwl</span></code>, <code class="docutils literal notranslate"><span class="pre">minmod</span></code>, <code class="docutils literal notranslate"><span class="pre">monotonized_central</span></code>, <code class="docutils literal notranslate"><span class="pre">superbee</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eb_interp</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">minmod</span></code></p></td>
+<td><p>How cell-centered data is interpolated to the centroids of the cut-cell boundaries, for boundary fluxes. The same choices as centroid_interp. One of <code class="docutils literal notranslate"><span class="pre">constant</span></code>, <code class="docutils literal notranslate"><span class="pre">linear</span></code>, <code class="docutils literal notranslate"><span class="pre">taylor</span></code>, <code class="docutils literal notranslate"><span class="pre">lsq</span></code>, <code class="docutils literal notranslate"><span class="pre">pwl</span></code>, <code class="docutils literal notranslate"><span class="pre">minmod</span></code>, <code class="docutils literal notranslate"><span class="pre">monotonized_central</span></code>, <code class="docutils literal notranslate"><span class="pre">superbee</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">srd_order</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Reconstruction order of state redistribution: 0 (constant) or 2 (limited linear). Used by solvers that redistribute with ‘state’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">2.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">srd_target_volfrac</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>State redistribution merges every cut cell whose volume fraction is below this with its neighbors until the merged volume reaches it. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mirror_band_radius</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>With mirror deposition of particles, the distance from the cut cells, in cells, within which particle clouds are reflected. At most num_ghost. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mirror_cond_tol</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.001</span></code></p></td>
+<td><p>With mirror deposition, the smallest normalized eigenvalue of the curvature fit; cut cells with a worse-conditioned fit are mirrored as if flat. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mirror_crease_tol</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
+<td><p>With mirror deposition, the largest residual of the curvature fit, relative to the cell size; cut cells above it, such as creases and edges, are mirrored as if flat. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mirror_max_jacobian</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10000.0</span></code></p></td>
+<td><p>With mirror deposition, an image whose Jacobian exceeds this is deposited as if the surface were flat. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mirror_min_denom</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0001</span></code></p></td>
+<td><p>With mirror deposition, an image whose curvature denominator is below this is deposited as if the surface were flat. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Advanced.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="mesh-realm">
+<h3><code class="docutils literal notranslate"><span class="pre">mesh.realm</span></code><a class="headerlink" href="#mesh-realm" title="Link to this heading">#</a></h3>
+<p>Grids and operators of a realm.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>How much the realms write to pout; 0 or less writes nothing. For debugging. Advanced.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="mesh-phase-realm">
+<h3><code class="docutils literal notranslate"><span class="pre">mesh.phase_realm</span></code><a class="headerlink" href="#mesh-phase-realm" title="Link to this heading">#</a></h3>
+<p>Grids and operators of a realm on one phase.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the memory use and time of every step of building the operators of a realm to pout. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Verbosity of the realms. Above 0 announces every member function in pout. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mirror_curvature_correction</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>With mirror deposition, correct the reflection for the curvature of the surface. False reflects across the tangent plane, which biases deposition on curved surfaces. Advanced.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="geometry">
+<h2><code class="docutils literal notranslate"><span class="pre">geometry</span></code><a class="headerlink" href="#geometry" title="Link to this heading">#</a></h2>
+<p>The geometry.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">file</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">regular</span></code></p></td>
+<td><p>The geometry file (.ebg), relative to the run directory, or ‘regular’ for a domain without electrodes or dielectrics.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">domain</span></code></p></td>
+<td><p>string</p></td>
+<td></td>
+<td><p>Name of a domain in the geometry file whose surface groups the surface integrals can refer to. Does not change the geometry.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">params</span></code></p></td>
+<td><p>block</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Values of the geometry file’s params, by name, replacing those in the file. A string is passed as written, a number or boolean as JSON writes it, and a list as its elements separated by spaces.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the name of every member function of the geometry to pout as it runs. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>With the polyhedral geometry generator, write the boxes of every geometry level and the time spent making them to pout. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">refine_angles</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code></p></td>
+<td><p>With the polyhedral geometry generator, resolve the geometry finer where the surface normal turns by more than this angle between neighboring cells. Independent of driver.refine_angles, which refines the AMR grids. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Unit: degree.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tag_boxes</span></code></p></td>
+<td><p>list of objects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Boxes that limit the geometric refinement (driver.refine_*). With any box given, cut cells outside every box are not refined by the geometry, and cut cells inside are refined to at most the largest depth of the boxes that contain them. Each element is a block with <code class="docutils literal notranslate"><span class="pre">lo</span></code> (list of 3 numbers, required): Lower corner of the box; <code class="docutils literal notranslate"><span class="pre">hi</span></code> (list of 3 numbers, required): Upper corner of the box; <code class="docutils literal notranslate"><span class="pre">depth</span></code> (integer, required): Finest level the geometric refinement reaches inside the box.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="geometry-polyhedral">
+<h3><code class="docutils literal notranslate"><span class="pre">geometry.polyhedral</span></code><a class="headerlink" href="#geometry-polyhedral" title="Link to this heading">#</a></h3>
+<p>Options of the polyhedral geometry generator.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write_surface</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the cut-cell surface of each phase to geo/ in the output directory, for inspection in a visualization tool. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_graph</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the cut-cell graph of each phase, its cells, faces and their connections, to geo/ in the output directory. For debugging the geometry. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sanity_check</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Check that the cut-cell graph is closed and its moments are consistent, and stop on a failure. On by default in builds with assertions (DEBUG=TRUE), off otherwise. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the time spent in each step of the polyhedral geometry generation to pout. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_copy</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Test that the cut-cell graph survives a copy onto differently distributed grids and back unchanged, and stop otherwise. For testing; costs extra time. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verbose</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the name of every member function of the generator to pout as it runs. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">split_check_refinement</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Check that every cut cell of mesh.max_eb_depth stays one piece of fluid when refined by this ratio, a power of two, and report the cells that do not. 1 skips the check, which costs two to three times the geometry generation. Set it to the refinement between mesh.max_eb_depth and mesh.max_sim_depth when the simulation refines finer than the geometry. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">unresolved_cells</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">warn</span></code></p></td>
+<td><p>What is done with a cell that fails the split_check_refinement check: ‘warn’ lists the cells in pout. One of <code class="docutils literal notranslate"><span class="pre">warn</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_split_fluid</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">always</span></code></p></td>
+<td><p>What is done with a cut cell whose fluid is in more than one piece and that no finer level describes: ‘always’ fills it, making it solid, and ‘majority’ fills it only when most of its volume is solid. One of <code class="docutils literal notranslate"><span class="pre">always</span></code>, <code class="docutils literal notranslate"><span class="pre">majority</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extension_cut_cell_loads</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Balance the geometry of the levels finer than mesh.max_eb_depth by the number of cut cells of each tile instead of by the number of tiles. Advanced.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="geometry-scan">
+<h3><code class="docutils literal notranslate"><span class="pre">geometry.scan</span></code><a class="headerlink" href="#geometry-scan" title="Link to this heading">#</a></h3>
+<p>Options of the chombo-discharge geometry generator.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the time spent in each step of the chombo-discharge geometry generation to pout and to ScanShopReport.dat. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">distance_skip</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Skip cells whose distance from the surface, read from the implicit function, shows that they hold no cut cell. Correct only for functions that never overstate the distance to the surface; set it to false for geometries with Perlin noise. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">box_sorting</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">morton</span></code></p></td>
+<td><p>Order of the geometry boxes before they are distributed to ranks, with the same choices as mesh.box_sorting. ‘shuffle’ can balance the generation better when the cut cells cluster. One of <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">std</span></code>, <code class="docutils literal notranslate"><span class="pre">morton</span></code>, <code class="docutils literal notranslate"><span class="pre">hilbert</span></code>, <code class="docutils literal notranslate"><span class="pre">shuffle</span></code>. Advanced.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="random">
+<h2><code class="docutils literal notranslate"><span class="pre">random</span></code><a class="headerlink" href="#random" title="Link to this heading">#</a></h2>
+<p>Random numbers.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Seed of the random numbers. Every rank and thread adds its index, so the numbers depend on the number of ranks and threads. Negative draws a seed from the clock and writes it to pout. A restart seeds again.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="voltage">
+<h2><code class="docutils literal notranslate"><span class="pre">voltage</span></code><a class="headerlink" href="#voltage" title="Link to this heading">#</a></h2>
+<p>Applied voltage, as a function of the time t.</p>
+<p>A function setting, an object whose <code class="docutils literal notranslate"><span class="pre">kind</span></code> is one of:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">constant</span></code>: <code class="docutils literal notranslate"><span class="pre">value</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">expression</span></code>: <code class="docutils literal notranslate"><span class="pre">expr</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">table</span></code>: <code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">of</span></code>, <code class="docutils literal notranslate"><span class="pre">columns</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">header</span></code>, <code class="docutils literal notranslate"><span class="pre">range</span></code>, <code class="docutils literal notranslate"><span class="pre">spacing</span></code>, <code class="docutils literal notranslate"><span class="pre">points</span></code>, <code class="docutils literal notranslate"><span class="pre">dump</span></code></p></li>
+</ul>
+<p>See <a class="reference internal" href="../Cases/Functions.html#chap-casefunctions"><span class="std std-ref">Function settings</span></a>.</p>
+</section>
+<section id="parameters">
+<h2><code class="docutils literal notranslate"><span class="pre">parameters</span></code><a class="headerlink" href="#parameters" title="Link to this heading">#</a></h2>
+<p>Named values that expressions in the case can use: numbers, or expressions of the constants and the parameters before them.</p>
+<p>The block is read as a whole by its owner; its keys are not part of the schema.</p>
+</section>
+<section id="app">
+<h2><code class="docutils literal notranslate"><span class="pre">app</span></code><a class="headerlink" href="#app" title="Link to this heading">#</a></h2>
+<p>Options that the application reads itself.</p>
+<p>The block is read as a whole by its owner; its keys are not part of the schema.</p>
+</section>
+<section id="stepper">
+<h2><code class="docutils literal notranslate"><span class="pre">stepper</span></code><a class="headerlink" href="#stepper" title="Link to this heading">#</a></h2>
+<p>The time stepper, with its solvers, physics and tagger.</p>
+<p>The block is read as a whole by its owner; its keys are not part of the schema.</p>
+</section>
+<section id="derived">
+<h2><code class="docutils literal notranslate"><span class="pre">derived</span></code><a class="headerlink" href="#derived" title="Link to this heading">#</a></h2>
+<p>Variables defined by expressions of the published variables, the mesh variables and the constants and parameters, in order. They are written to the plot files.</p>
+<p>The block is read as a whole by its owner; its keys are not part of the schema.</p>
+</section>
+<section id="diagnostics">
+<h2><code class="docutils literal notranslate"><span class="pre">diagnostics</span></code><a class="headerlink" href="#diagnostics" title="Link to this heading">#</a></h2>
+<p>Named columns of diagnostics.csv: integrals over the gas volume or the embedded boundary of scalar expressions, and values of reductions such as max_all and argmax. A row is written for each plot file, or as driver.diagnostics_dt or driver.diagnostics_interval give.</p>
+<p>The block is read as a whole by its owner; its keys are not part of the schema.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="Reference.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Reference</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="TimeSteppers.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Time steppers</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

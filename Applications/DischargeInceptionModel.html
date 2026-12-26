@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Discharge inception model - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Electrostatics model" href="ElectrostaticsModel.html" /><link rel="prev" title="Îto-KMC plasma model" href="ItoKMC.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Discharge inception model"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#model">Model</a><ul>
+<li><a class="reference internal" href="#stationary-mode">Stationary mode</a></li>
+<li><a class="reference internal" href="#transient-mode">Transient mode</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#algorithms">Algorithms</a><ul>
+<li><a class="reference internal" href="#inception-integral">Inception integral</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#input-data">Input data</a></li>
+<li><a class="reference internal" href="#configuration-and-output">Configuration and output</a></li>
+<li><a class="reference internal" href="#mesh-refinement">Mesh refinement</a></li>
+<li><a class="reference internal" href="#setting-up-a-new-problem">Setting up a new problem</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Discharge inception model</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="discharge-inception-model">
+<span id="chap-dischargeinceptionmodel"></span><h1>Discharge inception model<a class="headerlink" href="#discharge-inception-model" title="Link to this heading">#</a></h1>
+<p>The discharge inception model, in <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Physics/DischargeInception</span></code>, computes inception voltages and inception probabilities for arbitrary geometries and voltage curves.
+It is selected with <code class="docutils literal notranslate"><span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;DischargeInceptionStepper&quot;</span></code> (<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classPhysics_1_1DischargeInception_1_1DischargeInceptionStepper.html">DischargeInceptionStepper</a>) and refines with the <code class="docutils literal notranslate"><span class="pre">DischargeInceptionTagger</span></code>.</p>
+<section id="model">
+<h2>Model<a class="headerlink" href="#model" title="Link to this heading">#</a></h2>
+<p>For every possible starting position <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> of a first electron, the model computes the avalanche integral</p>
+<div class="math-wrapper docutils container" id="equation-k-integral">
+<div class="math notranslate nohighlight" id="equation-k-integral">
+<span class="eqno">(11)<a class="headerlink" href="#equation-k-integral" title="Link to this equation">#</a></span>\[K\left(\mathbf{x}\right) = \int_{\mathbf{x}}^{\text{until }\alpha_{\text{eff}} \leq 0} \alpha_{\text{eff}}(E,\mathbf{x}^\prime)\,\text{d}l,\]</div>
+</div>
+<p>along the electron’s path, i.e. along the field line in the direction <span class="math notranslate nohighlight">\(-\mathbf{E}\)</span>, where <span class="math notranslate nohighlight">\(E = |\mathbf{E}|\)</span> and <span class="math notranslate nohighlight">\(\alpha_{\text{eff}} = \alpha - \eta\)</span> is the effective ionization coefficient.
+The integration stops where <span class="math notranslate nohighlight">\(\alpha_{\text{eff}} \leq 0\)</span> or where the path leaves the gas.
+A streamer incepts if <span class="math notranslate nohighlight">\(K \geq K_c\)</span>, with <span class="math notranslate nohighlight">\(K_c\)</span> set by <code class="docutils literal notranslate"><span class="pre">K_inception</span></code>.
+Optionally (<code class="docutils literal notranslate"><span class="pre">eval_townsend</span></code>, on by default) it also evaluates the Townsend criterion for a self-sustained discharge by ion feedback,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[T\left(\mathbf{x}\right) = \gamma\left(\exp\left[K\left(\mathbf{x}\right)\right]-1\right) \geq 1,\]</div>
+</div>
+<p>where the <span class="math notranslate nohighlight">\(\exp(K)-1\)</span> positive ions of the avalanche drift along <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> to a cathode and release secondary electrons with the coefficient <span class="math notranslate nohighlight">\(\gamma(E,\mathbf{x})\)</span> at the point where they strike it.
+The region where <span class="math notranslate nohighlight">\(K \geq K_c\)</span> or <span class="math notranslate nohighlight">\(T \geq 1\)</span> is the critical volume <span class="math notranslate nohighlight">\(V_c\)</span>, and its intersection with cathode surfaces the critical surface <span class="math notranslate nohighlight">\(A_c\)</span>; both depend on voltage and polarity.</p>
+<p>The electric field is a superposition <span class="math notranslate nohighlight">\(\mathbf{E} = U\mathbf{E}_1 + \mathbf{E}_\rho\)</span>, where <span class="math notranslate nohighlight">\(\mathbf{E}_1\)</span> is the field with unit potential on the electrodes and <span class="math notranslate nohighlight">\(\mathbf{E}_\rho\)</span> the field of a given space and surface charge, so only two field solves are needed at the start of the run.</p>
+<p>The model runs in one of two modes, set by <code class="docutils literal notranslate"><span class="pre">mode</span></code>.</p>
+<section id="stationary-mode">
+<span id="chap-stationarymode"></span><h3>Stationary mode<a class="headerlink" href="#stationary-mode" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;stationary&quot;</span></code> (the default) sweeps the voltage for both polarities:</p>
+<ol class="arabic simple">
+<li><p>The critical field <span class="math notranslate nohighlight">\(E_c\)</span>, the root of <span class="math notranslate nohighlight">\(\alpha_{\text{eff}}(E) = 0\)</span>, is found with Brent’s method, evaluating the coefficients at the origin.</p></li>
+<li><p>The sweep starts at <span class="math notranslate nohighlight">\((1 + \Delta_U)E_c/\max|\mathbf{E}_1|\)</span>, the lowest voltage at which <span class="math notranslate nohighlight">\(\alpha_{\text{eff}} &gt; 0\)</span> anywhere, with <span class="math notranslate nohighlight">\(\Delta_U\)</span> given by <code class="docutils literal notranslate"><span class="pre">rel_step_dU</span></code>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(K(\mathbf{x}; \pm U)\)</span> is computed, and the next voltage is extrapolated from the last two so that the largest <span class="math notranslate nohighlight">\(K\)</span> grows by <code class="docutils literal notranslate"><span class="pre">step_dK</span></code>, but by at most a factor <span class="math notranslate nohighlight">\(1+\Delta_U\)</span>.</p></li>
+<li><p>The sweep stops when the largest <span class="math notranslate nohighlight">\(K\)</span> reaches <code class="docutils literal notranslate"><span class="pre">limit_max_K</span></code>, or after 50 voltages.</p></li>
+</ol>
+<p>The streamer inception voltage of each starting position is interpolated linearly between the two sweep voltages whose <span class="math notranslate nohighlight">\(K\)</span> bracket <span class="math notranslate nohighlight">\(K_c\)</span>,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[U_{\text{inc, streamer}}\left(\mathbf{x}\right) = U_a + \frac{K_c - K_a}{K_b - K_a}\left(U_b - U_a\right),\]</div>
+</div>
+<p>and the Townsend inception voltage likewise from <span class="math notranslate nohighlight">\(T\)</span> and 1.
+The inception voltage <span class="math notranslate nohighlight">\(U_{\text{inc}}(\mathbf{x})\)</span> is the smaller of the two, and its minimum over <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> is the minimum inception voltage, attained for a first electron at the critical position.
+<code class="docutils literal notranslate"><span class="pre">output_file</span></code> (default <code class="docutils literal notranslate"><span class="pre">report.txt</span></code>) receives the minimum, streamer and Townsend inception voltages of both polarities with their critical positions, and, for each sweep voltage and polarity, the largest <span class="math notranslate nohighlight">\(K\)</span> and <span class="math notranslate nohighlight">\(T\)</span> with their positions, the critical volume and surface, and the ionization volume (where <span class="math notranslate nohighlight">\(\alpha_{\text{eff}} &gt; 0\)</span>).
+All work is done at initialization, so the driver can run with <code class="docutils literal notranslate"><span class="pre">&quot;max_steps&quot;:</span> <span class="pre">0</span></code>.</p>
+</section>
+<section id="transient-mode">
+<span id="chap-transientmode"></span><h3>Transient mode<a class="headerlink" href="#transient-mode" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;transient&quot;</span></code> follows the voltage curve <span class="math notranslate nohighlight">\(U(t)\)</span> of the case and, at every step, recomputes <span class="math notranslate nohighlight">\(K(\mathbf{x},t)\)</span>, <span class="math notranslate nohighlight">\(T(\mathbf{x},t)\)</span>, <span class="math notranslate nohighlight">\(V_c(t)\)</span> and <span class="math notranslate nohighlight">\(A_c(t)\)</span>.
+It also transports negative ions, whose ensemble-averaged density <span class="math notranslate nohighlight">\(\langle n_-\rangle\)</span> satisfies</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{\partial \langle n_-\rangle}{\partial t} + \nabla\cdot\left(-\mu_-\mathbf{E}\langle n_-\rangle - D_-\nabla\langle n_-\rangle\right) = 0,\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\mu_-\)</span> and <span class="math notranslate nohighlight">\(D_-\)</span> are the ion mobility and diffusion coefficient.
+From these it computes the rate at which first electrons appear in the critical region,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\lambda(t) = \int_{V_c(t)}\left(S_{\text{bg}} + k_d\langle n_-\rangle\right)\left(1 - \frac{\eta}{\alpha}\right)\text{d}V + \int_{A_c(t)}\frac{j_e}{e}\,\text{d}A,\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(S_{\text{bg}}\)</span> is the background ionization rate, <span class="math notranslate nohighlight">\(k_d\)</span> the detachment rate, <span class="math notranslate nohighlight">\(1 - \eta/\alpha\)</span> the probability that an electron is not attached before it ionizes, and <span class="math notranslate nohighlight">\(j_e\)</span> the field emission current density, which is counted only where the field points into the surface.
+The volume integral runs over valid cells whose <span class="math notranslate nohighlight">\(K \geq K_c\)</span>.
+The inception probability is</p>
+<div class="math-wrapper docutils container" id="equation-dischargeinceptionprobability">
+<div class="math notranslate nohighlight" id="equation-dischargeinceptionprobability">
+<span class="eqno">(12)<a class="headerlink" href="#equation-dischargeinceptionprobability" title="Link to this equation">#</a></span>\[P(t) = 1 - \exp\left(-\int_0^t \lambda\left(t^\prime\right)\text{d}t^\prime\right),\]</div>
+</div>
+<p>integrated with the trapezoidal rule, and the probability of a first electron in <span class="math notranslate nohighlight">\([t, t+\Delta t]\)</span> is <span class="math notranslate nohighlight">\(\Delta P = \left[1-P(t)\right]\lambda(t)\Delta t\)</span>.
+<code class="docutils literal notranslate"><span class="pre">output_file</span></code> receives the time series of the voltage, <span class="math notranslate nohighlight">\(\max K\)</span>, <span class="math notranslate nohighlight">\(\max T\)</span>, <span class="math notranslate nohighlight">\(V_c\)</span>, <span class="math notranslate nohighlight">\(A_c\)</span>, the ionization volume, <span class="math notranslate nohighlight">\(\lambda\)</span>, <span class="math notranslate nohighlight">\(P\)</span>, <span class="math notranslate nohighlight">\(\Delta P\)</span>, and the statistical time lag, the average waiting time for the first electron,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\tau(t) = \frac{1}{P(t)}\int_0^t t^\prime\left[1-P(t^\prime)\right]\lambda(t^\prime)\,\text{d}t^\prime.\]</div>
+</div>
+<p>Other moments, such as the spread of the waiting time, follow from <span class="math notranslate nohighlight">\(P\)</span> and <span class="math notranslate nohighlight">\(\lambda\)</span> in the same way.</p>
+<p>The time step is the smallest of <code class="docutils literal notranslate"><span class="pre">cfl</span></code> times the ion transport limit (with <code class="docutils literal notranslate"><span class="pre">ion_transport</span></code>), the step over which the voltage changes by the fraction <code class="docutils literal notranslate"><span class="pre">voltage_eps</span></code> (the first step is <code class="docutils literal notranslate"><span class="pre">first_dt</span></code>, and the step changes by at most the fraction <code class="docutils literal notranslate"><span class="pre">max_dt_growth</span></code> from one step to the next), and <code class="docutils literal notranslate"><span class="pre">max_dt</span></code>, and at least <code class="docutils literal notranslate"><span class="pre">min_dt</span></code>.
+<code class="docutils literal notranslate"><span class="pre">transport_alg</span></code> is the ion transport integrator, <code class="docutils literal notranslate"><span class="pre">&quot;euler&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;heun&quot;</span></code> (the default) or <code class="docutils literal notranslate"><span class="pre">&quot;imex&quot;</span></code> (see <a class="reference internal" href="AdvectionDiffusionModel.html#chap-advectiondiffusionmodel"><span class="std std-ref">Advection-diffusion model</span></a>).
+Pay particular attention to the initial ion density, the ion mobility and the detachment rate, which set <span class="math notranslate nohighlight">\(\lambda\)</span>.</p>
+</section>
+</section>
+<section id="algorithms">
+<h2>Algorithms<a class="headerlink" href="#algorithms" title="Link to this heading">#</a></h2>
+<section id="inception-integral">
+<h3>Inception integral<a class="headerlink" href="#inception-integral" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(K\)</span> is computed with tracer particles (see <a class="reference internal" href="../Solvers/TracerParticles.html#chap-tracerparticlesolver"><span class="std std-ref">TracerParticleSolver</span></a>).
+Every cell where <span class="math notranslate nohighlight">\(\alpha_{\text{eff}} &gt; 0\)</span> is seeded with one particle at its center (centroid in cut cells), and each particle moves along <span class="math notranslate nohighlight">\(-\hat{\mathbf{E}}\)</span> while accumulating <span class="math notranslate nohighlight">\(\alpha_{\text{eff}}\)</span> in its weight.
+With <code class="docutils literal notranslate"><span class="pre">&quot;inception_alg&quot;:</span> <span class="pre">&quot;euler&quot;</span></code> a step of length <span class="math notranslate nohighlight">\(\Delta X\)</span> is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{X}^{k+1} = \mathbf{X}^k - \hat{\mathbf{E}}\left(\mathbf{X}^k\right)\Delta X, \qquad
+w^{k+1} = w^k + \alpha_{\text{eff}}\left(\mathbf{X}^k\right)\Delta X,\]</div>
+</div>
+<p>and with <code class="docutils literal notranslate"><span class="pre">&quot;trapz&quot;</span></code> (the default) the trapezoidal rule</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{X}^\prime &amp;= \mathbf{X}^k - \hat{\mathbf{E}}\left(\mathbf{X}^k\right)\Delta X, \\
+\mathbf{X}^{k+1} &amp;= \mathbf{X}^k - \frac{\Delta X}{2}\left[\hat{\mathbf{E}}\left(\mathbf{X}^k\right) + \hat{\mathbf{E}}\left(\mathbf{X}^\prime\right)\right], \\
+w^{k+1} &amp;= w^k + \frac{\Delta X}{2}\left[\alpha_{\text{eff}}\left(\mathbf{X}^k\right) + \alpha_{\text{eff}}\left(\mathbf{X}^\prime\right)\right].\end{split}\]</div>
+</div>
+<p>A particle stops where <span class="math notranslate nohighlight">\(\alpha_{\text{eff}} &lt; 0\)</span>; a particle that would cross an electrode, dielectric or domain boundary completes a partial step to the intersection and stops.
+With <code class="docutils literal notranslate"><span class="pre">&quot;full_integration&quot;:</span> <span class="pre">false</span></code> it also stops when its weight reaches <span class="math notranslate nohighlight">\(K_c\)</span>, which is cheaper but caps <span class="math notranslate nohighlight">\(K\)</span> at <span class="math notranslate nohighlight">\(K_c\)</span> (and <span class="math notranslate nohighlight">\(T\)</span> at 1).
+When all particles have stopped, they are moved back to their starting positions and their weights deposited on the mesh, which gives <span class="math notranslate nohighlight">\(K(\mathbf{x})\)</span>.
+The Townsend criterion uses the same machinery: positive ions move along <span class="math notranslate nohighlight">\(+\hat{\mathbf{E}}\)</span> in steps of <code class="docutils literal notranslate"><span class="pre">townsend_grid_dx</span></code> grid cells and take the value of <span class="math notranslate nohighlight">\(\gamma\)</span> where they strike a cathode.</p>
+<p id="chap-dischargeinceptionstepsizeselection">The step length along a field line is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\Delta X &amp;= \min\left(\frac{\Delta_\alpha}{\alpha_{\text{eff}}}, \Delta_{\nabla\alpha}\frac{\alpha_{\text{eff}}}{\left|\nabla\alpha_{\text{eff}}\right|}\right), \\
+\Delta X &amp;\leftarrow \min\left(\max\left(\Delta X, \Delta_{\textrm{grid,min}}\Delta x\right), \Delta_{\textrm{grid,max}}\Delta x\right), \\
+\Delta X &amp;\leftarrow \max\left(\min\left(\Delta X, \Delta_{\textrm{phys,max}}\right), \Delta_{\textrm{phys,min}}\right),\end{split}\]</div>
+</div>
+<p>with <span class="math notranslate nohighlight">\(\Delta_\alpha\)</span> = <code class="docutils literal notranslate"><span class="pre">alpha_dx</span></code>, <span class="math notranslate nohighlight">\(\Delta_{\nabla\alpha}\)</span> = <code class="docutils literal notranslate"><span class="pre">grad_alpha_dx</span></code>, <span class="math notranslate nohighlight">\(\Delta_{\textrm{grid,min}}\)</span> and <span class="math notranslate nohighlight">\(\Delta_{\textrm{grid,max}}\)</span> = <code class="docutils literal notranslate"><span class="pre">min_grid_dx</span></code> and <code class="docutils literal notranslate"><span class="pre">max_grid_dx</span></code> (in units of the grid spacing <span class="math notranslate nohighlight">\(\Delta x\)</span>) and <span class="math notranslate nohighlight">\(\Delta_{\textrm{phys,min}}\)</span> and <span class="math notranslate nohighlight">\(\Delta_{\textrm{phys,max}}\)</span> = <code class="docutils literal notranslate"><span class="pre">min_phys_dx</span></code> and <code class="docutils literal notranslate"><span class="pre">max_phys_dx</span></code> (in m).
+The physical bounds are applied last and take precedence.
+<code class="docutils literal notranslate"><span class="pre">min_grid_dx</span></code> is also the precision of the boundary intersection.</p>
+</section>
+</section>
+<section id="input-data">
+<span id="chap-dischargeinceptioninputdata"></span><h2>Input data<a class="headerlink" href="#input-data" title="Link to this heading">#</a></h2>
+<p>The transport data are function settings (see <a class="reference internal" href="../Cases/Functions.html#chap-casefunctions"><span class="std std-ref">Function settings</span></a>) in <code class="docutils literal notranslate"><span class="pre">stepper.physics</span></code>:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Arguments</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">eta</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">pos</span></code></p></td>
+<td><p>Townsend ionization and attachment coefficients (1/m).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">background_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">pos</span></code></p></td>
+<td><p>Background ionization rate <span class="math notranslate nohighlight">\(S_{\text{bg}}\)</span> (1/(m<sup>3</sup> s)).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detachment_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">pos</span></code></p></td>
+<td><p>Detachment rate <span class="math notranslate nohighlight">\(k_d\)</span> (1/s), with <span class="math notranslate nohighlight">\(\text{d}n_e/\text{d}t = k_d n_-\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">field_emission</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">pos</span></code></p></td>
+<td><p>Field emission current density <span class="math notranslate nohighlight">\(j_e\)</span> (A/m<sup>2</sup>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">secondary_emission</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">pos</span></code></p></td>
+<td><p>Secondary emission coefficient <span class="math notranslate nohighlight">\(\gamma\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ion_mobility</span></code>, <code class="docutils literal notranslate"><span class="pre">ion_diffusion</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">E</span></code></p></td>
+<td><p>Negative ion mobility and diffusion coefficient.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ion_density</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pos</span></code></p></td>
+<td><p>Initial negative ion density.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rho</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pos</span></code></p></td>
+<td><p>Space charge (C/m<sup>3</sup>) and surface charge (C/m<sup>2</sup>) density.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A function that is left out is zero, and any other key in <code class="docutils literal notranslate"><span class="pre">stepper.physics</span></code> stops the run.
+The voltage curve is the case’s <code class="docutils literal notranslate"><span class="pre">voltage</span></code>, a function of the time <code class="docutils literal notranslate"><span class="pre">t</span></code>, and is one if the case has none.
+<code class="docutils literal notranslate"><span class="pre">stepper.field</span></code> and <code class="docutils literal notranslate"><span class="pre">stepper.cdr</span></code> select the field solver and the ion solver, and <code class="docutils literal notranslate"><span class="pre">stepper.tracer</span></code> configures the tracer particle solver.
+For example, with tabulated Townsend coefficients scaled by the neutral density:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="nt">"pressure"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="mf">300.0</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">    </span><span class="nt">"N"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pressure * atm / (kB * temperature)"</span>
+</span><span data-line="6"><span class="w">  </span><span class="p">},</span>
+</span><span data-line="7"><span class="w">  </span><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="8"><span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DischargeInceptionStepper"</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">    </span><span class="nt">"K_inception"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+</span><span data-line="10"><span class="w">    </span><span class="nt">"plt_vars"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"K"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Uinc"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">],</span>
+</span><span data-line="11"><span class="w">    </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FieldSolverGMG"</span><span class="p">},</span>
+</span><span data-line="12"><span class="w">    </span><span class="nt">"cdr"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CdrCTU"</span><span class="p">},</span>
+</span><span data-line="13"><span class="w">    </span><span class="nt">"physics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="14"><span class="w">      </span><span class="nt">"alpha"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"table"</span><span class="p">,</span><span class="w"> </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bolsig_air.dat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"of"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span>
+</span><span data-line="15"><span class="w">                </span><span class="nt">"header"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E/N (Td)\tTownsend ioniz. coef. alpha/N (m2)"</span><span class="p">,</span>
+</span><span data-line="16"><span class="w">                </span><span class="nt">"scale"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"N * 1E-21"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">],</span><span class="w"> </span><span class="nt">"range"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"10 * (N * 1E-21)"</span><span class="p">,</span><span class="w"> </span><span class="s2">"2000 * (N * 1E-21)"</span><span class="p">],</span>
+</span><span data-line="17"><span class="w">                </span><span class="nt">"spacing"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exponential"</span><span class="p">,</span><span class="w"> </span><span class="nt">"points"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">},</span>
+</span><span data-line="18"><span class="w">      </span><span class="nt">"eta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"table"</span><span class="p">,</span><span class="w"> </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bolsig_air.dat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"of"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span>
+</span><span data-line="19"><span class="w">              </span><span class="nt">"header"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E/N (Td)\tTownsend attach. coef. eta/N (m2)"</span><span class="p">,</span>
+</span><span data-line="20"><span class="w">              </span><span class="nt">"scale"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"N * 1E-21"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">],</span><span class="w"> </span><span class="nt">"range"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"10 * (N * 1E-21)"</span><span class="p">,</span><span class="w"> </span><span class="s2">"2000 * (N * 1E-21)"</span><span class="p">],</span>
+</span><span data-line="21"><span class="w">              </span><span class="nt">"spacing"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exponential"</span><span class="p">,</span><span class="w"> </span><span class="nt">"points"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">},</span>
+</span><span data-line="22"><span class="w">      </span><span class="nt">"secondary_emission"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">1E-3</span><span class="p">}</span>
+</span><span data-line="23"><span class="w">    </span><span class="p">},</span>
+</span><span data-line="24"><span class="w">    </span><span class="nt">"tagger"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DischargeInceptionTagger"</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_voltage"</span><span class="p">:</span><span class="w"> </span><span class="mf">2000.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"buffer"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">}</span>
+</span><span data-line="25"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="26"><span class="p">}</span>
+</span></pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The critical field is found from <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\eta\)</span> at the origin, between <span class="math notranslate nohighlight">\(10^{-10}\)</span> and <span class="math notranslate nohighlight">\(10^{10}\)</span> V/m.
+Coefficients that depend on position, or that have no root of <span class="math notranslate nohighlight">\(\alpha_{\text{eff}}\)</span> in that range, give a wrong start of the voltage sweep.</p>
+</div>
+</section>
+<section id="configuration-and-output">
+<span id="chap-dischargeinceptionconfiguration"></span><h2>Configuration and output<a class="headerlink" href="#configuration-and-output" title="Link to this heading">#</a></h2>
+<p>The main options of the <code class="docutils literal notranslate"><span class="pre">stepper</span></code> block are</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">K_inception</span></code> (required) and <code class="docutils literal notranslate"><span class="pre">eval_townsend</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rel_step_dU</span></code>, <code class="docutils literal notranslate"><span class="pre">step_dK</span></code> and <code class="docutils literal notranslate"><span class="pre">limit_max_K</span></code>: the voltage sweep in stationary mode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inception_alg</span></code> and <code class="docutils literal notranslate"><span class="pre">full_integration</span></code>: the integration of <span class="math notranslate nohighlight">\(K\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">min_phys_dx</span></code>, <code class="docutils literal notranslate"><span class="pre">max_phys_dx</span></code>, <code class="docutils literal notranslate"><span class="pre">min_grid_dx</span></code>, <code class="docutils literal notranslate"><span class="pre">max_grid_dx</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha_dx</span></code>, <code class="docutils literal notranslate"><span class="pre">grad_alpha_dx</span></code> and <code class="docutils literal notranslate"><span class="pre">townsend_grid_dx</span></code>: the step lengths along field lines.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">transport_alg</span></code>, <code class="docutils literal notranslate"><span class="pre">ion_transport</span></code>, <code class="docutils literal notranslate"><span class="pre">cfl</span></code>, <code class="docutils literal notranslate"><span class="pre">first_dt</span></code>, <code class="docutils literal notranslate"><span class="pre">min_dt</span></code>, <code class="docutils literal notranslate"><span class="pre">max_dt</span></code>, <code class="docutils literal notranslate"><span class="pre">max_dt_growth</span></code> and <code class="docutils literal notranslate"><span class="pre">voltage_eps</span></code>: ion transport and time step in transient mode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code>.</p></li>
+</ul>
+<p>Every option, with its default and limits, is listed in <a class="reference internal" href="../Reference/TimeSteppers.html#chap-referencedischargeinceptionstepper"><span class="std std-ref">DischargeInceptionStepper</span></a>.
+<code class="docutils literal notranslate"><span class="pre">plt_vars</span></code> adds data to the plot files: <code class="docutils literal notranslate"><span class="pre">field</span></code> (potential, field and charges), <code class="docutils literal notranslate"><span class="pre">K</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span></code>, <code class="docutils literal notranslate"><span class="pre">Uinc</span></code> (inception voltages), <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">eta</span></code>, <code class="docutils literal notranslate"><span class="pre">bg_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">detachment</span></code>, <code class="docutils literal notranslate"><span class="pre">emission</span></code>, and the variables of the <code class="docutils literal notranslate"><span class="pre">poisson</span></code>, <code class="docutils literal notranslate"><span class="pre">tracer</span></code> and <code class="docutils literal notranslate"><span class="pre">ions</span></code> solvers.
+In stationary mode the plot files hold <span class="math notranslate nohighlight">\(K\)</span> and <span class="math notranslate nohighlight">\(T\)</span> for every sweep voltage and both polarities.</p>
+</section>
+<section id="mesh-refinement">
+<h2>Mesh refinement<a class="headerlink" href="#mesh-refinement" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">DischargeInceptionTagger</span></code> refines where</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\alpha_{\text{eff}}\left(\left|\mathbf{E}\right|, \mathbf{x}\right)\Delta x &gt; \lambda,\]</div>
+</div>
+<p>with <span class="math notranslate nohighlight">\(\lambda\)</span> = <code class="docutils literal notranslate"><span class="pre">refine_alpha</span></code> (default 1), <span class="math notranslate nohighlight">\(\Delta x\)</span> the largest grid spacing, and the field evaluated at the voltage <code class="docutils literal notranslate"><span class="pre">max_voltage</span></code>, which has no default.
+<code class="docutils literal notranslate"><span class="pre">buffer</span></code> grows the tagged region, and <code class="docutils literal notranslate"><span class="pre">&quot;plot&quot;:</span> <span class="pre">true</span></code> writes <span class="math notranslate nohighlight">\(\alpha_{\text{eff}}\Delta x\)</span> to the plot files.
+In transient mode, set <code class="docutils literal notranslate"><span class="pre">max_voltage</span></code> to the peak of the voltage curve.
+In stationary mode the voltage range is only known after the run, so one may run once with an estimate and then again with the largest inception voltage from the report.
+The tagger requires <code class="docutils literal notranslate"><span class="pre">DischargeInceptionStepper</span></code>.</p>
+</section>
+<section id="setting-up-a-new-problem">
+<span id="chap-dischargeinceptionsetup"></span><h2>Setting up a new problem<a class="headerlink" href="#setting-up-a-new-problem" title="Link to this heading">#</a></h2>
+<p>Start a case directory from the template of the module:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>new<span class="w"> </span>DischargeInception<span class="w"> </span>mycase
+</span></pre></div>
+</div>
+<p>The template, <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Physics/DischargeInception/Templates/case.json</span></code>, runs the stationary mode for a wire-wire geometry in air, and holds the files it refers to.
+Check it and run it as in <a class="reference internal" href="../GettingStarted/FirstCase.html#chap-firstcase"><span class="std std-ref">Running a first case</span></a>.
+Examples are listed in <a class="reference internal" href="../Examples/DischargeInception.html#chap-examplesdischargeinception"><span class="std std-ref">DischargeInception</span></a>.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="ItoKMC.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Îto-KMC plasma model</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="ElectrostaticsModel.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Electrostatics model</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

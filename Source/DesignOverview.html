@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Design overview - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="How a run works" href="RunTime.html" /><link rel="prev" title="Geometry" href="../Applications/GeometryModel.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Design overview"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#layers">Layers</a></li>
+<li><a class="reference internal" href="#building-the-objects-of-a-run">Building the objects of a run</a></li>
+<li><a class="reference internal" href="#who-owns-what">Who owns what</a></li>
+<li><a class="reference internal" href="#variables-and-their-consumers">Variables and their consumers</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Design overview</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="design-overview">
+<span id="chap-designoverview"></span><h1>Design overview<a class="headerlink" href="#design-overview" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> is a library with one shared binary in front of it.
+The library keeps the mesh, the geometry, the solvers and the coupling of the solvers apart, so that a solver does not know which model uses it, and a model does not know how the mesh is distributed.
+This page is the map: how the source is layered, which object owns which, and how the pieces find each other when a case is run.
+How a run proceeds in time is described in <a class="reference internal" href="RunTime.html#chap-runtime"><span class="std std-ref">How a run works</span></a>.</p>
+<section id="layers">
+<h2>Layers<a class="headerlink" href="#layers" title="Link to this heading">#</a></h2>
+<figure class="align-center" id="id1">
+<div class="graphviz"><img src="../_images/graphviz-2804200b6b5d66308d56a0e9bb8e9788519bcbae.png" alt="digraph layers {
+  graph [rankdir=TB, nodesep=0.25, ranksep=0.35, fontname=&quot;Helvetica&quot;, fontsize=11];
+  node  [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#f2f2f2&quot;, color=&quot;#888888&quot;, fontname=&quot;Helvetica&quot;, fontsize=10];
+  edge  [color=&quot;#666666&quot;, arrowsize=0.7];
+
+  bin      [label=&quot;Binaries\nExec/Discharge/main.cpp, custom main.cpp&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  physics  [label=&quot;Physics modules (Physics/)\ntime steppers, plasma models, cell taggers, registerClasses()&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  run      [label=&quot;Run control (Source/Driver, Source/CellTagger)\nDriver, TimeStepper, CellTagger, BuildContext,\nVariableTable, DerivedVariables, RunLog, CheckpointData&quot;];
+  solvers  [label=&quot;Solvers\nFieldSolver, CdrSolver, ItoSolver, RtSolver,\nSurfaceODESolver, MeshODESolver, TracerParticleSolver, KMCSolver&quot;];
+  numerics [label=&quot;Discretizations\nSource/Elliptic, Source/Multifluid, Source/Particle&quot;];
+  amr      [label=&quot;AMR core and geometry\nAmrMesh, Realm, EBAMRData (Source/AmrMesh)\nComputationalGeometry (Source/Geometry)&quot;];
+  casel    [label=&quot;Case and expressions (Source/Case, Source/Expressions)\nCase, Options, Registry, FunctionSetting, Expression&quot;, fillcolor=&quot;#fbeedd&quot;];
+  deps     [label=&quot;Chombo 3 (EB + AMR)     EBGeometry (.ebg)     nlohmann::json&quot;, fillcolor=&quot;#e6e6e6&quot;];
+
+  bin -&gt; physics;
+  physics -&gt; run;
+  physics -&gt; solvers;
+  run -&gt; solvers;
+  solvers -&gt; numerics;
+  run -&gt; amr;
+  solvers -&gt; amr;
+  numerics -&gt; amr;
+  amr -&gt; deps;
+  casel -&gt; deps;
+  run -&gt; casel [style=dashed];
+  solvers -&gt; casel [style=dashed];
+  amr -&gt; casel [style=dashed];
+}" class="graphviz" /></div>
+<figcaption>
+<p><span class="caption-number">Fig. 32 </span><span class="caption-text">The layers of the code. An arrow points to what a layer uses.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The dashed arrows mark that every layer reads its settings from the case through the same classes.</p>
+<ul class="simple">
+<li><p><strong>Chombo and EBGeometry.</strong> <a class="reference external" href="https://github.com/applied-numerical-algorithms-group-lbnl/Chombo_3.2">Chombo 3</a> supplies the embedded-boundary AMR data, the box layouts, the copiers and the multigrid framework (see <a class="reference internal" href="ChomboBasics.html#chap-basics"><span class="std std-ref">Chombo-3 basics</span></a>).
+<a class="reference external" href="https://ebgeometry.github.io/EBGeometry">EBGeometry</a> supplies the implicit functions that the <code class="docutils literal notranslate"><span class="pre">.ebg</span></code> geometry files describe.</p></li>
+<li><p><strong>Case and expressions.</strong> <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classCase.html">Case</a> holds the JSON case of the run with the command-line overrides applied.
+Every class that reads settings declares them in an <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classOptions.html">Options</a> table, and every class that a case can choose by name sits in a <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classRegistry.html">Registry</a>.
+<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classExpression.html">Expression</a> and <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classFunctionSetting.html">FunctionSetting</a> compile the formulas of a case.
+See <a class="reference internal" href="../Library/Options.html#chap-libraryoptions"><span class="std std-ref">Options and cases</span></a>, <a class="reference internal" href="../Library/Registries.html#chap-libraryregistries"><span class="std std-ref">Registries and adding classes</span></a> and <a class="reference internal" href="../Library/Expressions.html#chap-libraryexpressions"><span class="std std-ref">Expressions in C++</span></a>.</p></li>
+<li><p><strong>AMR core and geometry.</strong> <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classAmrMesh.html">AmrMesh</a> builds and holds the grids, and gives solvers the data holders and operators on them; <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classComputationalGeometry.html">ComputationalGeometry</a> turns the geometry into implicit functions and cut cells.
+See <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a>, <a class="reference internal" href="Realm.html#chap-realm"><span class="std std-ref">Realm</span></a>, <a class="reference internal" href="ComputationalGeometry.html#chap-computationalgeometry"><span class="std std-ref">ComputationalGeometry</span></a> and <a class="reference internal" href="MeshData.html#chap-meshdata"><span class="std std-ref">Mesh data</span></a>.</p></li>
+<li><p><strong>Discretizations.</strong> The Helmholtz operators and multigrid solvers (<a class="reference internal" href="LinearSolvers.html#chap-linearsolvers"><span class="std std-ref">Linear solvers</span></a>), the two-phase data of electrodes and dielectrics, and the particle containers and particle-mesh operations (<a class="reference internal" href="Particles.html#chap-particles"><span class="std std-ref">Particles</span></a>).</p></li>
+<li><p><strong>Solvers.</strong> A solver solves one kind of equation on the mesh and knows nothing of the others; see the solver pages, such as <a class="reference internal" href="../Solvers/Electrostatics.html#chap-electrostatics"><span class="std std-ref">Electrostatic solver</span></a> and <a class="reference internal" href="../Solvers/CDR.html#chap-cdr"><span class="std std-ref">Convection-Diffusion-Reaction</span></a>.</p></li>
+<li><p><strong>Run control.</strong> <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classDriver.html">Driver</a> runs a simulation through the abstract <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classTimeStepper.html">TimeStepper</a> and <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classCellTagger.html">CellTagger</a>, and writes the output.</p></li>
+<li><p><strong>Physics modules.</strong> A module couples solvers into a model: it implements a <code class="docutils literal notranslate"><span class="pre">TimeStepper</span></code>, often a plasma model and a <code class="docutils literal notranslate"><span class="pre">CellTagger</span></code>, and adds them to the registries in <code class="docutils literal notranslate"><span class="pre">Physics::&lt;Module&gt;::registerClasses()</span></code> (see <a class="reference internal" href="../GettingStarted/Models.html#chap-models"><span class="std std-ref">The models</span></a>).</p></li>
+<li><p><strong>Binaries.</strong> The shared binary (<code class="file docutils literal notranslate"><span class="pre">Exec/Discharge/main.cpp</span></code>) calls <code class="docutils literal notranslate"><span class="pre">registerClasses()</span></code> of every module, then <code class="docutils literal notranslate"><span class="pre">initialize</span></code>, <code class="docutils literal notranslate"><span class="pre">runCase</span></code> and <code class="docutils literal notranslate"><span class="pre">finalize</span></code>.
+A custom binary does the same with classes of its own (see <a class="reference internal" href="../Cases/Running.html#chap-custombinary"><span class="std std-ref">Custom binaries</span></a>).</p></li>
+</ul>
+</section>
+<section id="building-the-objects-of-a-run">
+<h2>Building the objects of a run<a class="headerlink" href="#building-the-objects-of-a-run" title="Link to this heading">#</a></h2>
+<p>A run is built from the case alone.
+<code class="docutils literal notranslate"><span class="pre">runCase()</span></code> (<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/CD__RunCase_8H.html">CD_RunCase.H</a>) constructs the geometry and the mesh, asks the registries for the time stepper and the cell tagger by the <code class="docutils literal notranslate"><span class="pre">type</span></code> of their blocks, and hands everything to the <code class="docutils literal notranslate"><span class="pre">Driver</span></code>:</p>
+<figure class="align-center" id="id2">
+<div class="graphviz"><img src="../_images/graphviz-5bd7a92f5bf3546eb73714cbdd1874341298f81b.png" alt="digraph build {
+  graph [rankdir=TB, nodesep=0.3, ranksep=0.4, fontname=&quot;Helvetica&quot;, fontsize=11];
+  node  [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#f2f2f2&quot;, color=&quot;#888888&quot;, fontname=&quot;Helvetica&quot;, fontsize=10];
+  edge  [color=&quot;#666666&quot;, arrowsize=0.7, fontname=&quot;Helvetica&quot;, fontsize=9];
+
+  casejson [label=&quot;case.json\n+ path=value overrides&quot;, shape=note, fillcolor=&quot;#fbeedd&quot;];
+  casec    [label=&quot;Case\n(Case::active())&quot;, fillcolor=&quot;#fbeedd&quot;];
+  runcase  [label=&quot;runCase()&quot;];
+  geo      [label=&quot;ComputationalGeometry\nblock: geometry&quot;];
+  amr      [label=&quot;AmrMesh\nblock: mesh&quot;];
+  ctx      [label=&quot;BuildContext&quot;];
+  treg     [label=&quot;TimeStepper::registry()&quot;, shape=cylinder];
+  creg     [label=&quot;CellTagger::registry()&quot;, shape=cylinder];
+  preg     [label=&quot;plasma model registries&quot;, shape=cylinder];
+  sreg     [label=&quot;solver registries\nfield, cdr, ito, rte&quot;, shape=cylinder];
+  stepper  [label=&quot;TimeStepper\nblock: stepper&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  physics  [label=&quot;plasma model\nblock: stepper.physics&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  solvers  [label=&quot;solvers\nblocks: stepper.field, ...&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  tagger   [label=&quot;CellTagger\nblock: stepper.tagger&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  driver   [label=&quot;Driver\nblocks: driver, derived,\ndiagnostics&quot;];
+
+  casejson -&gt; casec [label=&quot;initialize()&quot;];
+  casec -&gt; runcase;
+  runcase -&gt; geo;
+  runcase -&gt; amr;
+  runcase -&gt; ctx [label=&quot;case, amr, geometry&quot;];
+  ctx -&gt; treg [label=&quot;stepper.type&quot;];
+  treg -&gt; stepper [label=&quot;factory&quot;];
+  stepper -&gt; preg [style=dashed, label=&quot;stepper.physics.type&quot;];
+  stepper -&gt; sreg [style=dashed, label=&quot;stepper.field.type, ...&quot;];
+  preg -&gt; physics;
+  sreg -&gt; solvers;
+  ctx -&gt; creg [label=&quot;stepper.tagger.type&quot;];
+  creg -&gt; tagger [label=&quot;factory\n(gets the stepper)&quot;];
+  runcase -&gt; driver [label=&quot;geometry, stepper,\namr, tagger&quot;];
+}" class="graphviz" /></div>
+<figcaption>
+<p><span class="caption-number">Fig. 33 </span><span class="caption-text">What builds what. Every class reads its own block of the case, checked against its options table.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classCase.html">Case</a> is read once by <code class="docutils literal notranslate"><span class="pre">initialize()</span></code> and made the active case, from which every class reads its block with <code class="docutils literal notranslate"><span class="pre">Case::block(path,</span> <span class="pre">options,</span> <span class="pre">type)</span></code>.
+The block is checked against the class’s options table and its <code class="docutils literal notranslate"><span class="pre">type</span></code> against the class; the case records which blocks were read, so that a block no class reads stops the run.</p></li>
+<li><p><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classBuildContext.html">BuildContext</a> is what the factories of the time steppers, plasma models and cell taggers receive: the case, the <code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code>, the geometry, the functions and parameters of expressions, and, for cell taggers, the time stepper (<a class="reference internal" href="../Library/Registries.html#chap-buildcontext"><span class="std std-ref">The build context</span></a>).</p></li>
+<li><p>The factory of a time stepper builds the rest of its model (the dashed arrows): the plasma model from <code class="docutils literal notranslate"><span class="pre">CdrPlasmaPhysics::registry()</span></code> or <code class="docutils literal notranslate"><span class="pre">ItoKMCPhysics::registry()</span></code>, and the solvers from <code class="docutils literal notranslate"><span class="pre">FieldSolver::registry()</span></code>, <code class="docutils literal notranslate"><span class="pre">CdrSolver::registry()</span></code>, <code class="docutils literal notranslate"><span class="pre">ItoSolver::registry()</span></code> and <code class="docutils literal notranslate"><span class="pre">RtSolver::registry()</span></code> by the <code class="docutils literal notranslate"><span class="pre">type</span></code> of their blocks.
+Solvers with a single implementation (<code class="docutils literal notranslate"><span class="pre">SurfaceODESolver</span></code>, <code class="docutils literal notranslate"><span class="pre">MeshODESolver</span></code>, <code class="docutils literal notranslate"><span class="pre">TracerParticleSolver</span></code>) are constructed by the time stepper directly.</p></li>
+<li><p>The cell tagger is built after the time stepper, because taggers such as the <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classExpressionTagger.html">ExpressionTagger</a> read the stepper’s variables.
+A case without a <code class="docutils literal notranslate"><span class="pre">stepper.tagger</span></code> block has no cell tagger.</p></li>
+</ul>
+</section>
+<section id="who-owns-what">
+<h2>Who owns what<a class="headerlink" href="#who-owns-what" title="Link to this heading">#</a></h2>
+<figure class="align-center" id="id3">
+<div class="graphviz"><img src="../_images/graphviz-9a35f336057a46e3fec530983b210c680be915ce.png" alt="digraph owns {
+  graph [rankdir=TB, nodesep=0.35, ranksep=0.45, fontname=&quot;Helvetica&quot;, fontsize=11];
+  node  [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#f2f2f2&quot;, color=&quot;#888888&quot;, fontname=&quot;Helvetica&quot;, fontsize=10];
+  edge  [color=&quot;#666666&quot;, arrowsize=0.7, fontname=&quot;Helvetica&quot;, fontsize=9];
+
+  driver  [label=&quot;Driver&quot;];
+  geo     [label=&quot;ComputationalGeometry\nelectrodes, dielectrics, cut cells&quot;];
+  amr     [label=&quot;AmrMesh\ngrids, domains, refinement ratios&quot;];
+  realm   [label=&quot;Realm (one per name)\nPhaseRealm per phase: EB layouts, operators&quot;];
+  stepper [label=&quot;TimeStepper&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  physics [label=&quot;plasma model&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  solvers [label=&quot;solvers&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  tagger  [label=&quot;CellTagger&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  derived [label=&quot;DerivedVariables\nderived + diagnostics&quot;];
+  runlog  [label=&quot;RunLog\nrun.log&quot;];
+
+  driver -&gt; geo;
+  driver -&gt; amr;
+  driver -&gt; stepper;
+  driver -&gt; tagger;
+  driver -&gt; derived;
+  driver -&gt; runlog;
+  amr -&gt; realm;
+  stepper -&gt; physics;
+  stepper -&gt; solvers;
+  tagger -&gt; stepper [style=dotted, label=&quot;reads&quot;];
+  geo -&gt; amr [style=dashed, label=&quot;implicit functions,\ncut-cell geometry&quot;];
+  stepper -&gt; amr [style=dashed, label=&quot;registerRealms()&quot;];
+  solvers -&gt; amr [style=dashed, label=&quot;registerOperator()&quot;];
+  driver -&gt; amr [style=dashed, label=&quot;primal realm,\nregrids&quot;];
+}" class="graphviz" /></div>
+<figcaption>
+<p><span class="caption-number">Fig. 34 </span><span class="caption-text">Ownership (solid) and registration with the mesh (dashed) once the run is built.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classDriver.html">Driver</a> (<a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a>)</dt><dd><p>Owns the geometry, the <code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code>, the time stepper and the cell tagger, and runs the simulation: it generates the geometry, sets up the grids and the solvers, steps in time, regrids, and writes plot, checkpoint and diagnostics files and the run log.
+It reads the <code class="docutils literal notranslate"><span class="pre">driver</span></code>, <code class="docutils literal notranslate"><span class="pre">derived</span></code> and <code class="docutils literal notranslate"><span class="pre">diagnostics</span></code> blocks.
+It never touches solver data itself; everything model-specific goes through the <code class="docutils literal notranslate"><span class="pre">TimeStepper</span></code> interface.</p>
+</dd>
+<dt><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classComputationalGeometry.html">ComputationalGeometry</a> (<a class="reference internal" href="ComputationalGeometry.html#chap-computationalgeometry"><span class="std std-ref">ComputationalGeometry</span></a>)</dt><dd><p>Reads the <code class="docutils literal notranslate"><span class="pre">geometry</span></code> block and its <code class="docutils literal notranslate"><span class="pre">.ebg</span></code> file, and holds the electrodes and dielectrics as implicit functions.
+On the <code class="docutils literal notranslate"><span class="pre">Driver</span></code>’s request it generates the cut-cell description of the gas and solid phases, which the <code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code> uses for every grid.</p>
+</dd>
+<dt><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classAmrMesh.html">AmrMesh</a> (<a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a>)</dt><dd><p>Reads the <code class="docutils literal notranslate"><span class="pre">mesh</span></code> block, generates the grids from refinement tags, and is the one place where solvers get data holders (<code class="docutils literal notranslate"><span class="pre">allocate</span></code>), ghost-cell fills, coarsening, interpolation, redistribution and temporaries.
+Grids live in <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classRealm.html">Realm</a> objects (<a class="reference internal" href="Realm.html#chap-realm"><span class="std std-ref">Realm</span></a>): a realm is one set of grids with its own load balance, with a <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classPhaseRealm.html">PhaseRealm</a> per phase holding the cut-cell layouts and the operators.
+All realms have the same boxes and differ in which rank owns each box, so that fluid and particle work can be balanced separately.</p>
+</dd>
+<dt><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classTimeStepper.html">TimeStepper</a> (<a class="reference internal" href="TimeStepper.html#chap-timestepper"><span class="std std-ref">TimeStepper</span></a>)</dt><dd><p>The model: it owns its solvers (and plasma model), couples them, and implements what the <code class="docutils literal notranslate"><span class="pre">Driver</span></code> calls: <code class="docutils literal notranslate"><span class="pre">registerRealms</span></code>, <code class="docutils literal notranslate"><span class="pre">setupSolvers</span></code>, <code class="docutils literal notranslate"><span class="pre">registerOperators</span></code>, <code class="docutils literal notranslate"><span class="pre">initialData</span></code>, <code class="docutils literal notranslate"><span class="pre">computeDt</span></code>, <code class="docutils literal notranslate"><span class="pre">advance</span></code>, the regrid and load-balancing hooks, and the checkpoint data.
+<code class="docutils literal notranslate"><span class="pre">solvers()</span></code> lists the solvers with the names their variables are published under; the defaults of <code class="docutils literal notranslate"><span class="pre">allocate</span></code>, <code class="docutils literal notranslate"><span class="pre">registerOperators</span></code>, <code class="docutils literal notranslate"><span class="pre">variables</span></code> and the checkpoint functions loop over it.</p>
+</dd>
+<dt>Solvers (<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classSolver.html">Solver</a>)</dt><dd><p><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classFieldSolver.html">FieldSolver</a>, <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classCdrSolver.html">CdrSolver</a>, <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classItoSolver.html">ItoSolver</a>, <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classRtSolver.html">RtSolver</a>, <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classSurfaceODESolver.html">SurfaceODESolver</a>, <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classMeshODESolver.html">MeshODESolver</a> and <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classTracerParticleSolver.html">TracerParticleSolver</a> derive from <code class="docutils literal notranslate"><span class="pre">Solver</span></code>.
+Each reads its own block (<code class="docutils literal notranslate"><span class="pre">stepper.field</span></code>, <code class="docutils literal notranslate"><span class="pre">stepper.cdr</span></code>, …), lives on one realm and phase, registers the mesh operators it needs with <code class="docutils literal notranslate"><span class="pre">AmrMesh::registerOperator</span></code>, and publishes its variables.
+Solvers never call each other; the time stepper moves data between them.
+<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classKMCSolver.html">KMCSolver</a> is not a mesh solver: the <code class="docutils literal notranslate"><span class="pre">ItoKMC</span></code> plasma model uses it in each cell for the reactions.</p>
+</dd>
+<dt><a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classCellTagger.html">CellTagger</a> (<a class="reference internal" href="CellTagger.html#chap-celltagger"><span class="std std-ref">CellTagger</span></a>)</dt><dd><p>Marks the cells to refine and coarsen when the <code class="docutils literal notranslate"><span class="pre">Driver</span></code> regrids.
+The <code class="docutils literal notranslate"><span class="pre">Driver</span></code> adds the geometric refinement of electrodes, dielectrics and curved surfaces itself.</p>
+</dd>
+</dl>
+<p>Registration with the mesh is what keeps solvers independent of the AMR machinery: the <code class="docutils literal notranslate"><span class="pre">AmrMesh</span></code> builds only what was asked for (an elliptic solver asks for multigrid levels and coarse-fine interpolation, a particle solver for particle-mesh operators and deposition), and rebuilds it on every realm and level at each regrid.</p>
+</section>
+<section id="variables-and-their-consumers">
+<h2>Variables and their consumers<a class="headerlink" href="#variables-and-their-consumers" title="Link to this heading">#</a></h2>
+<figure class="align-center" id="id4">
+<div class="graphviz"><img src="../_images/graphviz-3be689fbf7d900f08a1d67658316080cc8680cbd.png" alt="digraph variables {
+  graph [rankdir=LR, nodesep=0.3, ranksep=0.5, fontname=&quot;Helvetica&quot;, fontsize=11];
+  node  [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#f2f2f2&quot;, color=&quot;#888888&quot;, fontname=&quot;Helvetica&quot;, fontsize=10];
+  edge  [color=&quot;#666666&quot;, arrowsize=0.7, fontname=&quot;Helvetica&quot;, fontsize=9];
+
+  solvers [label=&quot;Solver::variables()\nphi, E, ...&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  stepper [label=&quot;TimeStepper::variables()\nfield.*, cdr.&lt;species&gt;.*, ...&quot;, fillcolor=&quot;#dbe8f6&quot;];
+  tagger  [label=&quot;CellTagger::variables()&quot;];
+  driver  [label=&quot;Driver::variables()\ntags, levelset, ...&quot;];
+  table   [label=&quot;published variables\nstepper.*, tagger.*, driver.*&quot;, shape=box3d, fillcolor=&quot;#fbeedd&quot;];
+  derived [label=&quot;DerivedVariables\nderived block&quot;];
+  diag    [label=&quot;diagnostics\nvalues, integrals&quot;];
+  plot    [label=&quot;plot files&quot;, shape=note];
+  diagf   [label=&quot;diagnostics file&quot;, shape=note];
+  etag    [label=&quot;ExpressionTagger\nconditions&quot;];
+
+  solvers -&gt; stepper [label=&quot;append under\ninstance name&quot;];
+  stepper -&gt; table [label=&quot;stepper&quot;];
+  tagger -&gt; table [label=&quot;tagger&quot;];
+  driver -&gt; table [label=&quot;driver&quot;];
+  table -&gt; plot;
+  table -&gt; derived;
+  derived -&gt; plot;
+  table -&gt; diag;
+  diag -&gt; diagf;
+  stepper -&gt; etag [label=&quot;stepper.*&quot;];
+}" class="graphviz" /></div>
+<figcaption>
+<p><span class="caption-number">Fig. 35 </span><span class="caption-text">Published variables, from their owners to the plot files, derived variables, diagnostics and the expression tagger.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Every object that writes plot data declares its variables in a <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classVariableTable.html">VariableTable</a> (<a class="reference internal" href="../Library/Variables.html#chap-libraryvariables"><span class="std std-ref">Publishing variables</span></a>).
+A time stepper appends the tables of its solvers, and the <code class="docutils literal notranslate"><span class="pre">Driver</span></code> appends the stepper’s, the tagger’s and its own, giving the dotted names that cases use, such as <code class="docutils literal notranslate"><span class="pre">stepper.field.E</span></code>.
+The same table drives the plot files, the expressions of the <code class="docutils literal notranslate"><span class="pre">derived</span></code> block and of the diagnostics (<a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classDerivedVariables.html">DerivedVariables</a>), and the conditions of the <code class="docutils literal notranslate"><span class="pre">ExpressionTagger</span></code>, which see the stepper’s variables.
+The names in expressions are checked against the table once the run is set up, before the first time step (see <a class="reference internal" href="../Cases/Variables.html#chap-casevariables"><span class="std std-ref">Variables, derived variables and diagnostics</span></a>).</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="../Applications/GeometryModel.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Geometry</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="RunTime.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">How a run works</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

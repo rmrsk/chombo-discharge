@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>TimeStepper - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="CellTagger" href="CellTagger.html" /><link rel="prev" title="ComputationalGeometry" href="ComputationalGeometry.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="TimeStepper"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#registering-a-time-stepper">Registering a time stepper</a></li>
+<li><a class="reference internal" href="#the-interface">The interface</a></li>
+<li><a class="reference internal" href="#setup">Setup</a></li>
+<li><a class="reference internal" href="#advancing">Advancing</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#regridding">Regridding</a></li>
+<li><a class="reference internal" href="#load-balancing">Load balancing</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">TimeStepper</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="timestepper">
+<span id="chap-timestepper"></span><h1>TimeStepper<a class="headerlink" href="#timestepper" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">TimeStepper</span></code> is the abstract class through which a physics module solves its problem.
+A time stepper owns the solvers, sets them up, advances them one step at a time, transfers them to new grids when the mesh changes, and declares what goes into plot and checkpoint files.
+The <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a> calls it at fixed points of the setup, the time loop and the regrids, and never touches the solvers directly.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The full interface is documented on the <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classTimeStepper.html">TimeStepper</a> page of the C++ API, declared in <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/CD__TimeStepper_8H.html">CD_TimeStepper.H</a>.</p>
+</div>
+<p>The <a class="reference internal" href="../Applications/AdvectionDiffusionModel.html#chap-advectiondiffusionmodel"><span class="std std-ref">Advection-diffusion model</span></a> is a small, complete time stepper and serves as the example on this page, see <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classPhysics_1_1AdvectionDiffusion_1_1AdvectionDiffusionStepper.html">AdvectionDiffusionStepper</a>.</p>
+<section id="registering-a-time-stepper">
+<h2>Registering a time stepper<a class="headerlink" href="#registering-a-time-stepper" title="Link to this heading">#</a></h2>
+<p>A case chooses its time stepper with <code class="docutils literal notranslate"><span class="pre">stepper.type</span></code>.
+Each physics module adds its time steppers to the <code class="docutils literal notranslate"><span class="pre">TimeStepper</span></code> registry under that name, with the table of options that describes the <code class="docutils literal notranslate"><span class="pre">stepper</span></code> block and a factory that builds the time stepper from a <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classBuildContext.html">BuildContext</a>.
+The factory reads what it needs from the case through the context, e.g. the solver type or the functions of the initial data:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">TimeStepper</span><span class="o">::</span><span class="n">registry</span><span class="p">().</span><span class="n">add</span><span class="p">(</span>
+</span><span data-line="2"><span class="w">  </span><span class="s">"AdvectionDiffusion"</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">  </span><span class="o">&amp;</span><span class="n">AdvectionDiffusionStepper</span><span class="o">::</span><span class="n">options</span><span class="p">(),</span>
+</span><span data-line="4"><span class="w">  </span><span class="p">[](</span><span class="n">BuildContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a_context</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">TimeStepper</span><span class="o">*</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="5"><span class="w">    </span><span class="n">RefCountedPtr</span><span class="o">&lt;</span><span class="n">CdrSolver</span><span class="o">&gt;</span><span class="w"> </span><span class="n">solver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CdrSolver</span><span class="o">::</span><span class="n">registry</span><span class="p">().</span><span class="n">make</span><span class="p">(</span><span class="n">a_context</span><span class="p">.</span><span class="n">type</span><span class="p">(</span><span class="s">"stepper.cdr"</span><span class="p">));</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AdvectionDiffusionStepper</span><span class="p">(</span><span class="n">solver</span><span class="p">);</span>
+</span><span data-line="8"><span class="w">  </span><span class="p">});</span>
+</span></pre></div>
+</div>
+<p>The options table is also what the generated reference (<a class="reference internal" href="../Reference/TimeSteppers.html#chap-referencetimesteppers"><span class="std std-ref">Time steppers</span></a>) and the case schema are made from.</p>
+</section>
+<section id="the-interface">
+<h2>The interface<a class="headerlink" href="#the-interface" title="Link to this heading">#</a></h2>
+<p>The pure virtual functions, which every time stepper implements, are</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kt">void</span><span class="w"> </span><span class="nf">setupSolvers</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+</span><span data-line="2"><span class="kt">void</span><span class="w"> </span><span class="nf">registerRealms</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+</span><span data-line="3"><span class="kt">void</span><span class="w"> </span><span class="nf">initialData</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+</span><span data-line="4"><span class="kt">void</span><span class="w"> </span><span class="nf">postInitialize</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+</span><span data-line="5"><span class="kt">void</span><span class="w"> </span><span class="nf">postCheckpointSetup</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+</span><span data-line="6"><span class="n">Real</span><span class="w"> </span><span class="nf">computeDt</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+</span><span data-line="7"><span class="n">Real</span><span class="w"> </span><span class="nf">advance</span><span class="p">(</span><span class="n">Real</span><span class="w"> </span><span class="n">a_dt</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+</span><span data-line="8"><span class="kt">void</span><span class="w"> </span><span class="nf">printStepReport</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+</span><span data-line="9"><span class="kt">void</span><span class="w"> </span><span class="nf">regrid</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a_lmin</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a_oldFinestLevel</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a_newFinestLevel</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+</span><span data-line="10"><span class="kt">void</span><span class="w"> </span><span class="nf">postRegrid</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+</span></pre></div>
+</div>
+<p>The other virtual functions have defaults.
+Most of them act on the list that <code class="docutils literal notranslate"><span class="pre">solvers()</span></code> returns, so a time stepper whose versions would only forward to its solvers lists the solvers and implements none of them:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">Solver</span><span class="o">*&gt;&gt;</span>
+</span><span data-line="2"><span class="n">AdvectionDiffusionStepper</span><span class="o">::</span><span class="n">solvers</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</span><span data-line="3"><span class="p">{</span>
+</span><span data-line="4"><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{{</span><span class="s">"cdr"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">(</span><span class="o">*</span><span class="n">m_solver</span><span class="p">)}};</span>
+</span><span data-line="5"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>Each entry is a solver with the instance name that its variables are published under.
+The list is complete only after <code class="docutils literal notranslate"><span class="pre">setupSolvers()</span></code>.</p>
+</section>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<p>The routines below are called by the <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a> in this order (see its setup section).</p>
+<dl class="simple" id="chap-registerrealms">
+<dt><code class="docutils literal notranslate"><span class="pre">registerRealms</span></code></dt><dd><p>Registers the realms that the time stepper uses with <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a>, e.g. <code class="docutils literal notranslate"><span class="pre">m_amr-&gt;registerRealm(Realm::Primal)</span></code>.
+All realms cover the same boxes but can be load balanced separately, which particle solvers use (see <a class="reference internal" href="Realm.html#chap-realm"><span class="std std-ref">Realm</span></a>).
+The realm <code class="docutils literal notranslate"><span class="pre">&quot;Primal&quot;</span></code> is always registered.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">setupSolvers</span></code></dt><dd><p>Creates the solvers and gives them their options, phase, realm, <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a> and <a class="reference internal" href="ComputationalGeometry.html#chap-computationalgeometry"><span class="std std-ref">ComputationalGeometry</span></a>.
+It is called before any grid exists, so no mesh data can be allocated here.</p>
+</dd>
+</dl>
+<dl class="simple" id="chap-registeroperators">
+<dt><code class="docutils literal notranslate"><span class="pre">registerOperators</span></code></dt><dd><p>Registers the AMR operators that are needed (ghost-cell interpolation, coarsening, redistribution, particle-mesh operators, …).
+A realm only builds the operators that are registered, at setup and at every regrid, and using one that is not registered stops the run.
+The default asks each solver to register its own, e.g. <code class="docutils literal notranslate"><span class="pre">m_amr-&gt;registerOperator(s_eb_pwl_interp,</span> <span class="pre">m_realm,</span> <span class="pre">m_phase)</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">allocate</span></code></dt><dd><p>Allocates mesh and particle data once the grids exist, and again after each regrid.
+The default allocates the data of each solver.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">initialData</span></code></dt><dd><p>Fills the solvers with initial data, e.g. densities, and solves for the electric field when the model needs it.
+It is called again after each initial regrid.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">postInitialize</span></code></dt><dd><p>Runs once, after the initial regrids, for work that need not repeat on every initial regrid.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">postCheckpointSetup</span></code></dt><dd><p>Runs after a restart has read the checkpoint data, and computes what was not checkpointed, e.g. the electric field from the potential.</p>
+</dd>
+</dl>
+</section>
+<section id="advancing">
+<h2>Advancing<a class="headerlink" href="#advancing" title="Link to this heading">#</a></h2>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">computeDt</span></code></dt><dd><p>Returns a trial time step.
+The <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a> may shorten it to land on an output time or on the stop time.
+The advection-diffusion stepper, for example, limits it by the advection-diffusion limit for its explicit method and by the advection limit alone when diffusion is implicit, and clamps it between a minimum and a maximum.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">advance</span></code></dt><dd><p>Advances all equations by the given time step and returns the step it actually took, which adaptive methods may choose differently.
+This is usually the bulk of a time stepper.
+The core of Heun’s method in the advection-diffusion stepper, with <span class="math notranslate nohighlight">\(\mathbf{k} = \nabla\cdot\mathbf{J}\)</span>, reads</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">m_solver</span><span class="o">-&gt;</span><span class="n">computeDivJ</span><span class="p">(</span><span class="n">k1</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">a_dt</span><span class="p">,</span><span class="w"> </span><span class="n">conservativeOnly</span><span class="p">,</span><span class="w"> </span><span class="n">addEbFlux</span><span class="p">,</span><span class="w"> </span><span class="n">addDomainFlux</span><span class="p">);</span>
+</span><span data-line="2"><span class="n">DataOps</span><span class="o">::</span><span class="n">copy</span><span class="p">(</span><span class="n">yp</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">);</span>
+</span><span data-line="3"><span class="n">DataOps</span><span class="o">::</span><span class="n">incr</span><span class="p">(</span><span class="n">yp</span><span class="p">,</span><span class="w"> </span><span class="n">k1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">a_dt</span><span class="p">);</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="n">m_solver</span><span class="o">-&gt;</span><span class="n">computeDivJ</span><span class="p">(</span><span class="n">k2</span><span class="p">,</span><span class="w"> </span><span class="n">yp</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">a_dt</span><span class="p">,</span><span class="w"> </span><span class="n">conservativeOnly</span><span class="p">,</span><span class="w"> </span><span class="n">addEbFlux</span><span class="p">,</span><span class="w"> </span><span class="n">addDomainFlux</span><span class="p">);</span>
+</span><span data-line="6"><span class="n">DataOps</span><span class="o">::</span><span class="n">incr</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">k1</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a_dt</span><span class="p">);</span>
+</span><span data-line="7"><span class="n">DataOps</span><span class="o">::</span><span class="n">incr</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">k2</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a_dt</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>The temporaries <code class="docutils literal notranslate"><span class="pre">k1</span></code>, <code class="docutils literal notranslate"><span class="pre">k2</span></code> and <code class="docutils literal notranslate"><span class="pre">yp</span></code> come from the scratch pool of <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">synchronizeSolverTimes</span></code></dt><dd><p>Gives the time stepper and its solvers the current step, time and time step, which e.g. a time-dependent voltage needs.
+The default does this for each solver.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">printStepReport</span></code></dt><dd><p>Writes extra information to the <code class="docutils literal notranslate"><span class="pre">pout.*</span></code> files after each step, e.g. how the time step was limited.
+It must not change the simulation state.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">needToRegrid</span></code></dt><dd><p>Returns true to make the <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a> regrid before the next step, outside the regular <code class="docutils literal notranslate"><span class="pre">driver.regrid_interval</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">keepGoing</span></code></dt><dd><p>A time stepper ends the run cleanly by setting <code class="docutils literal notranslate"><span class="pre">m_keepGoing</span> <span class="pre">=</span> <span class="pre">false</span></code>, e.g. when a threshold is exceeded.
+The <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a> then finishes the step, writes the final plot and checkpoint files, and stops.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">parseRuntimeOptions</span></code></dt><dd><p>Is called after every step, once the case file has been re-read, for options that may change while running.</p>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">variables</span></code></dt><dd><p>Returns the variables that the time stepper publishes, its solvers’ variables included, in plot order, as a <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classVariableTable.html">VariableTable</a>.
+Each variable has a name, a unit, a centering, the names of its plot components, whether it is plotted, and a function that writes it to one level of a plot file.
+The <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a> uses the table to allocate, name and fill the plot data.
+These are also the <code class="docutils literal notranslate"><span class="pre">stepper.*</span></code> names that expressions in the case can use (see <a class="reference internal" href="../Cases/Variables.html#chap-casevariables"><span class="std std-ref">Variables, derived variables and diagnostics</span></a>).
+The default publishes the variables of each solver, prefixed by its instance name.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prePlot</span></code> and <code class="docutils literal notranslate"><span class="pre">postPlot</span></code></dt><dd><p>Are called immediately before and after the plot data is written, and also around the evaluation of expressions on the published variables.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">writeCheckpointData</span></code> and <code class="docutils literal notranslate"><span class="pre">readCheckpointData</span></code></dt><dd><p>Declare, level by level, the data that a checkpoint holds, in a <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classCheckpointData.html">CheckpointData</a> object (<code class="docutils literal notranslate"><span class="pre">writeVariable</span></code>/<code class="docutils literal notranslate"><span class="pre">readVariable</span></code> for mesh data, <code class="docutils literal notranslate"><span class="pre">writeParticles</span></code>/<code class="docutils literal notranslate"><span class="pre">readParticles</span></code> for particles).
+The <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a> then writes or reads all the declared data (see <a class="reference internal" href="../Cases/Restarting.html#chap-restartingsimulations"><span class="std std-ref">Restarting simulations</span></a>).
+Only what a restart needs should be checkpointed; the field solver, for example, checkpoints the potential but not the field.
+The defaults declare the data of each solver.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">writeCheckpointHeader</span></code> and <code class="docutils literal notranslate"><span class="pre">readCheckpointHeader</span></code></dt><dd><p>Store scalars that are not mesh data in the checkpoint header.</p>
+</dd>
+</dl>
+</section>
+<section id="regridding">
+<h2>Regridding<a class="headerlink" href="#regridding" title="Link to this heading">#</a></h2>
+<p>When the grids change (see <a class="reference internal" href="Driver.html#chap-driverregridding"><span class="std std-ref">Regridding</span></a>), the old grids are destroyed before the new data exists, so the state is cached first:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">preRegrid</span></code></dt><dd><p>Caches the state that must be interpolated to the new grids.
+The default calls <code class="docutils literal notranslate"><span class="pre">preRegrid</span></code> on each solver.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">regrid</span></code></dt><dd><p>Transfers the cached state to the new grids.
+The advection-diffusion stepper regrids its solver and sets the source term, the boundary flux, the diffusion coefficient and the velocity again; a stepper such as <a class="reference internal" href="../Applications/ItoKMC.html#chap-itokmc"><span class="std std-ref">Îto-KMC plasma model</span></a> also redeposits particles and recomputes derived mesh data.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">postRegrid</span></code></dt><dd><p>Runs after every solver has been regridded.</p>
+</dd>
+</dl>
+</section>
+<section id="load-balancing">
+<h2>Load balancing<a class="headerlink" href="#load-balancing" title="Link to this heading">#</a></h2>
+<p>By default, <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a> assigns boxes to ranks by their number of cells, in the order set by <code class="docutils literal notranslate"><span class="pre">mesh.box_sorting</span></code>, and every realm gets the same assignment.
+A time stepper can load balance a realm differently, e.g. by the number of particles in each box:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">loadBalanceThisRealm</span></code></dt><dd><p>Returns true for the realms that the time stepper load balances.
+The default returns false.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">loadBalanceBoxes</span></code></dt><dd><p>Computes the rank of every box on every level of such a realm.
+The default takes the load of a box to be its number of cells, and assigns the boxes with <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classLoadBalancing.html">LoadBalancing</a>, carrying the per-rank loads (a <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classLoads.html">Loads</a> object) from coarser to finer levels.
+An implementation with other loads typically computes a load per box and calls <code class="docutils literal notranslate"><span class="pre">LoadBalancing::makeBalance</span></code> in the same way.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">getCheckpointLoads</span></code></dt><dd><p>Returns the loads of the boxes, which are checkpointed so that a restart starts from a balanced assignment, and written to the load files.
+A time stepper that overrides <code class="docutils literal notranslate"><span class="pre">loadBalanceBoxes</span></code> should return the same loads here.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="ComputationalGeometry.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">ComputationalGeometry</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="CellTagger.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">CellTagger</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

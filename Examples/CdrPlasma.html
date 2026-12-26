@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CdrPlasma - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="DischargeInception" href="DischargeInception.html" /><link rel="prev" title="BrownianWalker" href="BrownianWalker.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="CdrPlasma"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="Examples.html">Examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#bagheri2018">Bagheri2018</a></li>
+<li><a class="reference internal" href="#deterministicair">DeterministicAir</a></li>
+<li><a class="reference internal" href="#profiledsurface">ProfiledSurface</a></li>
+<li><a class="reference internal" href="#sprite">Sprite</a></li>
+<li><a class="reference internal" href="#stochasticair">StochasticAir</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="Examples.html"><span itemprop="name">Examples</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">CdrPlasma</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="cdrplasma">
+<span id="chap-examplescdrplasma"></span><h1>CdrPlasma<a class="headerlink" href="#cdrplasma" title="Link to this heading">#</a></h1>
+<p>The examples in <code class="file docutils literal notranslate"><span class="pre">Exec/Examples/CdrPlasma</span></code> are fluid models of streamer discharges, using the <code class="docutils literal notranslate"><span class="pre">CdrPlasma</span></code>
+module described in <a class="reference internal" href="../Applications/CdrPlasmaModel.html#chap-cdrplasmamodel"><span class="std std-ref">CDR plasma model</span></a>.
+All of them use <code class="docutils literal notranslate"><span class="pre">CdrPlasmaGodunovStepper</span></code> with <code class="docutils literal notranslate"><span class="pre">FieldSolverGMG</span></code> for the field, <code class="docutils literal notranslate"><span class="pre">CdrCTU</span></code> for the plasma species,
+<code class="docutils literal notranslate"><span class="pre">CdrPlasmaJSON</span></code> for the plasma chemistry (see <a class="reference internal" href="../Applications/CdrPlasmaModel.html#chap-cdrplasmajson"><span class="std std-ref">JSON chemistry</span></a>) and an <code class="docutils literal notranslate"><span class="pre">ExpressionTagger</span></code> on the
+Townsend coefficients for refinement (see <a class="reference internal" href="../Cases/Taggers.html#chap-casetaggers"><span class="std std-ref">Refining the grid</span></a>).
+They differ in the geometry, the chemistry and the radiative transfer solver: <code class="docutils literal notranslate"><span class="pre">EddingtonSP1</span></code> gives a deterministic
+Helmholtz reconstruction of the photoionization, and <code class="docutils literal notranslate"><span class="pre">McPhoto</span></code> with discrete photons a stochastic one.</p>
+<p>The solvers are chosen by <code class="docutils literal notranslate"><span class="pre">type</span></code> in the stepper block, and the chemistry is either written in
+<code class="docutils literal notranslate"><span class="pre">stepper.physics.chemistry</span></code> or read from the file named by <code class="docutils literal notranslate"><span class="pre">stepper.physics.chemistry_file</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CdrPlasmaGodunovStepper"</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FieldSolverGMG"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="5"><span class="w">    </span><span class="nt">"cdr"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CdrCTU"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="6"><span class="w">    </span><span class="nt">"rte"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EddingtonSP1"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="7"><span class="w">    </span><span class="nt">"physics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CdrPlasmaJSON"</span><span class="p">,</span><span class="w"> </span><span class="nt">"integrator"</span><span class="p">:</span><span class="w"> </span><span class="s2">"explicit_midpoint"</span><span class="p">,</span><span class="w"> </span><span class="nt">"chemistry"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="8"><span class="w">   </span><span class="nt">"tagger"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="9"><span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ExpressionTagger"</span><span class="p">,</span>
+</span><span data-line="10"><span class="w">      </span><span class="nt">"refine"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ionization"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(stepper.alpha - stepper.eta) * dx_max"</span><span class="p">,</span><span class="w"> </span><span class="nt">"above"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="p">}],</span>
+</span><span data-line="11"><span class="w">      </span><span class="nt">"coarsen"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ionization"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(stepper.alpha - stepper.eta) * dx_max"</span><span class="p">,</span><span class="w"> </span><span class="nt">"below"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w"> </span><span class="p">}]</span>
+</span><span data-line="12"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="13"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="14"><span class="p">}</span>
+</span></pre></div>
+</div>
+<section id="bagheri2018">
+<h2>Bagheri2018<a class="headerlink" href="#bagheri2018" title="Link to this heading">#</a></h2>
+<p><code class="file docutils literal notranslate"><span class="pre">Exec/Examples/CdrPlasma/Bagheri2018</span></code> runs the positive-streamer comparison of <span class="bibtex-citation" id="id1">Bagheri <em>et al.</em> [<a class="reference internal" href="../ZZReferences.html#id148" title="Behnaz Bagheri, Jannis Teunissen, Ute Ebert, Markus M Becker, She Chen, Olivier Ducasse, Olivier Eichwald, Detlef Loffhagen, Alejandro Luque, Diana Mihailova, Joseph-Marie Plewa, Jan van Dijk, and Mohammed Yousfi. Comparison of six simulation codes for positive streamers in air. Plasma Sources Science and Technology, aug 2018. URL: http://iopscience.iop.org/article/10.1088/1361-6595/aad768, doi:10.1088/1361-6595/aad768.">2018</a>]</span> in
+axisymmetric coordinates.
+A positive streamer starts from a Gaussian seed of ionization next to the upper electrode of a 1.25 cm plane-plane gap,
+with 15 kV/cm across the gap, and propagates towards the grounded lower electrode.
+The model has drift-diffusion electrons and immobile ions, with the analytic transport coefficients of the paper for
+dry air.</p>
+<ul>
+<li><p>Case files: <code class="file docutils literal notranslate"><span class="pre">case1.json</span></code>, <code class="file docutils literal notranslate"><span class="pre">case2.json</span></code> and <code class="file docutils literal notranslate"><span class="pre">case3.json</span></code>, all axisymmetric (<code class="docutils literal notranslate"><span class="pre">&quot;dim&quot;:</span> <span class="pre">&quot;RZ&quot;</span></code>).</p>
+<ul class="simple">
+<li><p>Case 1: background ionization <span class="math notranslate nohighlight">\(10^{13}\,\mathrm{m^{-3}}\)</span>, no photoionization.</p></li>
+<li><p>Case 2: background ionization <span class="math notranslate nohighlight">\(10^{9}\,\mathrm{m^{-3}}\)</span>, no photoionization.</p></li>
+<li><p>Case 3: background ionization <span class="math notranslate nohighlight">\(10^{9}\,\mathrm{m^{-3}}\)</span>, photoionization with the three-term Helmholtz fit
+of Bourdon et al.</p></li>
+</ul>
+</li>
+<li><p>Data files: <code class="file docutils literal notranslate"><span class="pre">chemistry1.json</span></code>, <code class="file docutils literal notranslate"><span class="pre">chemistry2.json</span></code> and <code class="file docutils literal notranslate"><span class="pre">chemistry3.json</span></code> hold the chemistry of each
+case, and read the transport table <code class="file docutils literal notranslate"><span class="pre">bagheri2018_coefficients.dat</span></code>. The script <code class="file docutils literal notranslate"><span class="pre">make_chemistry.py</span></code> writes
+all four. <code class="file docutils literal notranslate"><span class="pre">rod.ebg</span></code> is an optional rod electrode on the axis.</p></li>
+<li><p>Run with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span>case1.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span></pre></div>
+</div>
+</li>
+</ul>
+<p>The cases write the quantities of the paper’s figures to <code class="file docutils literal notranslate"><span class="pre">diagnostics.csv</span></code> every nanosecond (see
+<a class="reference internal" href="../Cases/Variables.html#chap-diagnostics"><span class="std std-ref">Diagnostics</span></a>): the time, the streamer length <span class="math notranslate nohighlight">\(L = L_z - z_\mathrm{max}\)</span>, where <span class="math notranslate nohighlight">\(z_\mathrm{max}\)</span>
+is the height of the largest field, the largest field, the number of electrons and the total charge, in the units of
+the paper:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"L_z"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0125</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="2"><span class="nt">"derived"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"Emag"</span><span class="p">:</span><span class="w"> </span><span class="s2">"norm(stepper.field.E)"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="3"><span class="nt">"diagnostics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="4"><span class="w">  </span><span class="nt">"t_ns"</span><span class="p">:</span><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1e9 * t"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="5"><span class="w">  </span><span class="nt">"L_cm"</span><span class="p">:</span><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"100 * (L_z - argmax(Emag).y)"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="6"><span class="w">  </span><span class="nt">"E_max_kV_cm"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1e-5 * max_all(Emag)"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="7"><span class="w">  </span><span class="nt">"N_e"</span><span class="p">:</span><span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="nt">"integrand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stepper.cdr.e.phi"</span><span class="p">,</span><span class="w"> </span><span class="nt">"over"</span><span class="p">:</span><span class="w"> </span><span class="s2">"volume"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="8"><span class="w">  </span><span class="nt">"Q_nC"</span><span class="p">:</span><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"integrand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1e9 * qe * (stepper.cdr.M_plus.phi - stepper.cdr.M_minus.phi - stepper.cdr.e.phi)"</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">                   </span><span class="nt">"over"</span><span class="p">:</span><span class="w"> </span><span class="s2">"volume"</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="10"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>The rows are written at the first step at or after each nanosecond, which here is exactly on it, because
+<code class="docutils literal notranslate"><span class="pre">driver.output_dt</span></code> makes the time steps land on every nanosecond.
+The voltage is the case’s <code class="docutils literal notranslate"><span class="pre">voltage</span></code> block, and the chemistry comes from a file:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"voltage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">18750.0</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"physics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CdrPlasmaJSON"</span><span class="p">,</span><span class="w"> </span><span class="nt">"chemistry_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chemistry1.json"</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="5"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="6"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>The electrodes are the domain boundaries (<code class="docutils literal notranslate"><span class="pre">&quot;geometry&quot;:</span> <span class="pre">{&quot;file&quot;:</span> <span class="pre">&quot;regular&quot;}</span></code>), as in the paper.
+Running with <code class="docutils literal notranslate"><span class="pre">geometry.file=rod.ebg</span></code> adds the rod electrode.</p>
+</section>
+<section id="deterministicair">
+<h2>DeterministicAir<a class="headerlink" href="#deterministicair" title="Link to this heading">#</a></h2>
+<p><code class="file docutils literal notranslate"><span class="pre">Exec/Examples/CdrPlasma/DeterministicAir</span></code> runs model streamer discharges in air in a high-voltage vessel
+geometry: a rod electrode above a mushroom-shaped electrode (<code class="file docutils literal notranslate"><span class="pre">vessel2d.ebg</span></code>, <code class="file docutils literal notranslate"><span class="pre">vessel3d.ebg</span></code>).
+The electrons and ions are drift-diffusion species, and photoionization uses <code class="docutils literal notranslate"><span class="pre">EddingtonSP1</span></code> (a Helmholtz
+reconstruction with three photon species).
+The transport data is the BOLSIG+ table <code class="file docutils literal notranslate"><span class="pre">bolsig_air.dat</span></code>.</p>
+<ul>
+<li><p>Case files: <code class="file docutils literal notranslate"><span class="pre">positive2d.json</span></code> and <code class="file docutils literal notranslate"><span class="pre">negative2d.json</span></code> (2D), <code class="file docutils literal notranslate"><span class="pre">positive3d.json</span></code> (3D),
+<code class="file docutils literal notranslate"><span class="pre">rz.json</span></code> (axisymmetric).</p></li>
+<li><p>Run with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span>positive2d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span></pre></div>
+</div>
+</li>
+</ul>
+<p>The polarity is the sign of the voltage, which is constant in time:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"voltage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">80000.0</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"geometry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vessel2d.ebg"</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="4"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>The 2D cases apply <span class="math notranslate nohighlight">\(\pm 80\)</span> kV, the 3D case 30 kV and the axisymmetric case 40 kV.
+The chemistry is written out in <code class="docutils literal notranslate"><span class="pre">stepper.physics.chemistry</span></code>; <code class="file docutils literal notranslate"><span class="pre">air_chemistry.json</span></code> is the same chemistry with
+comments.
+Typical output for positive (top) and negative (bottom) streamers:</p>
+<a class="reference internal image-reference" href="../_images/positive2d.png"><img alt="../_images/positive2d.png" src="../_images/positive2d.png" style="width: 48%;" />
+</a>
+<a class="reference internal image-reference" href="../_images/negative2d.png"><img alt="../_images/negative2d.png" src="../_images/negative2d.png" style="width: 48%;" />
+</a>
+</section>
+<section id="profiledsurface">
+<h2>ProfiledSurface<a class="headerlink" href="#profiledsurface" title="Link to this heading">#</a></h2>
+<p><code class="file docutils literal notranslate"><span class="pre">Exec/Examples/CdrPlasma/ProfiledSurface</span></code> runs a Cartesian 2D model of a positive streamer over a profiled
+dielectric.
+The geometry <code class="file docutils literal notranslate"><span class="pre">profile.ebg</span></code> is a live rod above a dielectric plate (permittivity 3) whose top face has circular
+grooves.
+The electrons and ions are drift-diffusion species, photoionization uses <code class="docutils literal notranslate"><span class="pre">EddingtonSP1</span></code>, and the transport data is
+read from <code class="file docutils literal notranslate"><span class="pre">transport_air.dat</span></code>.</p>
+<ul>
+<li><p>Case files: <code class="file docutils literal notranslate"><span class="pre">positive_circle2d.json</span></code> (2D, 25 kV).</p></li>
+<li><p>Run with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span>positive_circle2d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span></pre></div>
+</div>
+</li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">driver.refine_dielectrics</span></code> refines the mesh around the dielectric surface as well as around the electrode.
+The chemistry is written out in <code class="docutils literal notranslate"><span class="pre">stepper.physics.chemistry</span></code>; <code class="file docutils literal notranslate"><span class="pre">air_chemistry.json</span></code> is the same chemistry with
+comments.</p>
+<a class="reference internal image-reference" href="../_images/ProfiledSurface2d.png"><img alt="../_images/ProfiledSurface2d.png" src="../_images/ProfiledSurface2d.png" style="width: 100%;" />
+</a>
+</section>
+<section id="sprite">
+<h2>Sprite<a class="headerlink" href="#sprite" title="Link to this heading">#</a></h2>
+<p><code class="file docutils literal notranslate"><span class="pre">Exec/Examples/CdrPlasma/Sprite</span></code> runs a model of a sprite discharge.
+The model is set up with a positive cloud charge that asymptotically decays with a specified rate.
+The remaining field resembles a dipole field from the cloud and ground, which initiates a sprite discharge at
+approximately 80 km altitude.
+The electrons and ions are drift-diffusion species, and the ionizing photons are transported with <code class="docutils literal notranslate"><span class="pre">McPhoto</span></code>.</p>
+<ul>
+<li><p>Case files: <code class="file docutils literal notranslate"><span class="pre">sprite2d.json</span></code> (2D), <code class="file docutils literal notranslate"><span class="pre">sprite3d.json</span></code> (3D). The 3D case generates hundreds of millions of
+grid cells and needs a cluster or supercomputer.</p></li>
+<li><p>Data files: <code class="file docutils literal notranslate"><span class="pre">bolsig_air.dat</span></code> (transport data), <code class="file docutils literal notranslate"><span class="pre">ENMSIS_Atmosphere.dat</span></code> (density, temperature and
+pressure of the atmosphere against height), <code class="file docutils literal notranslate"><span class="pre">tanh.dat</span></code> (a height profile of the background density, including
+the ionosphere). <code class="file docutils literal notranslate"><span class="pre">air_chemistry2d.json</span></code> and <code class="file docutils literal notranslate"><span class="pre">air_chemistry3d.json</span></code> are the chemistries of the cases with
+comments.</p></li>
+<li><p>Run with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span>sprite2d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span></pre></div>
+</div>
+</li>
+</ul>
+<p>The domain is 400 km wide and 200 km high, with no embedded boundaries.
+The gas is read from the atmosphere table, and the tagger refines a fixed box around the altitude where the sprite
+starts in addition to its field-based criteria:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="nt">"physics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="4"><span class="w">      </span><span class="nt">"chemistry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="5"><span class="w">        </span><span class="nt">"gas"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"law"</span><span class="p">:</span><span class="w"> </span><span class="s2">"table"</span><span class="p">,</span><span class="w"> </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ENMSIS_Atmosphere.dat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"density"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"pressure"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="6"><span class="w">      </span><span class="p">}</span>
+</span><span data-line="7"><span class="w">    </span><span class="p">},</span>
+</span><span data-line="8"><span class="w">    </span><span class="nt">"tagger"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="9"><span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ExpressionTagger"</span><span class="p">,</span>
+</span><span data-line="10"><span class="w">      </span><span class="nt">"ref_boxes"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"lo"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-100000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">70000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"hi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">100000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">85000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">}]</span>
+</span><span data-line="11"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="12"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="13"><span class="p">}</span>
+</span></pre></div>
+</div>
+<a class="reference internal image-reference" href="../_images/sprite2d.png"><img alt="../_images/sprite2d.png" src="../_images/sprite2d.png" style="width: 48%;" />
+</a>
+<a class="reference internal image-reference" href="../_images/sprite3d.png"><img alt="../_images/sprite3d.png" src="../_images/sprite3d.png" style="width: 48%;" />
+</a>
+</section>
+<section id="stochasticair">
+<h2>StochasticAir<a class="headerlink" href="#stochasticair" title="Link to this heading">#</a></h2>
+<p><code class="file docutils literal notranslate"><span class="pre">Exec/Examples/CdrPlasma/StochasticAir</span></code> runs the same kind of model as <code class="docutils literal notranslate"><span class="pre">DeterministicAir</span></code>, in the same vessel
+geometry, but the ionizing photons are discrete Monte Carlo photons, so the photoionization is stochastic:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="3"><span class="w">    </span><span class="nt">"rte"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"McPhoto"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"physics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CdrPlasmaJSON"</span><span class="p">,</span><span class="w"> </span><span class="nt">"discrete_photons"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="5"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="6"><span class="p">}</span>
+</span></pre></div>
+</div>
+<ul>
+<li><p>Case files: <code class="file docutils literal notranslate"><span class="pre">positive2d.json</span></code> and <code class="file docutils literal notranslate"><span class="pre">negative2d.json</span></code> (2D, <span class="math notranslate nohighlight">\(\pm 80\)</span> kV), <code class="file docutils literal notranslate"><span class="pre">positive3d.json</span></code>
+(3D, 15 kV), <code class="file docutils literal notranslate"><span class="pre">rz.json</span></code> (axisymmetric, 30 kV).</p></li>
+<li><p>Data files: <code class="file docutils literal notranslate"><span class="pre">bolsig_air.dat</span></code> (transport data). <code class="file docutils literal notranslate"><span class="pre">air_chemistry.json</span></code> is the chemistry of the cases with
+comments.</p></li>
+<li><p>Run with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span>positive2d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span></pre></div>
+</div>
+</li>
+</ul>
+<p>Typical output for positive (top) and negative (bottom) streamers:</p>
+<a class="reference internal image-reference" href="../_images/positive2d1.png"><img alt="../_images/positive2d1.png" src="../_images/positive2d1.png" style="width: 48%;" />
+</a>
+<a class="reference internal image-reference" href="../_images/negative2d1.png"><img alt="../_images/negative2d1.png" src="../_images/negative2d1.png" style="width: 48%;" />
+</a>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="BrownianWalker.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">BrownianWalker</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="DischargeInception.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">DischargeInception</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

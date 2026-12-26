@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Solvers - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Functions and constants of expressions" href="Operators.html" /><link rel="prev" title="Cell taggers" href="CellTaggers.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Solvers"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="Reference.html">Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#fieldsolvergmg"><code class="docutils literal notranslate"><span class="pre">FieldSolverGMG</span></code></a></li>
+<li><a class="reference internal" href="#fieldsolvermg"><code class="docutils literal notranslate"><span class="pre">FieldSolverMG</span></code></a></li>
+<li><a class="reference internal" href="#cdrctu"><code class="docutils literal notranslate"><span class="pre">CdrCTU</span></code></a></li>
+<li><a class="reference internal" href="#cdrgodunov"><code class="docutils literal notranslate"><span class="pre">CdrGodunov</span></code></a></li>
+<li><a class="reference internal" href="#itosolver"><code class="docutils literal notranslate"><span class="pre">ItoSolver</span></code></a></li>
+<li><a class="reference internal" href="#eddingtonsp1"><code class="docutils literal notranslate"><span class="pre">EddingtonSP1</span></code></a></li>
+<li><a class="reference internal" href="#mcphoto"><code class="docutils literal notranslate"><span class="pre">McPhoto</span></code></a></li>
+<li><a class="reference internal" href="#surfaceodesolver"><code class="docutils literal notranslate"><span class="pre">SurfaceODESolver</span></code></a></li>
+<li><a class="reference internal" href="#meshodesolver"><code class="docutils literal notranslate"><span class="pre">MeshODESolver</span></code></a></li>
+<li><a class="reference internal" href="#tracerparticlesolver"><code class="docutils literal notranslate"><span class="pre">TracerParticleSolver</span></code></a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="Reference.html"><span itemprop="name">Reference</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Solvers</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="solvers">
+<span id="chap-referencesolvers"></span><h1>Solvers<a class="headerlink" href="#solvers" title="Link to this heading">#</a></h1>
+<p>The classes that the <code class="docutils literal notranslate"><span class="pre">type</span></code> of a solver block of the time stepper selects, such as <code class="docutils literal notranslate"><span class="pre">stepper.field.type</span></code> or <code class="docutils literal notranslate"><span class="pre">stepper.cdr.type</span></code>.</p>
+<section id="fieldsolvergmg">
+<span id="chap-referencefieldsolvergmg"></span><h2><code class="docutils literal notranslate"><span class="pre">FieldSolverGMG</span></code><a class="headerlink" href="#fieldsolvergmg" title="Link to this heading">#</a></h2>
+<p>The field solver.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the field solver; above 5 every call is traced. The convergence output of the linear solvers is set separately. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jump_bc</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural</span></code></p></td>
+<td><p>Condition on surfaces between gas and dielectrics. ‘natural’: the surface charge is given and sets the jump in the displacement field. ‘saturation_charge’: the normal field on the gas side is zero, and the surface charge is whatever makes it so. Not used without dielectrics. One of <code class="docutils literal notranslate"><span class="pre">natural</span></code>, <code class="docutils literal notranslate"><span class="pre">saturation_charge</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.x.lo</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the lo side in x: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.x.hi</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the hi side in x: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.y.lo</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the lo side in y: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.y.hi</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the hi side in y: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;phi&quot;,</span> <span class="pre">&quot;rho&quot;,</span> <span class="pre">&quot;E&quot;]</span></code></p></td>
+<td><p>Variables written to plot files: ‘phi’ (potential), ‘rho’ (space charge density), ‘E’ (electric field), ‘Esol’ (electric field inside dielectrics), ‘perm’ (relative permittivity) and ‘sigma’ (surface charge density). Each element one of <code class="docutils literal notranslate"><span class="pre">phi</span></code>, <code class="docutils literal notranslate"><span class="pre">rho</span></code>, <code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">Esol</span></code>, <code class="docutils literal notranslate"><span class="pre">perm</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_regrid_slopes</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Interpolate the potential to new grids with limited slopes rather than piecewise constant values. The result is only the starting guess of the next solve. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_electrode_potential</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the electrode potential into cells inside electrodes, so that plots show the electrodes at their potential. Only affects plots. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kappa_source</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Multiply the space charge density by the cut-cell volume fraction before solving. Set it to false only when the program already passes volume-weighted charge. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;bicgstab&quot;,</span> <span class="pre">&quot;gmres&quot;]</span></code></p></td>
+<td><p>Linear solvers tried in order until one converges: ‘gmg’ is stand-alone geometric multigrid, and ‘bicgstab’ and ‘gmres’ are Krylov solvers preconditioned by multigrid cycles. [‘gmg’, ‘gmres’] tries multigrid first and falls back to GMRES. Each element one of <code class="docutils literal notranslate"><span class="pre">gmg</span></code>, <code class="docutils literal notranslate"><span class="pre">gmres</span></code>, <code class="docutils literal notranslate"><span class="pre">bicgstab</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_eps</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>The Krylov solvers stop when the residual is this fraction of the residual of a zero solution, roughly the norm of the right-hand side. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>Largest number of Krylov iterations in one solve before the next solver in the chain is tried. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_restart</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+<td><p>Number of GMRES iterations between restarts. Not used by BiCGStab. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_vcycles</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Number of multigrid cycles in each application of the Krylov preconditioner. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_retry_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
+<td><p>When the chain starts with ‘gmg’ and multigrid fails, skip it and try it again only every this many solves. 1 tries multigrid on every solve. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_reprobe_iters</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>When the chain starts with ‘gmg’ and multigrid is being skipped, try it again on the next solve if the Krylov solver converged in at most this many iterations. 0 turns this off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Convergence output of multigrid and of the bicgstab and gmres solvers: from 1 a summary of each solve, from 3 every iteration. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_cycle</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vcycle</span></code></p></td>
+<td><p>Multigrid cycle: ‘vcycle’, or ‘wcycle’, which does more work on coarse levels. One of <code class="docutils literal notranslate"><span class="pre">vcycle</span></code>, <code class="docutils literal notranslate"><span class="pre">wcycle</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_smoother</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;red_black&quot;]</span></code></p></td>
+<td><p>Multigrid smoother: [‘jacobi’], [‘red_black’] or [‘multi_color’] Gauss-Seidel, [‘chebyshev’, order, eigenvalue ratio], or [‘ras’, n], restricted additive Schwarz with n sweeps on each box per relaxation. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_relax_factor</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Damping (over-relaxation) factor of each smoother update, at most 2. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">2.0</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_pre_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>Number of relaxations on each level before coarsening. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_post_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>Number of relaxations on each level after the coarse-level correction. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bott_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Number of relaxations on the coarsest multigrid level before the bottom solver is called. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_precond_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>Number of relaxations used as the preconditioner of a bicgstab or gmres bottom solver. Not used with a simple bottom solver. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_min_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Smallest number of multigrid iterations in a solve, also when the tolerance is met earlier. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>Largest number of multigrid iterations before the solve counts as failed and the next solver in the chain is tried. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_tol</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>Multigrid stops when the residual is this fraction of the residual of a zero solution. No solve is done when the starting guess already meets it. The Krylov tolerance is krylov_eps. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_hang</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
+<td><p>Multigrid counts as stalled, and the next solver in the chain is tried, when an iteration reduces the residual by less than this fraction. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_min_cells</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>Multigrid coarsens the coarsest grid level until its shortest side has fewer than twice this many cells. Smaller values give more multigrid levels and a cheaper bottom solve, but a coarser geometry on the coarsest levels. At least <code class="docutils literal notranslate"><span class="pre">2.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_drop_order</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Use first-order EB stencils on every level, including coarsened multigrid levels, whose domain has at most this many cells in some direction. 0 turns this off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_reduce_order</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Use first-order EB stencils in cells covered by a finer level and on the coarsened multigrid levels. Makes multigrid more robust without changing the solution on the finest cells. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bottom_solver</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;simple&quot;,</span> <span class="pre">16]</span></code></p></td>
+<td><p>Solver on the coarsest multigrid level: [‘simple’, N] runs N relaxations, and [‘bicgstab’] or [‘gmres’] run a Krylov solver. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bottom_verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Convergence output of a bicgstab or gmres bottom solver. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_coarse_fine_fluxes</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reflux</span></code></p></td>
+<td><p>How the coarse-side fluxes on refinement boundaries are found: ‘reflux’ corrects the coarse flux afterwards, and ‘coarsen’ averages the fine fluxes. The two give the same result. One of <code class="docutils literal notranslate"><span class="pre">reflux</span></code>, <code class="docutils literal notranslate"><span class="pre">coarsen</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bc_order</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Order of the least-squares fit for the gradient on electrode surfaces. Needs mesh.num_ghost and mesh.eb_ghost at least this large. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bc_weight</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Distance weighting of the fit on electrode surfaces: points are weighted by distance to the power -weight, and 0 weights them all equally. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_jump_order</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Order of the least-squares fit for the gradient on surfaces between gas and dielectrics. Needs mesh.num_ghost at least this large. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_jump_weight</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Distance weighting of the fit on surfaces between gas and dielectrics: points are weighted by distance to the power -weight, and 0 weights them all equally. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.z.lo</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p>3D: <code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the lo side in z: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ. Not in 2D, RZ.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.z.hi</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p>3D: <code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the hi side in z: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ. Not in 2D, RZ.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="fieldsolvermg">
+<span id="chap-referencefieldsolvermg"></span><h2><code class="docutils literal notranslate"><span class="pre">FieldSolverMG</span></code><a class="headerlink" href="#fieldsolvermg" title="Link to this heading">#</a></h2>
+<p>The field solver.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the field solver; above 5 every call is traced. The convergence output of the linear solvers is set separately. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jump_bc</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">natural</span></code></p></td>
+<td><p>Condition on surfaces between gas and dielectrics. ‘natural’: the surface charge is given and sets the jump in the displacement field. ‘saturation_charge’: the normal field on the gas side is zero, and the surface charge is whatever makes it so. Not used without dielectrics. One of <code class="docutils literal notranslate"><span class="pre">natural</span></code>, <code class="docutils literal notranslate"><span class="pre">saturation_charge</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.x.lo</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the lo side in x: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.x.hi</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the hi side in x: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.y.lo</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the lo side in y: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.y.hi</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the hi side in y: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;phi&quot;,</span> <span class="pre">&quot;rho&quot;,</span> <span class="pre">&quot;E&quot;]</span></code></p></td>
+<td><p>Variables written to plot files: ‘phi’ (potential), ‘rho’ (space charge density), ‘E’ (electric field), ‘Esol’ (electric field inside dielectrics), ‘perm’ (relative permittivity) and ‘sigma’ (surface charge density). Each element one of <code class="docutils literal notranslate"><span class="pre">phi</span></code>, <code class="docutils literal notranslate"><span class="pre">rho</span></code>, <code class="docutils literal notranslate"><span class="pre">E</span></code>, <code class="docutils literal notranslate"><span class="pre">Esol</span></code>, <code class="docutils literal notranslate"><span class="pre">perm</span></code>, <code class="docutils literal notranslate"><span class="pre">sigma</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_regrid_slopes</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Interpolate the potential to new grids with limited slopes rather than piecewise constant values. The result is only the starting guess of the next solve. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill_electrode_potential</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write the electrode potential into cells inside electrodes, so that plots show the electrodes at their potential. Only affects plots. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kappa_source</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Multiply the space charge density by the cut-cell volume fraction before solving. Set it to false only when the program already passes volume-weighted charge. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc_order</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Order of the least-squares fit for the gradient on electrodes and dielectric surfaces, in both geometric and algebraic multigrid. Needs mesh.num_ghost, mesh.eb_ghost and, for the algebraic fallback, mesh.mg_interp_radius at least this large. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc_weight</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Distance weighting of that fit: points are weighted by distance to the power -weight, and 0 weights them all equally. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">amg_fallback</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>When geometric multigrid fails, solve again with PETSc’s algebraic multigrid. Needs a PETSc build and is ignored otherwise. Not available for periodic domains. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">amg_retry_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
+<td><p>After algebraic multigrid has rescued a solve, try geometric multigrid again only every this many solves. 1 tries it on every solve. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_solver</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;bicgstab&quot;,</span> <span class="pre">&quot;gmres&quot;]</span></code></p></td>
+<td><p>Linear solvers tried in order until one converges: ‘gmg’ is stand-alone geometric multigrid, and ‘bicgstab’ and ‘gmres’ are Krylov solvers preconditioned by multigrid cycles. [‘gmg’, ‘gmres’] tries multigrid first and falls back to GMRES. Each element one of <code class="docutils literal notranslate"><span class="pre">gmg</span></code>, <code class="docutils literal notranslate"><span class="pre">gmres</span></code>, <code class="docutils literal notranslate"><span class="pre">bicgstab</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_krylov_eps</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>The Krylov solvers stop when the residual is this fraction of the residual of a zero solution, roughly the norm of the right-hand side. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_krylov_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>Largest number of Krylov iterations in one solve before the next solver in the chain is tried. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_krylov_restart</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+<td><p>Number of GMRES iterations between restarts. Not used by BiCGStab. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_krylov_vcycles</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Number of multigrid cycles in each application of the Krylov preconditioner. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_krylov_retry_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
+<td><p>When the chain starts with ‘gmg’ and multigrid fails, skip it and try it again only every this many solves. 1 tries multigrid on every solve. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_krylov_reprobe_iters</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>When the chain starts with ‘gmg’ and multigrid is being skipped, try it again on the next solve if the Krylov solver converged in at most this many iterations. 0 turns this off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Convergence output of multigrid and of the bicgstab and gmres solvers: from 1 a summary of each solve, from 3 every iteration. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_cycle</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vcycle</span></code></p></td>
+<td><p>Multigrid cycle: ‘vcycle’, or ‘wcycle’, which does more work on coarse levels. One of <code class="docutils literal notranslate"><span class="pre">vcycle</span></code>, <code class="docutils literal notranslate"><span class="pre">wcycle</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_smoother</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;red_black&quot;]</span></code></p></td>
+<td><p>Multigrid smoother: [‘jacobi’], [‘red_black’] or [‘multi_color’] Gauss-Seidel, [‘chebyshev’, order, eigenvalue ratio], or [‘ras’, n], restricted additive Schwarz with n sweeps on each box per relaxation. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_relax_factor</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Damping (over-relaxation) factor of each smoother update, at most 2. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">2.0</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_pre_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>Number of relaxations on each level before coarsening. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_post_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>Number of relaxations on each level after the coarse-level correction. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bott_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Number of relaxations on the coarsest multigrid level before the bottom solver is called. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_precond_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>Number of relaxations used as the preconditioner of a bicgstab or gmres bottom solver. Not used with a simple bottom solver. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_min_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Smallest number of multigrid iterations in a solve, also when the tolerance is met earlier. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>Largest number of multigrid iterations before the solve counts as failed and the next solver in the chain is tried. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_tol</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>Multigrid stops when the residual is this fraction of the residual of a zero solution. No solve is done when the starting guess already meets it. The Krylov tolerance is krylov_eps. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_hang</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
+<td><p>Multigrid counts as stalled, and the next solver in the chain is tried, when an iteration reduces the residual by less than this fraction. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_min_cells</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>Multigrid coarsens the coarsest grid level until its shortest side has fewer than twice this many cells. Smaller values give more multigrid levels and a cheaper bottom solve, but a coarser geometry on the coarsest levels. At least <code class="docutils literal notranslate"><span class="pre">2.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_drop_order</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Use first-order EB stencils on every level, including coarsened multigrid levels, whose domain has at most this many cells in some direction. 0 turns this off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_reduce_order</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Use first-order EB stencils in cells covered by a finer level and on the coarsened multigrid levels. Makes multigrid more robust without changing the solution on the finest cells. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bottom_solver</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;simple&quot;,</span> <span class="pre">16]</span></code></p></td>
+<td><p>Solver on the coarsest multigrid level: [‘simple’, N] runs N relaxations, and [‘bicgstab’] or [‘gmres’] run a Krylov solver. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bottom_verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Convergence output of a bicgstab or gmres bottom solver. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_coarse_fine_fluxes</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reflux</span></code></p></td>
+<td><p>How the coarse-side fluxes on refinement boundaries are found: ‘reflux’ corrects the coarse flux afterwards, and ‘coarsen’ averages the fine fluxes. The two give the same result. One of <code class="docutils literal notranslate"><span class="pre">reflux</span></code>, <code class="docutils literal notranslate"><span class="pre">coarsen</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ksp_type</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gmres</span></code></p></td>
+<td><p>PETSc Krylov solver, e.g. gmres, fgmres, bicgstab or cg.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ksp_gmres_restart</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+<td><p>Restart length of GMRES and FGMRES. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pc_type</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gamg</span></code></p></td>
+<td><p>PETSc preconditioner, e.g. gamg or hypre. With dielectrics it is applied to each phase separately.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">amg_smoother_ksp</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chebyshev</span></code></p></td>
+<td><p>PETSc Krylov type of the smoother on each level, e.g. chebyshev or richardson. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">amg_smoother_pc</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sor</span></code></p></td>
+<td><p>PETSc preconditioner of the smoother on each level, e.g. sor or jacobi. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">amg_smoother_its</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Number of smoothing steps on each level. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gamg_threshold</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.02</span></code></p></td>
+<td><p>Threshold below which GAMG drops weak connections; a negative value keeps them all. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gamg_aggressive_coarsening</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Number of levels that GAMG coarsens aggressively. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ksp_rtol</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>Relative tolerance of the PETSc solver. It is measured on the volume-weighted system and, for GMRES, in the preconditioned norm, so the true residual can be larger. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ksp_atol</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-50</span></code></p></td>
+<td><p>Absolute tolerance of the PETSc solver; the default effectively turns it off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ksp_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">200</span></code></p></td>
+<td><p>Maximum number of Krylov iterations. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">petsc_verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>PETSc output: the residual of each iteration (1), also the true residual (2), and the solver setup (3).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.z.lo</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p>3D: <code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the lo side in z: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ. Not in 2D, RZ.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.z.hi</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p>3D: <code class="docutils literal notranslate"><span class="pre">[&quot;dirichlet&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the hi side in z: [‘dirichlet’, f] is the potential f times the applied voltage, [‘neumann’, g] the normal derivative of the potential, g in V/m, [‘dirichlet_custom’] or [‘neumann_custom’] a function set in code, and [‘file’, ‘dirichlet’ or ‘neumann’, path, points or identifier, f] or [‘file_radial’, ‘dirichlet’ or ‘neumann’, path, points, f] values read from a file, scaled by f (and by the voltage for Dirichlet). Not used on the axis in RZ. Not in 2D, RZ.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="cdrctu">
+<span id="chap-referencecdrctu"></span><h2><code class="docutils literal notranslate"><span class="pre">CdrCTU</span></code><a class="headerlink" href="#cdrctu" title="Link to this heading">#</a></h2>
+<p>The convection-diffusion-reaction solver of each species.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.x.lo</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the lo side in x: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.x.hi</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the hi side in x: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.y.lo</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the lo side in y: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.y.hi</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the hi side in y: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the solver; above 5 every call is traced. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;phi&quot;,</span> <span class="pre">&quot;vel&quot;,</span> <span class="pre">&quot;src&quot;,</span> <span class="pre">&quot;dco&quot;,</span> <span class="pre">&quot;ebflux&quot;]</span></code></p></td>
+<td><p>Variables written to plot files: ‘phi’ (density), ‘vel’ (drift velocity, mobile species only), ‘dco’ (diffusion coefficient, diffusive species only), ‘src’ (source term) and ‘ebflux’ (flux through the embedded boundary). Each element one of <code class="docutils literal notranslate"><span class="pre">phi</span></code>, <code class="docutils literal notranslate"><span class="pre">vel</span></code>, <code class="docutils literal notranslate"><span class="pre">dco</span></code>, <code class="docutils literal notranslate"><span class="pre">src</span></code>, <code class="docutils literal notranslate"><span class="pre">ebflux</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_mode</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">density</span></code></p></td>
+<td><p>‘density’ writes densities and source terms per volume; ‘numbers’ multiplies them by the cell volume, giving the number of particles, and particles per second, in each cell. One of <code class="docutils literal notranslate"><span class="pre">density</span></code>, <code class="docutils literal notranslate"><span class="pre">numbers</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blend_conservation</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>With volume or no redistribution, use the hybrid divergence in cut cells, which blends the conservative divergence with a volume-weighted average over the neighboring cells. Not used with state redistribution. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">which_redistribution</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>Cut-cell stabilization: ‘volume’ redistributes the mass the hybrid divergence misses (conservative), ‘state’ is weighted state redistribution (conservative and monotone; not in RZ), and ‘none’ uses the hybrid divergence alone (not conservative). Cannot be switched to or from ‘state’ while running. One of <code class="docutils literal notranslate"><span class="pre">volume</span></code>, <code class="docutils literal notranslate"><span class="pre">state</span></code>, <code class="docutils literal notranslate"><span class="pre">none</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_regrid_slopes</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Interpolate the density to newly refined cells with limited (minmod) slopes instead of piecewise constant values. Both are conservative. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;bicgstab&quot;,</span> <span class="pre">&quot;gmres&quot;]</span></code></p></td>
+<td><p>Linear solvers tried in order until one converges: ‘gmg’ is stand-alone geometric multigrid, and ‘bicgstab’ and ‘gmres’ are Krylov solvers preconditioned by multigrid cycles. [‘gmg’, ‘gmres’] tries multigrid first and falls back to GMRES. Each element one of <code class="docutils literal notranslate"><span class="pre">gmg</span></code>, <code class="docutils literal notranslate"><span class="pre">gmres</span></code>, <code class="docutils literal notranslate"><span class="pre">bicgstab</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_eps</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>The Krylov solvers stop when the residual is this fraction of the residual of a zero solution, roughly the norm of the right-hand side. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>Largest number of Krylov iterations in one solve before the next solver in the chain is tried. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_restart</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+<td><p>Number of GMRES iterations between restarts. Not used by BiCGStab. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_vcycles</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Number of multigrid cycles in each application of the Krylov preconditioner. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_retry_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>When the chain starts with ‘gmg’ and multigrid fails, skip it and try it again only every this many solves. 1 tries multigrid on every solve. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_reprobe_iters</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>When the chain starts with ‘gmg’ and multigrid is being skipped, try it again on the next solve if the Krylov solver converged in at most this many iterations. 0 turns this off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>How much the diffusion solvers write to pout. Above 0 writes the multigrid residuals and a line per Krylov solve, 4 or more the Krylov residual histories. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_pre_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Number of smoother sweeps on each level before coarsening. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_post_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Number of smoother sweeps on each level after the coarse-level correction. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bott_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Number of smoother sweeps on the coarsest multigrid level before the bottom solver is called. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_min_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>Smallest number of multigrid iterations in a solve, also when the tolerance is met earlier. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>Largest number of multigrid iterations before the solve counts as failed and the next solver in the chain is tried. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_tol</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>Multigrid stops when the residual is this fraction of the residual of a zero solution. Only used when solver contains ‘gmg’; the Krylov tolerance is krylov_eps. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_hang</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
+<td><p>Multigrid counts as stalled, and the next solver in the chain is tried, when an iteration reduces the residual by less than this fraction. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_min_cells</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>Multigrid coarsens the coarsest grid level until its shortest side has fewer than twice this many cells. Smaller values give more multigrid levels and a cheaper bottom solve. At least <code class="docutils literal notranslate"><span class="pre">2.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bottom_solver</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;simple&quot;,</span> <span class="pre">16]</span></code></p></td>
+<td><p>Solver on the coarsest multigrid level: [‘simple’, N] runs N smoother sweeps, and [‘bicgstab’] or [‘gmres’] run a Krylov solver. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_cycle</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vcycle</span></code></p></td>
+<td><p>Multigrid cycle: ‘vcycle’, or ‘wcycle’, which does more work on coarse levels. One of <code class="docutils literal notranslate"><span class="pre">vcycle</span></code>, <code class="docutils literal notranslate"><span class="pre">wcycle</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_smoother</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;red_black&quot;]</span></code></p></td>
+<td><p>Multigrid smoother: [‘jacobi’], [‘red_black’] or [‘multi_color’] Gauss-Seidel, [‘chebyshev’, order, eigenvalue ratio], or [‘ras’, inner sweeps] (restricted additive Schwarz). Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_coarse_fine_fluxes</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reflux</span></code></p></td>
+<td><p>How the coarse-side fluxes on refinement boundaries are found: ‘reflux’ corrects the coarse flux afterwards, and ‘coarsen’ averages the fine fluxes. The two give the same result. One of <code class="docutils literal notranslate"><span class="pre">reflux</span></code>, <code class="docutils literal notranslate"><span class="pre">coarsen</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slope_limiter</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">minmod</span></code></p></td>
+<td><p>Limiter of the normal slopes in the face extrapolation: ‘none’ (first-order upwind), ‘minmod’ (most diffusive), ‘mc’ (monotonized central) or ‘superbee’ (most compressive). ‘mc’ and ‘superbee’ sharpen profiles along grid diagonals together with the transverse terms. One of <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">minmod</span></code>, <code class="docutils literal notranslate"><span class="pre">mc</span></code>, <code class="docutils literal notranslate"><span class="pre">superbee</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_ctu</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Add the transverse (corner transport upwind) terms to the face states, which allows the time step dx/max|v_i| instead of the donor-cell bound dx/sum|v_i|. Only has effect with time integrators that extrapolate the face states in time. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eb_inflow_state</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Where the flow leaves the embedded boundary, treat it as an inflow boundary with a state given by the boundary flux. This limits the outflow of small cut cells to their content. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flux_correction</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Limit the second-order corrections of the face fluxes so that one advective update stays non-negative. No effect with slope_limiter ‘none’, which is non-negative already. Cut cells are not covered. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.z.lo</span></code></p></td>
+<td><p>string</p></td>
+<td><p>3D: <code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the lo side in z: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running. Not in 2D, RZ.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.z.hi</span></code></p></td>
+<td><p>string</p></td>
+<td><p>3D: <code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the hi side in z: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running. Not in 2D, RZ.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="cdrgodunov">
+<span id="chap-referencecdrgodunov"></span><h2><code class="docutils literal notranslate"><span class="pre">CdrGodunov</span></code><a class="headerlink" href="#cdrgodunov" title="Link to this heading">#</a></h2>
+<p>The convection-diffusion-reaction solver of each species.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.x.lo</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the lo side in x: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.x.hi</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the hi side in x: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.y.lo</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the lo side in y: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.y.hi</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the hi side in y: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the solver; above 5 every call is traced. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;phi&quot;,</span> <span class="pre">&quot;vel&quot;,</span> <span class="pre">&quot;src&quot;,</span> <span class="pre">&quot;dco&quot;,</span> <span class="pre">&quot;ebflux&quot;]</span></code></p></td>
+<td><p>Variables written to plot files: ‘phi’ (density), ‘vel’ (drift velocity, mobile species only), ‘dco’ (diffusion coefficient, diffusive species only), ‘src’ (source term) and ‘ebflux’ (flux through the embedded boundary). Each element one of <code class="docutils literal notranslate"><span class="pre">phi</span></code>, <code class="docutils literal notranslate"><span class="pre">vel</span></code>, <code class="docutils literal notranslate"><span class="pre">dco</span></code>, <code class="docutils literal notranslate"><span class="pre">src</span></code>, <code class="docutils literal notranslate"><span class="pre">ebflux</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_mode</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">density</span></code></p></td>
+<td><p>‘density’ writes densities and source terms per volume; ‘numbers’ multiplies them by the cell volume, giving the number of particles, and particles per second, in each cell. One of <code class="docutils literal notranslate"><span class="pre">density</span></code>, <code class="docutils literal notranslate"><span class="pre">numbers</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blend_conservation</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>With volume or no redistribution, use the hybrid divergence in cut cells, which blends the conservative divergence with a volume-weighted average over the neighboring cells. Not used with state redistribution. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">which_redistribution</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>Cut-cell stabilization: ‘volume’ redistributes the mass the hybrid divergence misses (conservative), ‘state’ is weighted state redistribution (conservative and monotone; not in RZ), and ‘none’ uses the hybrid divergence alone (not conservative). Cannot be switched to or from ‘state’ while running. One of <code class="docutils literal notranslate"><span class="pre">volume</span></code>, <code class="docutils literal notranslate"><span class="pre">state</span></code>, <code class="docutils literal notranslate"><span class="pre">none</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_regrid_slopes</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Interpolate the density to newly refined cells with limited (minmod) slopes instead of piecewise constant values. Both are conservative. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solver</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;bicgstab&quot;,</span> <span class="pre">&quot;gmres&quot;]</span></code></p></td>
+<td><p>Linear solvers tried in order until one converges: ‘gmg’ is stand-alone geometric multigrid, and ‘bicgstab’ and ‘gmres’ are Krylov solvers preconditioned by multigrid cycles. [‘gmg’, ‘gmres’] tries multigrid first and falls back to GMRES. Each element one of <code class="docutils literal notranslate"><span class="pre">gmg</span></code>, <code class="docutils literal notranslate"><span class="pre">gmres</span></code>, <code class="docutils literal notranslate"><span class="pre">bicgstab</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_eps</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>The Krylov solvers stop when the residual is this fraction of the residual of a zero solution, roughly the norm of the right-hand side. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>Largest number of Krylov iterations in one solve before the next solver in the chain is tried. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_restart</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+<td><p>Number of GMRES iterations between restarts. Not used by BiCGStab. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_vcycles</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Number of multigrid cycles in each application of the Krylov preconditioner. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_retry_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>When the chain starts with ‘gmg’ and multigrid fails, skip it and try it again only every this many solves. 1 tries multigrid on every solve. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_reprobe_iters</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>When the chain starts with ‘gmg’ and multigrid is being skipped, try it again on the next solve if the Krylov solver converged in at most this many iterations. 0 turns this off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>How much the diffusion solvers write to pout. Above 0 writes the multigrid residuals and a line per Krylov solve, 4 or more the Krylov residual histories. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_pre_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Number of smoother sweeps on each level before coarsening. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_post_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Number of smoother sweeps on each level after the coarse-level correction. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bott_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Number of smoother sweeps on the coarsest multigrid level before the bottom solver is called. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_min_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>Smallest number of multigrid iterations in a solve, also when the tolerance is met earlier. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>Largest number of multigrid iterations before the solve counts as failed and the next solver in the chain is tried. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_tol</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>Multigrid stops when the residual is this fraction of the residual of a zero solution. Only used when solver contains ‘gmg’; the Krylov tolerance is krylov_eps. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_hang</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
+<td><p>Multigrid counts as stalled, and the next solver in the chain is tried, when an iteration reduces the residual by less than this fraction. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_min_cells</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>Multigrid coarsens the coarsest grid level until its shortest side has fewer than twice this many cells. Smaller values give more multigrid levels and a cheaper bottom solve. At least <code class="docutils literal notranslate"><span class="pre">2.0</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bottom_solver</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;simple&quot;,</span> <span class="pre">16]</span></code></p></td>
+<td><p>Solver on the coarsest multigrid level: [‘simple’, N] runs N smoother sweeps, and [‘bicgstab’] or [‘gmres’] run a Krylov solver. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_cycle</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vcycle</span></code></p></td>
+<td><p>Multigrid cycle: ‘vcycle’, or ‘wcycle’, which does more work on coarse levels. One of <code class="docutils literal notranslate"><span class="pre">vcycle</span></code>, <code class="docutils literal notranslate"><span class="pre">wcycle</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_smoother</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;red_black&quot;]</span></code></p></td>
+<td><p>Multigrid smoother: [‘jacobi’], [‘red_black’] or [‘multi_color’] Gauss-Seidel, [‘chebyshev’, order, eigenvalue ratio], or [‘ras’, inner sweeps] (restricted additive Schwarz). Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_coarse_fine_fluxes</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reflux</span></code></p></td>
+<td><p>How the coarse-side fluxes on refinement boundaries are found: ‘reflux’ corrects the coarse flux afterwards, and ‘coarsen’ averages the fine fluxes. The two give the same result. One of <code class="docutils literal notranslate"><span class="pre">reflux</span></code>, <code class="docutils literal notranslate"><span class="pre">coarsen</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">limit_slopes</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Limit the slopes. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extrap_source</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Include the source term in the extrapolation in time. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.z.lo</span></code></p></td>
+<td><p>string</p></td>
+<td><p>3D: <code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the lo side in z: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running. Not in 2D, RZ.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.z.hi</span></code></p></td>
+<td><p>string</p></td>
+<td><p>3D: <code class="docutils literal notranslate"><span class="pre">wall</span></code></p></td>
+<td><p>Condition on the hi side in z: ‘wall’ (no flux), ‘outflow’ (species leave with the computed advective flux, nothing enters and there is no diffusive flux), ‘data’ (outward flux supplied by the physics module), ‘function’ (inward flux from a function set in code) or ‘solver’ (the solver’s own computed flux). Not used on the axis in RZ. One of <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code>, <code class="docutils literal notranslate"><span class="pre">outflow</span></code>, <code class="docutils literal notranslate"><span class="pre">solver</span></code>. Can be changed while running. Not in 2D, RZ.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="itosolver">
+<span id="chap-referenceitosolver"></span><h2><code class="docutils literal notranslate"><span class="pre">ItoSolver</span></code><a class="headerlink" href="#itosolver" title="Link to this heading">#</a></h2>
+<p>The Ito particle solver of each species.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the solver; above 5 every function call is traced. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">particles_per_cell</span></code></p></td>
+<td><p>list of integers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[16]</span></code></p></td>
+<td><p>Target number of computational particles per cell after a merge, also used when particles are sampled from an initial density. Give one value, or one per level (the last value applies to all finer levels). A per-level list requires merge_method ‘kd_cell’, ‘reinitialize’ or ‘external’. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">merge_method</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kd_patch</span></code></p></td>
+<td><p>How computational particles are merged and split to reach particles_per_cell: ‘kd_cell’ (one kd tree per cell), ‘kd_patch’ (one kd tree per patch; leaves may straddle cell faces), ‘kd_amr’ (a kd tree across patches, with the boundary tier kd_amr_boundary), ‘nn_amr’ (nearest-neighbor pair merging), ‘reinitialize’ (redraw the particles of each cell from its weight), ‘external’ (a merger set in code) or ‘none’. One of <code class="docutils literal notranslate"><span class="pre">kd_cell</span></code>, <code class="docutils literal notranslate"><span class="pre">kd_patch</span></code>, <code class="docutils literal notranslate"><span class="pre">kd_amr</span></code>, <code class="docutils literal notranslate"><span class="pre">nn_amr</span></code>, <code class="docutils literal notranslate"><span class="pre">reinitialize</span></code>, <code class="docutils literal notranslate"><span class="pre">external</span></code>, <code class="docutils literal notranslate"><span class="pre">none</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">regrid_superparticles</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">solver</span></code></p></td>
+<td><p>Merge method applied when the mesh is regridded: ‘solver’ uses merge_method, ‘none’ keeps all particles, and any merge_method value selects that method for regrids only. One of <code class="docutils literal notranslate"><span class="pre">solver</span></code>, <code class="docutils literal notranslate"><span class="pre">kd_cell</span></code>, <code class="docutils literal notranslate"><span class="pre">kd_patch</span></code>, <code class="docutils literal notranslate"><span class="pre">kd_amr</span></code>, <code class="docutils literal notranslate"><span class="pre">nn_amr</span></code>, <code class="docutils literal notranslate"><span class="pre">reinitialize</span></code>, <code class="docutils literal notranslate"><span class="pre">external</span></code>, <code class="docutils literal notranslate"><span class="pre">none</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kd_partition</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">count</span></code></p></td>
+<td><p>Split rule of the kd-tree merges: ‘weight’ splits nodes into halves of equal weight; ‘count’ splits by particle count and never divides a particle, but leaves the merged weights uneven; ‘hybrid’ uses count for nodes wider than kd_hybrid_leaf_dx cell widths and weight below; ‘weight_capped’ is weight with heavy particles divided first (not with kd_amr). One of <code class="docutils literal notranslate"><span class="pre">weight</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code>, <code class="docutils literal notranslate"><span class="pre">hybrid</span></code>, <code class="docutils literal notranslate"><span class="pre">weight_capped</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kd_hybrid_leaf_dx</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Only for kd_partition ‘hybrid’: node width, in cell widths, below which the split switches from the count median to the weight median. 0 behaves like ‘count’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kd_placement</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sample</span></code></p></td>
+<td><p>Position of the particle a kd leaf is merged into: ‘centroid’ (the weighted center of mass, which it conserves), ‘sample’ (one of the leaf’s particles, drawn by weight) or ‘random’ (uniform in the leaf’s bounding box; centroid in cut cells). One of <code class="docutils literal notranslate"><span class="pre">centroid</span></code>, <code class="docutils literal notranslate"><span class="pre">sample</span></code>, <code class="docutils literal notranslate"><span class="pre">random</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">split_placement</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jitter</span></code></p></td>
+<td><p>Position of the pieces when a kd merge splits a particle: ‘center’ (all at the parent’s position), ‘jitter’ (spread by the local interparticle spacing) or ‘cell’ (uniform in the parent’s cell). All three keep the pieces in the parent’s cell. One of <code class="docutils literal notranslate"><span class="pre">center</span></code>, <code class="docutils literal notranslate"><span class="pre">jitter</span></code>, <code class="docutils literal notranslate"><span class="pre">cell</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kd_amr_boundary</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">carve</span></code></p></td>
+<td><p>Only for merge_method ‘kd_amr’: how leaves that touch particles owned by other patches are resolved. ‘carve’ removes the contested particles from the tree; ‘nn’ merges them with the nearest-neighbor pair merge, which reads the nn_* options. One of <code class="docutils literal notranslate"><span class="pre">carve</span></code>, <code class="docutils literal notranslate"><span class="pre">nn</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn_search</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tree</span></code></p></td>
+<td><p>Only for merge_method ‘nn_amr’: neighbor search, ‘tree’ (kd tree), ‘hash’ (cell hash) or ‘onecell’ (only the particle’s own and adjacent cells; ignores nn_max_cell_dist). One of <code class="docutils literal notranslate"><span class="pre">tree</span></code>, <code class="docutils literal notranslate"><span class="pre">hash</span></code>, <code class="docutils literal notranslate"><span class="pre">onecell</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nn_iterate</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Only for nn_amr and kd_amr_boundary ‘nn’: repeat the local merges within a round until no local pairs remain. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn_fallback</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>Only for nn_amr and kd_amr_boundary ‘nn’: number of additional neighbor candidates tried when the nearest one is unavailable. Larger values merge more particles per round at a higher cost. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nn_max_cell_dist</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Only for nn_amr with nn_search ‘tree’ or ‘hash’: largest merge distance, in cells. A negative value removes the bound; 0 is not allowed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn_max_rounds</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>Only for nn_amr and kd_amr_boundary ‘nn’: largest number of merge rounds per merge, which bounds the cost. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;phi&quot;,</span> <span class="pre">&quot;vel&quot;,</span> <span class="pre">&quot;dco&quot;]</span></code></p></td>
+<td><p>Variables written to plot files: ‘phi’ (deposited density), ‘vel’ (drift velocity), ‘dco’ (diffusion coefficient), ‘grad_dco’ (its gradient), ‘part’, ‘eb_part’, ‘dom_part’, ‘src_part’ and ‘covered_part’ (particle counts in the bulk, EB, domain, source and covered containers), ‘energy_density’ and ‘average_energy’. Each element one of <code class="docutils literal notranslate"><span class="pre">phi</span></code>, <code class="docutils literal notranslate"><span class="pre">vel</span></code>, <code class="docutils literal notranslate"><span class="pre">dco</span></code>, <code class="docutils literal notranslate"><span class="pre">grad_dco</span></code>, <code class="docutils literal notranslate"><span class="pre">part</span></code>, <code class="docutils literal notranslate"><span class="pre">eb_part</span></code>, <code class="docutils literal notranslate"><span class="pre">dom_part</span></code>, <code class="docutils literal notranslate"><span class="pre">src_part</span></code>, <code class="docutils literal notranslate"><span class="pre">covered_part</span></code>, <code class="docutils literal notranslate"><span class="pre">energy_density</span></code>, <code class="docutils literal notranslate"><span class="pre">average_energy</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intersection_alg</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bisection</span></code></p></td>
+<td><p>How particle paths are intersected with the embedded boundary: ‘raycast’ steps along the path by the distance to the boundary, which needs an implicit function that does not overstate the distance; ‘bisection’ checks the sign of the implicit function every bisect_step along the path. One of <code class="docutils literal notranslate"><span class="pre">raycast</span></code>, <code class="docutils literal notranslate"><span class="pre">bisection</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bisect_step</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Length of the intervals in which the bisection test checks the particle path, relative to the smallest grid spacing. Must be smaller than the thinnest body. Only used with intersection_alg ‘bisection’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">normal_max</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code></p></td>
+<td><p>Truncation of the normally distributed random numbers in the diffusion step: draws are clipped to [-normal_max, normal_max]. Also bounds the hop length used to limit the time step. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">diffusion_grad_drift</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Add grad(D) to the drift velocity so that the particles reproduce the Fickian flux D grad(n) when D varies in space, as CdrSolver does.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">checkpointing</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">particles</span></code></p></td>
+<td><p>What checkpoint files store: ‘particles’ (every particle; exact restart) or ‘numbers’ (only the particle density per cell; smaller files, and ppc_restart particles per cell are drawn on restart). Must be the same in the run that writes and the run that reads the checkpoint. One of <code class="docutils literal notranslate"><span class="pre">particles</span></code>, <code class="docutils literal notranslate"><span class="pre">numbers</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ppc_restart</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>Only for checkpointing ‘numbers’: computational particles drawn per cell when restarting. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">irr_ngp_interp</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Interpolate mesh fields to particles in cut cells with the nearest grid point instead of the deposition stencil, so that no value from a covered neighbor is used. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mobility_interp</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">direct</span></code></p></td>
+<td><p>How particle mobilities are interpolated: ‘direct’ interpolates mu; ‘velocity’ interpolates mu E and divides by E at the particle, which keeps the drift velocity smooth where mu varies strongly. One of <code class="docutils literal notranslate"><span class="pre">direct</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deposition</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cic</span></code></p></td>
+<td><p>Particle-mesh kernel for deposition and interpolation: ‘ngp’ (nearest grid point), ‘cic’ (cloud-in-cell) or ‘tsc’ (triangle-shaped cloud, wider stencil). ‘ngp’ cannot be combined with deposition_irreg ‘mirror’. One of <code class="docutils literal notranslate"><span class="pre">ngp</span></code>, <code class="docutils literal notranslate"><span class="pre">cic</span></code>, <code class="docutils literal notranslate"><span class="pre">tsc</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deposition_irreg</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mirror</span></code></p></td>
+<td><p>Deposition in cut cells: ‘native’ (as on the regular grid; a cut cell holds kappa n), ‘ngp’ (the whole cloud in the particle’s own cut cell), ‘mirror’ (even extension about the EB; a cut cell holds n), or ‘redistribute’ or ‘redistribute_blended’ (the cut-cell excess is moved to neighboring cells). One of <code class="docutils literal notranslate"><span class="pre">native</span></code>, <code class="docutils literal notranslate"><span class="pre">ngp</span></code>, <code class="docutils literal notranslate"><span class="pre">mirror</span></code>, <code class="docutils literal notranslate"><span class="pre">redistribute</span></code>, <code class="docutils literal notranslate"><span class="pre">redistribute_blended</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deposition_cf</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transition</span></code></p></td>
+<td><p>Deposition of particles near refinement boundaries: ‘interp’ (deposit on the coarser level and interpolate), ‘halo’ (coarser particles near the boundary also deposit into the finer level), ‘halo_ngp’ (as halo, with NGP for those particles) or ‘transition’. halo and transition do not work with periodic domains. One of <code class="docutils literal notranslate"><span class="pre">interp</span></code>, <code class="docutils literal notranslate"><span class="pre">halo</span></code>, <code class="docutils literal notranslate"><span class="pre">halo_ngp</span></code>, <code class="docutils literal notranslate"><span class="pre">transition</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="eddingtonsp1">
+<span id="chap-referenceeddingtonsp1"></span><h2><code class="docutils literal notranslate"><span class="pre">EddingtonSP1</span></code><a class="headerlink" href="#eddingtonsp1" title="Link to this heading">#</a></h2>
+<p>The radiative transfer solver of each species.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Verbosity of the solver. Above 5, every solver function prints its name when called. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stationary</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Solve the stationary equation, in which photons are absorbed in the step they are emitted. With false the transient equation is advanced with the time step, which matters only when the photon transit time is comparable to the time step.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reflectivity</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>Reflectivity of the boundaries with a Larsen condition, from 0 (absorbing) to below 1. Not used by Dirichlet and Neumann conditions. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kappa_scale</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Multiply the source by the volume fraction in cut cells before solving, as the cut-cell operator requires. Turn it off only if the source passed to the solver is already multiplied by the volume fraction. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;phi&quot;,</span> <span class="pre">&quot;src&quot;]</span></code></p></td>
+<td><p>Variables written to plot files: ‘phi’ (isotropic photon density) and ‘src’ (source term). Each element one of <code class="docutils literal notranslate"><span class="pre">phi</span></code>, <code class="docutils literal notranslate"><span class="pre">src</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_regrid_slopes</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Interpolate the photon density to newly refined cells with limited (minmod) slopes instead of piecewise constant values. In stationary mode this only changes the starting guess of the next solve. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ebbc</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;larsen&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the embedded boundary: [‘larsen’, g] (absorbing, with surface source g, normally 0), [‘dirichlet’, value] or [‘neumann’, value].</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.x.lo</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;larsen&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the lo side in x: [‘larsen’, g] (absorbing, with surface source g), [‘dirichlet’, value], [‘neumann’, value], or [‘larsen_custom’], [‘dirichlet_custom’] or [‘neumann_custom’] for a function set in code. Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.x.hi</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;larsen&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the hi side in x: [‘larsen’, g] (absorbing, with surface source g), [‘dirichlet’, value], [‘neumann’, value], or [‘larsen_custom’], [‘dirichlet_custom’] or [‘neumann_custom’] for a function set in code. Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.y.lo</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;larsen&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the lo side in y: [‘larsen’, g] (absorbing, with surface source g), [‘dirichlet’, value], [‘neumann’, value], or [‘larsen_custom’], [‘dirichlet_custom’] or [‘neumann_custom’] for a function set in code. Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.y.hi</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;larsen&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the hi side in y: [‘larsen’, g] (absorbing, with surface source g), [‘dirichlet’, value], [‘neumann’, value], or [‘larsen_custom’], [‘dirichlet_custom’] or [‘neumann_custom’] for a function set in code. Not used on the axis in RZ.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solver</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;gmg&quot;,</span> <span class="pre">&quot;gmres&quot;]</span></code></p></td>
+<td><p>Linear solvers tried in order until one converges: ‘gmg’ is stand-alone geometric multigrid, and ‘bicgstab’ and ‘gmres’ are Krylov solvers preconditioned by multigrid cycles. [‘gmg’, ‘gmres’] tries multigrid first and falls back to GMRES. Each element one of <code class="docutils literal notranslate"><span class="pre">gmg</span></code>, <code class="docutils literal notranslate"><span class="pre">gmres</span></code>, <code class="docutils literal notranslate"><span class="pre">bicgstab</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_eps</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-10</span></code></p></td>
+<td><p>The Krylov solvers stop when the residual is this fraction of the residual of a zero solution, roughly the norm of the right-hand side. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>Largest number of Krylov iterations in one solve before the next solver in the chain is tried. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_restart</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+<td><p>Number of GMRES iterations between restarts. Not used by BiCGStab. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_vcycles</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Number of multigrid cycles in each application of the Krylov preconditioner. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_retry_interval</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>When the chain starts with ‘gmg’ and multigrid fails, skip it and try it again only every this many solves. 1 tries multigrid on every solve. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">krylov_reprobe_iters</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>When the chain starts with ‘gmg’ and multigrid is being skipped, try it again on the next solve if the Krylov solver converged in at most this many iterations. 0 turns this off. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>How much the radiative transfer solver writes to pout. Above 0 writes the multigrid residuals and a line per Krylov solve, 4 or more the Krylov residual histories. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_pre_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Number of smoother sweeps on each level before coarsening. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_post_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Number of smoother sweeps on each level after the coarse-level correction. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bott_smooth</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Number of smoother sweeps on the coarsest multigrid level before the bottom solver is called. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_min_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>Smallest number of multigrid iterations in a solve, also when the tolerance is met earlier. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_max_iter</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>Largest number of multigrid iterations before the solve counts as failed and the next solver in the chain is tried. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_tol</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-06</span></code></p></td>
+<td><p>Multigrid stops when the residual is this fraction of the residual of a zero solution. Only used when solver contains ‘gmg’; the Krylov tolerance is krylov_eps. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_exit_hang</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
+<td><p>Multigrid counts as stalled, and the next solver in the chain is tried, when an iteration reduces the residual by less than this fraction. Only used when solver contains ‘gmg’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. At most <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_min_cells</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>Multigrid coarsens the coarsest grid level until its shortest side has fewer than twice this many cells. Smaller values give more multigrid levels and a cheaper bottom solve. At least <code class="docutils literal notranslate"><span class="pre">2.0</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bottom_solver</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;bicgstab&quot;]</span></code></p></td>
+<td><p>Solver on the coarsest multigrid level: [‘simple’, N] runs N smoother sweeps, and [‘bicgstab’] or [‘gmres’] run a Krylov solver. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_cycle</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vcycle</span></code></p></td>
+<td><p>Multigrid cycle: ‘vcycle’, or ‘wcycle’, which does more work on coarse levels. One of <code class="docutils literal notranslate"><span class="pre">vcycle</span></code>, <code class="docutils literal notranslate"><span class="pre">wcycle</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bc_order</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Order of the least-squares fit for the gradient on the embedded boundary, used by the Larsen and Dirichlet conditions. Lower orders are used where the fit would reach too far. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_bc_weight</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Distance weighting of that fit: points are weighted by distance to the power -weight, and 0 weights them all equally. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_smoother</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;red_black&quot;]</span></code></p></td>
+<td><p>Multigrid smoother: [‘jacobi’], [‘red_black’] or [‘multi_color’] Gauss-Seidel, [‘chebyshev’, order, eigenvalue ratio], or [‘ras’, inner sweeps] (restricted additive Schwarz). Can be changed while running; takes effect at the next regrid.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmg_coarse_fine_fluxes</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reflux</span></code></p></td>
+<td><p>How the coarse-side fluxes on refinement boundaries are found: ‘reflux’ corrects the coarse flux afterwards, and ‘coarsen’ averages the fine fluxes. The two give the same result. One of <code class="docutils literal notranslate"><span class="pre">reflux</span></code>, <code class="docutils literal notranslate"><span class="pre">coarsen</span></code>. Can be changed while running; takes effect at the next regrid. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bc.z.lo</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p>3D: <code class="docutils literal notranslate"><span class="pre">[&quot;larsen&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the lo side in z: [‘larsen’, g] (absorbing, with surface source g), [‘dirichlet’, value], [‘neumann’, value], or [‘larsen_custom’], [‘dirichlet_custom’] or [‘neumann_custom’] for a function set in code. Not used on the axis in RZ. Not in 2D, RZ.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc.z.hi</span></code></p></td>
+<td><p>list of number or string or booleans</p></td>
+<td><p>3D: <code class="docutils literal notranslate"><span class="pre">[&quot;larsen&quot;,</span> <span class="pre">0.0]</span></code></p></td>
+<td><p>Condition on the hi side in z: [‘larsen’, g] (absorbing, with surface source g), [‘dirichlet’, value], [‘neumann’, value], or [‘larsen_custom’], [‘dirichlet_custom’] or [‘neumann_custom’] for a function set in code. Not used on the axis in RZ. Not in 2D, RZ.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="mcphoto">
+<span id="chap-referencemcphoto"></span><h2><code class="docutils literal notranslate"><span class="pre">McPhoto</span></code><a class="headerlink" href="#mcphoto" title="Link to this heading">#</a></h2>
+<p>The radiative transfer solver of each species.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Verbosity of the solver. Above 5, every solver function prints its name when called. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">instantaneous</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Absorb every photon in the step it is emitted, ignoring the travel time. With false, photons move a distance c dt per step and are kept until absorbed. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_photons_per_cell</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>Largest number of computational photons generated in a cell per step; above this the photons carry weights. 0 or less generates one computational photon per physical photon. Only used when the solver generates photons from a source term, which ItoKMC does not. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_sampling_packets</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Generate the photons of a step in this many packets, one after another, to reduce memory when many photons are generated per cell. Instantaneous mode only; not used in ItoKMC. At least <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deposition_irreg</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">native</span></code></p></td>
+<td><p>Deposition of photons absorbed in cut cells: ‘native’ (as on the regular grid), ‘ngp’ (the whole cloud in the photon’s own cell), or ‘redistribute’ or ‘redistribute_blended’ (the excess mass is moved to neighboring cells, the latter with the blended divergence). One of <code class="docutils literal notranslate"><span class="pre">native</span></code>, <code class="docutils literal notranslate"><span class="pre">ngp</span></code>, <code class="docutils literal notranslate"><span class="pre">redistribute</span></code>, <code class="docutils literal notranslate"><span class="pre">redistribute_blended</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transparent_eb</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Let photons pass through the embedded boundary without being absorbed. Instantaneous mode only. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;phi&quot;,</span> <span class="pre">&quot;src&quot;,</span> <span class="pre">&quot;phot&quot;]</span></code></p></td>
+<td><p>Variables written to plot files: ‘phi’ (absorbed photon density), ‘src’ (source term), ‘phot’ (photons in flight), ‘bulk_phot’ (photons absorbed in the gas), ‘eb_phot’ and ‘dom_phot’ (photons absorbed on the embedded and domain boundaries) and ‘src_phot’ (source photons). Each element one of <code class="docutils literal notranslate"><span class="pre">phi</span></code>, <code class="docutils literal notranslate"><span class="pre">src</span></code>, <code class="docutils literal notranslate"><span class="pre">phot</span></code>, <code class="docutils literal notranslate"><span class="pre">eb_phot</span></code>, <code class="docutils literal notranslate"><span class="pre">dom_phot</span></code>, <code class="docutils literal notranslate"><span class="pre">bulk_phot</span></code>, <code class="docutils literal notranslate"><span class="pre">src_phot</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intersection_alg</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raycast</span></code></p></td>
+<td><p>How photon paths are intersected with the embedded boundary: ‘raycast’ steps along the path by the distance to the boundary, which needs an implicit function that does not overstate the distance; ‘bisection’ checks the sign of the implicit function every bisect_step along the path. Use bisection with geometries such as Perlin noise, which overstate the distance. One of <code class="docutils literal notranslate"><span class="pre">raycast</span></code>, <code class="docutils literal notranslate"><span class="pre">bisection</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bisect_step</span></code></p></td>
+<td><p>number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Length of the intervals in which the bisection test checks the photon path, relative to the smallest grid spacing. Must be smaller than the thinnest body. Only used with intersection_alg ‘bisection’. At least <code class="docutils literal notranslate"><span class="pre">0.0</span></code>. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_generation</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deterministic</span></code></p></td>
+<td><p>How the number of physical photons in a cell is obtained from the source: ‘deterministic’ rounds the expected number, and ‘stochastic’ draws it from a Poisson distribution. Use deterministic if the source already holds sampled photon numbers. Not used in ItoKMC. One of <code class="docutils literal notranslate"><span class="pre">deterministic</span></code>, <code class="docutils literal notranslate"><span class="pre">stochastic</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">source_type</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
+<td><p>What the source term holds: ‘number’ (photons per cell), ‘volume’ (photons per m^3), ‘volume_rate’ (photons per m^3 per s) or ‘rate’ (photons per s). With CdrPlasmaJSON use number if its discrete_photons is true and volume_rate otherwise. Not used in ItoKMC. One of <code class="docutils literal notranslate"><span class="pre">number</span></code>, <code class="docutils literal notranslate"><span class="pre">volume</span></code>, <code class="docutils literal notranslate"><span class="pre">volume_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">rate</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deposition</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cic</span></code></p></td>
+<td><p>Deposition kernel for absorbed photons: ‘cic’ (cloud-in-cell) or ‘ngp’ (nearest grid point). One of <code class="docutils literal notranslate"><span class="pre">cic</span></code>, <code class="docutils literal notranslate"><span class="pre">ngp</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deposition_cf</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transition</span></code></p></td>
+<td><p>Deposition of photons near refinement boundaries: ‘interp’ (fine mass interpolated from the coarser level), ‘halo’ (coarse-side photons deposited on the finer level with the coarse width), ‘halo_ngp’ (coarse-side photons deposited with NGP) or ‘transition’. halo and transition do not work with periodic domains. One of <code class="docutils literal notranslate"><span class="pre">interp</span></code>, <code class="docutils literal notranslate"><span class="pre">halo</span></code>, <code class="docutils literal notranslate"><span class="pre">halo_ngp</span></code>, <code class="docutils literal notranslate"><span class="pre">transition</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dirty_sampling</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Cheap photon sampling that ignores boundary intersections and treats transport as instantaneous. For testing only. Not used in ItoKMC. Can be changed while running. Advanced.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="surfaceodesolver">
+<span id="chap-referencesurfaceodesolver"></span><h2><code class="docutils literal notranslate"><span class="pre">SurfaceODESolver</span></code><a class="headerlink" href="#surfaceodesolver" title="Link to this heading">#</a></h2>
+<p>The solver of an ODE on the EB surface.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Verbosity of the solver. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">regrid</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conservative</span></code></p></td>
+<td><p>Regrid method. One of <code class="docutils literal notranslate"><span class="pre">conservative</span></code>, <code class="docutils literal notranslate"><span class="pre">arithmetic</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;phi&quot;]</span></code></p></td>
+<td><p>Variables written to plot files: phi (the solution) and rhs (its time derivative). Each element one of <code class="docutils literal notranslate"><span class="pre">phi</span></code>, <code class="docutils literal notranslate"><span class="pre">rhs</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="meshodesolver">
+<span id="chap-referencemeshodesolver"></span><h2><code class="docutils literal notranslate"><span class="pre">MeshODESolver</span></code><a class="headerlink" href="#meshodesolver" title="Link to this heading">#</a></h2>
+<p>The solver of ODEs in each cell.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Amount of diagnostic output from the solver; above 5 every call is traced. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plt_vars</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;phi&quot;,</span> <span class="pre">&quot;rhs&quot;]</span></code></p></td>
+<td><p>Variables written to plot files: phi (the solution) and rhs (its time derivative). Each element one of <code class="docutils literal notranslate"><span class="pre">phi</span></code>, <code class="docutils literal notranslate"><span class="pre">rhs</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_regrid_slopes</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Interpolate the solution with limited slopes, rather than piecewise constant, onto newly refined cells. Both conserve the cell average. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="tracerparticlesolver">
+<span id="chap-referencetracerparticlesolver"></span><h2><code class="docutils literal notranslate"><span class="pre">TracerParticleSolver</span></code><a class="headerlink" href="#tracerparticlesolver" title="Link to this heading">#</a></h2>
+<p>The tracer particle solver.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">verbosity</span></code></p></td>
+<td><p>integer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Verbosity of the solver. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deposition</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cic</span></code></p></td>
+<td><p>Deposition. One of <code class="docutils literal notranslate"><span class="pre">ngp</span></code>, <code class="docutils literal notranslate"><span class="pre">cic</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">interpolation</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cic</span></code></p></td>
+<td><p>Interpolation. One of <code class="docutils literal notranslate"><span class="pre">ngp</span></code>, <code class="docutils literal notranslate"><span class="pre">cic</span></code>. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deposition_cf</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transition</span></code></p></td>
+<td><p>Deposition on refinement boundaries: interp, halo, halo_ngp, transition. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_weight</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Plot the particle weight. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plot_velocity</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Plot the particle velocity. Can be changed while running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volume_scale</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Depositions give density times volume. Can be changed while running.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td></td>
+<td></td>
+<td><p>The class of the block.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="CellTaggers.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Cell taggers</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="Operators.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Functions and constants of expressions</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

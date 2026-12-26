@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DischargeInception - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Electrostatics" href="Electrostatics.html" /><link rel="prev" title="CdrPlasma" href="CdrPlasma.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="DischargeInception"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="Examples.html">Examples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#mechanicalshaft">MechanicalShaft</a></li>
+<li><a class="reference internal" href="#partialdischarge">PartialDischarge</a></li>
+<li><a class="reference internal" href="#vessel">Vessel</a></li>
+<li><a class="reference internal" href="#wirewire">WireWire</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="Examples.html"><span itemprop="name">Examples</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">DischargeInception</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="dischargeinception">
+<span id="chap-examplesdischargeinception"></span><h1>DischargeInception<a class="headerlink" href="#dischargeinception" title="Link to this heading">#</a></h1>
+<p>The examples in <code class="file docutils literal notranslate"><span class="pre">Exec/Examples/DischargeInception</span></code> compute discharge inception voltages and probabilities with
+the <code class="docutils literal notranslate"><span class="pre">DischargeInceptionStepper</span></code>, described in <a class="reference internal" href="../Applications/DischargeInceptionModel.html#chap-dischargeinceptionmodel"><span class="std std-ref">Discharge inception model</span></a>.
+The stepper uses <code class="docutils literal notranslate"><span class="pre">FieldSolverGMG</span></code> for the field and <code class="docutils literal notranslate"><span class="pre">CdrCTU</span></code> for ion transport, and the <code class="docutils literal notranslate"><span class="pre">DischargeInceptionTagger</span></code>
+refines the mesh where <span class="math notranslate nohighlight">\(\alpha \Delta x\)</span> exceeds <code class="docutils literal notranslate"><span class="pre">refine_alpha</span></code>, for voltages up to <code class="docutils literal notranslate"><span class="pre">max_voltage</span></code>.</p>
+<p>The gas data is given in <code class="docutils literal notranslate"><span class="pre">stepper.physics</span></code> as functions, with no C++ code: the Townsend coefficients <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and
+<code class="docutils literal notranslate"><span class="pre">eta</span></code> are tables of the field read from a BOLSIG+ file, and further coefficients are expressions.
+Constants that the expressions use are set in the top-level <code class="docutils literal notranslate"><span class="pre">parameters</span></code> block:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"pressure"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="nt">"gamma_ions"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.001</span><span class="p">,</span><span class="w"> </span><span class="nt">"N"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pressure * atm / (kB * temperature)"</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DischargeInceptionStepper"</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">    </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stationary"</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">    </span><span class="nt">"K_inception"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">    </span><span class="nt">"output_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report.txt"</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">    </span><span class="nt">"physics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="9"><span class="w">      </span><span class="nt">"alpha"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="10"><span class="w">        </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"table"</span><span class="p">,</span>
+</span><span data-line="11"><span class="w">        </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bolsig_air.dat"</span><span class="p">,</span>
+</span><span data-line="12"><span class="w">        </span><span class="nt">"header"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E/N (Td)\tTownsend ioniz. coef. alpha/N (m2)"</span><span class="p">,</span>
+</span><span data-line="13"><span class="w">        </span><span class="nt">"of"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span>
+</span><span data-line="14"><span class="w">        </span><span class="nt">"scale"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"N * 1E-21"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">]</span>
+</span><span data-line="15"><span class="w">      </span><span class="p">},</span>
+</span><span data-line="16"><span class="w">      </span><span class="nt">"secondary_emission"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"expression"</span><span class="p">,</span><span class="w"> </span><span class="nt">"expr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gamma_ions"</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="17"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="18"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="19"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>In stationary mode (<code class="docutils literal notranslate"><span class="pre">&quot;mode&quot;:</span> <span class="pre">&quot;stationary&quot;</span></code>) the stepper computes the inception voltage for a range of voltages and
+takes no time steps (<code class="docutils literal notranslate"><span class="pre">&quot;driver&quot;:</span> <span class="pre">{&quot;max_steps&quot;:</span> <span class="pre">0}</span></code>); the inception voltages are written to <code class="file docutils literal notranslate"><span class="pre">report.txt</span></code> and the
+fields to the plot files.
+In transient mode (<code class="docutils literal notranslate"><span class="pre">&quot;mode&quot;:</span> <span class="pre">&quot;transient&quot;</span></code>) it follows a voltage curve in time.</p>
+<section id="mechanicalshaft">
+<h2>MechanicalShaft<a class="headerlink" href="#mechanicalshaft" title="Link to this heading">#</a></h2>
+<p><code class="file docutils literal notranslate"><span class="pre">Exec/Examples/DischargeInception/MechanicalShaft</span></code> solves a discharge inception problem for a complex geometry
+consisting of an electrode and an insulator: a grooved dielectric shaft through a live hollow electrode
+(<code class="file docutils literal notranslate"><span class="pre">shaft.ebg</span></code>).
+It uses data for atmospheric-pressure air from <code class="file docutils literal notranslate"><span class="pre">transport_data.txt</span></code>, and adds field emission from the electrode
+as an expression of the field with the work function <code class="docutils literal notranslate"><span class="pre">phi</span></code> and field enhancement factor <code class="docutils literal notranslate"><span class="pre">beta</span></code> from
+<code class="docutils literal notranslate"><span class="pre">parameters</span></code>.</p>
+<ul>
+<li><p>Case files: <code class="file docutils literal notranslate"><span class="pre">example2d.json</span></code> (2D), <code class="file docutils literal notranslate"><span class="pre">example3d.json</span></code> (3D). Both run in stationary mode. The 3D case needs
+a lot of computational resources, and must be scaled down to run on a laptop or workstation.</p></li>
+<li><p>Run with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span>example2d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span></pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="partialdischarge">
+<h2>PartialDischarge<a class="headerlink" href="#partialdischarge" title="Link to this heading">#</a></h2>
+<p><code class="file docutils literal notranslate"><span class="pre">Exec/Examples/DischargeInception/PartialDischarge</span></code> solves a discharge inception problem for a void in a solid
+insulator: a spherical void of radius 100 µm in a dielectric of permittivity 4 that fills the domain
+(<code class="file docutils literal notranslate"><span class="pre">void.ebg</span></code>).
+The gas data is read from <code class="file docutils literal notranslate"><span class="pre">bolsig_air.dat</span></code>.
+The void wall carries a surface charge, given as an expression of position:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"sigma0"</span><span class="p">:</span><span class="w"> </span><span class="mf">-1e-07</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="4"><span class="w">    </span><span class="nt">"physics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="5"><span class="w">      </span><span class="nt">"sigma"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"expression"</span><span class="p">,</span><span class="w"> </span><span class="nt">"expr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sigma0 * pow(sin(atan2(pos.y, sqrt(pos.x * pos.x + pos.z * pos.z))), 3)"</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="6"><span class="w">    </span><span class="p">}</span>
+</span><span data-line="7"><span class="w">  </span><span class="p">}</span>
+</span><span data-line="8"><span class="p">}</span>
+</span></pre></div>
+</div>
+<ul>
+<li><p>Case files: <code class="file docutils literal notranslate"><span class="pre">example2d.json</span></code> (2D), <code class="file docutils literal notranslate"><span class="pre">example3d.json</span></code> (3D), both in stationary mode.</p></li>
+<li><p>Other files: <code class="file docutils literal notranslate"><span class="pre">template.ebg</span></code> and <code class="file docutils literal notranslate"><span class="pre">template2d.ebg</span></code> are geometries of three dielectric spheres (3D) and
+circles (2D) that the cases do not use.</p></li>
+<li><p>Run with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span>example2d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span></pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="vessel">
+<h2>Vessel<a class="headerlink" href="#vessel" title="Link to this heading">#</a></h2>
+<p><code class="file docutils literal notranslate"><span class="pre">Exec/Examples/DischargeInception/Vessel</span></code> solves a discharge inception problem for a high-voltage vessel
+geometry: a rod electrode above a mushroom-shaped electrode (<code class="file docutils literal notranslate"><span class="pre">vessel2d.ebg</span></code>, <code class="file docutils literal notranslate"><span class="pre">vessel3d.ebg</span></code>).
+It uses data for atmospheric-pressure air from <code class="file docutils literal notranslate"><span class="pre">transport_data.txt</span></code>.</p>
+<ul>
+<li><p>Case files: <code class="file docutils literal notranslate"><span class="pre">example2d.json</span></code> (2D, stationary mode) and <code class="file docutils literal notranslate"><span class="pre">example3d.json</span></code> (3D, transient mode).</p></li>
+<li><p>Run with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span>example2d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span><span data-line="2">discharge<span class="w"> </span>run<span class="w"> </span>example3d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span></pre></div>
+</div>
+</li>
+</ul>
+<p>The 2D case computes the inception voltage for a starting electron that evolves into a critical avalanche, at positive
+and negative polarity:</p>
+<a class="reference internal image-reference" href="../_images/InceptionVoltagePlus.png"><img alt="../_images/InceptionVoltagePlus.png" src="../_images/InceptionVoltagePlus.png" style="width: 48%;" />
+</a>
+<a class="reference internal image-reference" href="../_images/InceptionVoltageMinu.png"><img alt="../_images/InceptionVoltageMinu.png" src="../_images/InceptionVoltageMinu.png" style="width: 48%;" />
+</a>
+<p>The 3D case runs in transient mode for a lightning impulse, given as an expression of time with its constants in
+<code class="docutils literal notranslate"><span class="pre">parameters</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"peak"</span><span class="p">:</span><span class="w"> </span><span class="mf">50000.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-09</span><span class="p">,</span><span class="w"> </span><span class="nt">"tail_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">5e-05</span><span class="p">,</span><span class="w"> </span><span class="nt">"front_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2e-06</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"voltage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"expression"</span><span class="p">,</span><span class="w"> </span><span class="nt">"expr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"peak * (exp(-(t + start) / tail_time) - exp(-(t + start) / front_time))"</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="4"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>The case also defines the ion mobility, diffusion and density, and the detachment rate from negative ions, for
+computing the discharge inception probability, and advects the negative ions during the impulse.
+The figures below show the reconstructed K-value at one time step, and the instantaneous voltage with the
+corresponding inception probability, which in this case is due to electron detachment from negative ions.</p>
+<a class="reference internal image-reference" href="../_images/InceptionProbability.png"><img alt="../_images/InceptionProbability.png" src="../_images/InceptionProbability.png" style="width: 48%;" />
+</a>
+<a class="reference internal image-reference" href="../_images/InceptionRegion3D.png"><img alt="../_images/InceptionRegion3D.png" src="../_images/InceptionRegion3D.png" style="width: 48%;" />
+</a>
+</section>
+<section id="wirewire">
+<h2>WireWire<a class="headerlink" href="#wirewire" title="Link to this heading">#</a></h2>
+<p><code class="file docutils literal notranslate"><span class="pre">Exec/Examples/DischargeInception/WireWire</span></code> solves a discharge inception problem for two contacting insulated
+wires (<code class="file docutils literal notranslate"><span class="pre">wirewire.ebg</span></code>), with voltage fractions 0.5 and -0.5 so that the wires are at opposite potentials.
+The gas data is read from <code class="file docutils literal notranslate"><span class="pre">bolsig_air.dat</span></code>.</p>
+<ul>
+<li><p>Case files: <code class="file docutils literal notranslate"><span class="pre">example2d.json</span></code> (2D), <code class="file docutils literal notranslate"><span class="pre">example3d.json</span></code> (3D), both in stationary mode.</p></li>
+<li><p>Run with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>run<span class="w"> </span>example2d.json<span class="w"> </span>-np<span class="w"> </span><span class="m">8</span>
+</span></pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="CdrPlasma.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">CdrPlasma</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="Electrostatics.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Electrostatics</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

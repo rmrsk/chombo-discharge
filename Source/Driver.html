@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Driver - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="AmrMesh" href="AmrMesh.html" /><link rel="prev" title="Mesh data" href="MeshData.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Driver"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshData.html">Mesh data</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#how-a-driver-is-built">How a Driver is built</a></li>
+<li><a class="reference internal" href="#setup">Setup</a></li>
+<li><a class="reference internal" href="#the-time-loop">The time loop</a></li>
+<li><a class="reference internal" href="#regridding">Regridding</a></li>
+<li><a class="reference internal" href="#options">Options</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Driver</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="driver">
+<span id="chap-driver"></span><h1>Driver<a class="headerlink" href="#driver" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">Driver</span></code> runs a simulation.
+It owns the time loop and decides when to regrid and when to write plot, checkpoint and diagnostics output, while the physics is left to the <a class="reference internal" href="TimeStepper.html#chap-timestepper"><span class="std std-ref">TimeStepper</span></a>.
+Its responsibilities are</p>
+<ol class="arabic simple">
+<li><p>setting up a fresh run or restarting one from a checkpoint file,</p></li>
+<li><p>advancing the <a class="reference internal" href="TimeStepper.html#chap-timestepper"><span class="std std-ref">TimeStepper</span></a> until the stop time or the maximum number of steps is reached,</p></li>
+<li><p>coordinating regrids between the <a class="reference internal" href="CellTagger.html#chap-celltagger"><span class="std std-ref">CellTagger</span></a>, <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a> and the <a class="reference internal" href="TimeStepper.html#chap-timestepper"><span class="std std-ref">TimeStepper</span></a>, and</p></li>
+<li><p>writing the plot, checkpoint and diagnostics files.</p></li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Here is the <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classDriver.html">Driver C++ API</a>, declared in <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/CD__Driver_8H.html">CD_Driver.H</a>.</p>
+</div>
+<section id="how-a-driver-is-built">
+<h2>How a Driver is built<a class="headerlink" href="#how-a-driver-is-built" title="Link to this heading">#</a></h2>
+<p>Users do not construct a <code class="docutils literal notranslate"><span class="pre">Driver</span></code>; the executable builds one from the case file.
+The entry point, <code class="docutils literal notranslate"><span class="pre">runCase</span></code> in <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/CD__RunCase_8cpp.html">CD_RunCase.cpp</a>, does the following:</p>
+<ol class="arabic simple">
+<li><p>It creates a <a class="reference internal" href="ComputationalGeometry.html#chap-computationalgeometry"><span class="std std-ref">ComputationalGeometry</span></a> and an <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a>, which read the <code class="docutils literal notranslate"><span class="pre">geometry</span></code> and <code class="docutils literal notranslate"><span class="pre">mesh</span></code> blocks of the case.</p></li>
+<li><p>It wraps the case, the mesh and the geometry in a <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classBuildContext.html">BuildContext</a>.</p></li>
+<li><p>It builds the time stepper named by <code class="docutils literal notranslate"><span class="pre">stepper.type</span></code> from the <code class="docutils literal notranslate"><span class="pre">TimeStepper</span></code> registry, passing it the context.</p></li>
+<li><p>If the case has a <code class="docutils literal notranslate"><span class="pre">stepper.tagger</span></code> block, it builds the cell tagger named by <code class="docutils literal notranslate"><span class="pre">stepper.tagger.type</span></code> from the <code class="docutils literal notranslate"><span class="pre">CellTagger</span></code> registry.
+The tagger’s factory reaches the time stepper through the context.</p></li>
+<li><p>It constructs the <code class="docutils literal notranslate"><span class="pre">Driver</span></code> from the geometry, the time stepper, the mesh and the tagger (null without a <code class="docutils literal notranslate"><span class="pre">stepper.tagger</span></code> block), and calls <code class="docutils literal notranslate"><span class="pre">setupAndRun()</span></code>.</p></li>
+</ol>
+<p>Without a tagger the grids follow only the geometric refinement.
+The constructor reads the <code class="docutils literal notranslate"><span class="pre">driver</span></code> block and registers the realm <code class="docutils literal notranslate"><span class="pre">&quot;Primal&quot;</span></code>, which therefore always exists (see <a class="reference internal" href="Realm.html#chap-realm"><span class="std std-ref">Realm</span></a>).
+See <a class="reference internal" href="DesignOverview.html#chap-designoverview"><span class="std std-ref">Design overview</span></a> for how these components fit together.</p>
+</section>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">setupAndRun()</span></code> first creates the output directories and starts a run segment (see <a class="reference internal" href="../Cases/Restarting.html#chap-runsegments"><span class="std std-ref">Run segments and the run log</span></a>).
+What happens next depends on the case.</p>
+<p><strong>Fresh run</strong></p>
+<ol class="arabic simple">
+<li><p>The cut-cell geometry is generated with the method chosen by <code class="docutils literal notranslate"><span class="pre">driver.geometry_generation</span></code> (see <a class="reference internal" href="SpatialDiscretization.html#chap-geometrygeneration"><span class="std std-ref">Geometry generation</span></a>).
+With the polyhedral generator, a run that writes checkpoints also writes the geometry graph to a file, so that a restart continues on exactly the same geometry.</p></li>
+<li><p>The time stepper registers its realms, and the geometric tags are collected (see <a class="reference internal" href="SpatialDiscretization.html#chap-refinementphilosophy"><span class="std std-ref">Cell refinement philosophy</span></a>).</p></li>
+<li><p><a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a> makes the initial grids from the geometric tags alone.
+Without any tags the grid is the coarsest level.</p></li>
+<li><p>The time stepper sets up its solvers, registers its operators, allocates its data and fills it with initial data.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">driver.do_init_load_balance</span></code>, the realms that the time stepper load balances are load balanced, and the initial data is set again.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">driver.initial_regrids</span></code> regrids follow, which use the cell tagger.
+The initial data is regenerated on the new grids after each of them, never interpolated from the old grids.</p></li>
+<li><p>The time stepper’s <code class="docutils literal notranslate"><span class="pre">postInitialize()</span></code> runs, and the first plot file is written.</p></li>
+</ol>
+<p><strong>Restart</strong> (<code class="docutils literal notranslate"><span class="pre">driver.restart</span></code> greater than zero)</p>
+<ol class="arabic simple">
+<li><p>The geometry is generated as for a fresh run.
+With the polyhedral generator it is read from the graph file that the checkpoint names, if it names one (see <a class="reference internal" href="../Cases/Restarting.html#chap-restartingsimulations"><span class="std std-ref">Restarting simulations</span></a>).</p></li>
+<li><p>The grids and the solver data are read from the checkpoint file; a missing file stops the run.</p></li>
+<li><p>The time stepper’s <code class="docutils literal notranslate"><span class="pre">postCheckpointSetup()</span></code> computes what was not checkpointed, e.g. the electric field from the potential.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">driver.initial_regrids</span></code> regrids follow, which interpolate the restored data to the new grids.</p></li>
+</ol>
+<p><strong>Geometry only</strong> (<code class="docutils literal notranslate"><span class="pre">driver.geometry_only</span></code>) builds the geometry and the grids, writes them to a plot file and stops.
+No time stepper is set up.</p>
+<p><strong>Check mode</strong> (the executable run with <code class="docutils literal notranslate"><span class="pre">check</span></code>, see <a class="reference internal" href="../Cases/Running.html#chap-control"><span class="std std-ref">Running cases</span></a>) performs the full setup, verifies that every block of the case was read and that every expression is valid, and stops before the first step.</p>
+</section>
+<section id="the-time-loop">
+<h2>The time loop<a class="headerlink" href="#the-time-loop" title="Link to this heading">#</a></h2>
+<p>In outline, <code class="docutils literal notranslate"><span class="pre">Driver::run</span></code> does the following:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span><span data-line="1">dt = stepper.computeDt()
+</span><span data-line="2">while (time &lt; stop_time and step &lt; max_steps and stepper.keepGoing()):
+</span><span data-line="3">   if (step % regrid_interval == 0 or stepper.needToRegrid()):
+</span><span data-line="4">      regrid()                                 // not before the first step
+</span><span data-line="5">   dt = stepper.computeDt()                    // except on the first step
+</span><span data-line="6">   shorten dt to land on the next multiple of output_dt, and on stop_time
+</span><span data-line="7">   dt    = stepper.advance(dt)                 // may return a different step
+</span><span data-line="8">   time += dt
+</span><span data-line="9">   step += 1
+</span><span data-line="10">   stepper.synchronizeSolverTimes(step, time, dt)
+</span><span data-line="11">
+</span><span data-line="12">   write the plot file        (every plot_interval steps or every output_dt, and at the end)
+</span><span data-line="13">   write the checkpoint file  (every checkpoint_interval steps, and at the end)
+</span><span data-line="14">   write a diagnostics row    (every diagnostics_interval steps or diagnostics_dt)
+</span><span data-line="15">   re-read the case file and apply the options that can change while running
+</span></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">advance</span></code> may take a step other than the one it was given, which adaptive time steppers do.
+If the time step falls below <span class="math notranslate nohighlight">\(10^{-5}\)</span> times the first time step of the segment, the run writes a crash file and stops with an error.</p>
+<p>A time stepper can end the run cleanly by setting <code class="docutils literal notranslate"><span class="pre">m_keepGoing</span> <span class="pre">=</span> <span class="pre">false</span></code> (see <a class="reference internal" href="TimeStepper.html#chap-timestepper"><span class="std std-ref">TimeStepper</span></a>).
+The step in which it is set is then the last step, so the final plot and checkpoint files are written as usual.</p>
+<p>The case file is re-read after every step.
+Options marked in <a class="reference internal" href="../Reference/CaseBlocks.html#chap-referencecase"><span class="std std-ref">Case blocks</span></a> as changeable while running take effect at once, and the geometric refinement options take effect at the next regrid.
+Changes are recorded in the run log.</p>
+</section>
+<section id="regridding">
+<span id="chap-driverregridding"></span><h2>Regridding<a class="headerlink" href="#regridding" title="Link to this heading">#</a></h2>
+<p>A regrid rebuilds every level from the coarsest one, and adds at most one new level at a time:</p>
+<ol class="arabic simple">
+<li><p>If the geometric refinement options changed, the geometric tags are collected again.</p></li>
+<li><p>The <a class="reference internal" href="CellTagger.html#chap-celltagger"><span class="std std-ref">CellTagger</span></a> tags cells for refinement and coarsening.
+If it finds no new tags and the geometric tags did not change, the regrid is skipped.</p></li>
+<li><p>The time stepper, the cell tagger and <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a> cache what they need from the old grids (<code class="docutils literal notranslate"><span class="pre">preRegrid</span></code>).</p></li>
+<li><p><a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a> generates the new grids from the union of the geometric tags and the cell tags.</p></li>
+<li><p>The time stepper assigns the boxes of each realm it load balances to ranks (<code class="docutils literal notranslate"><span class="pre">loadBalanceThisRealm</span></code> and <code class="docutils literal notranslate"><span class="pre">loadBalanceBoxes</span></code>); the other realms keep the assignment that <a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a> made.</p></li>
+<li><p><a class="reference internal" href="AmrMesh.html#chap-amrmesh"><span class="std std-ref">AmrMesh</span></a> rebuilds the operators of every realm.</p></li>
+<li><p>The time stepper transfers its state to the new grids (<code class="docutils literal notranslate"><span class="pre">regrid</span></code>), the cell tagger reallocates its storage, and the time stepper runs <code class="docutils literal notranslate"><span class="pre">postRegrid</span></code>.</p></li>
+</ol>
+</section>
+<section id="options">
+<h2>Options<a class="headerlink" href="#options" title="Link to this heading">#</a></h2>
+<p>The options are set in the <code class="docutils literal notranslate"><span class="pre">driver</span></code> block of the case file, e.g.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"driver"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"max_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"stop_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-8</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">  </span><span class="nt">"plot_interval"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">  </span><span class="nt">"checkpoint_interval"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">  </span><span class="nt">"regrid_interval"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span>
+</span><span data-line="7"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>Every option is listed with its default and description in <a class="reference internal" href="../Reference/CaseBlocks.html#chap-referencecase"><span class="std std-ref">Case blocks</span></a>.
+They fall into a few groups:</p>
+<ul class="simple">
+<li><p><strong>Stopping</strong>: <code class="docutils literal notranslate"><span class="pre">stop_time</span></code> and <code class="docutils literal notranslate"><span class="pre">max_steps</span></code> (the run stops at whichever comes first), and <code class="docutils literal notranslate"><span class="pre">start_time</span></code> for a fresh run.</p></li>
+<li><p><strong>Plot and diagnostics output</strong>: <code class="docutils literal notranslate"><span class="pre">plot_interval</span></code> or <code class="docutils literal notranslate"><span class="pre">output_dt</span></code>, <code class="docutils literal notranslate"><span class="pre">diagnostics_interval</span></code> or <code class="docutils literal notranslate"><span class="pre">diagnostics_dt</span></code>, <code class="docutils literal notranslate"><span class="pre">max_plot_depth</span></code>, <code class="docutils literal notranslate"><span class="pre">num_plot_ghost</span></code>, <code class="docutils literal notranslate"><span class="pre">plt_vars</span></code> (the <code class="docutils literal notranslate"><span class="pre">Driver</span></code>’s own plot variables: tags, MPI rank, level set and loads), <code class="docutils literal notranslate"><span class="pre">output_directory</span></code> and <code class="docutils literal notranslate"><span class="pre">output_names</span></code>.</p></li>
+<li><p><strong>Checkpoints and restarts</strong>: <code class="docutils literal notranslate"><span class="pre">checkpoint_interval</span></code>, <code class="docutils literal notranslate"><span class="pre">restart</span></code> (the step to restart from) and <code class="docutils literal notranslate"><span class="pre">superseded</span></code> (what happens to output of earlier runs that lies after the restart step).</p></li>
+<li><p><strong>Regrids</strong>: <code class="docutils literal notranslate"><span class="pre">regrid_interval</span></code>, <code class="docutils literal notranslate"><span class="pre">initial_regrids</span></code>, <code class="docutils literal notranslate"><span class="pre">do_init_load_balance</span></code> and <code class="docutils literal notranslate"><span class="pre">allow_coarsening</span></code>.</p></li>
+<li><p><strong>Geometric refinement</strong>: <code class="docutils literal notranslate"><span class="pre">refine_electrodes</span></code>, <code class="docutils literal notranslate"><span class="pre">refine_dielectrics</span></code>, <code class="docutils literal notranslate"><span class="pre">refine_angles</span></code> and <code class="docutils literal notranslate"><span class="pre">grow_geo_tags</span></code> (see <a class="reference internal" href="SpatialDiscretization.html#chap-refinementphilosophy"><span class="std std-ref">Cell refinement philosophy</span></a>).</p></li>
+<li><p><strong>Geometry generation</strong>: <code class="docutils literal notranslate"><span class="pre">geometry_generation</span></code> (<code class="docutils literal notranslate"><span class="pre">polyhedral</span></code>, the default, <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> or <code class="docutils literal notranslate"><span class="pre">chombo</span></code>), <code class="docutils literal notranslate"><span class="pre">geometry_scan_level</span></code> and <code class="docutils literal notranslate"><span class="pre">geometry_only</span></code>.</p></li>
+<li><p><strong>Diagnostics of the run itself</strong>: <code class="docutils literal notranslate"><span class="pre">verbosity</span></code>, <code class="docutils literal notranslate"><span class="pre">profile</span></code>, <code class="docutils literal notranslate"><span class="pre">write_memory</span></code>, <code class="docutils literal notranslate"><span class="pre">write_loads</span></code>, <code class="docutils literal notranslate"><span class="pre">write_regrid_files</span></code> and <code class="docutils literal notranslate"><span class="pre">write_restart_files</span></code>.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">output_directory</span></code> holds the plot and checkpoint files, the run log and the <code class="docutils literal notranslate"><span class="pre">pout.*</span></code> files of every run segment (see <a class="reference internal" href="../Cases/Restarting.html#chap-runsegments"><span class="std std-ref">Run segments and the run log</span></a>).
+Particle plot files are written to <code class="file docutils literal notranslate"><span class="pre">particles/</span></code> in the directory in which the executable was run.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="MeshData.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Mesh data</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="AmrMesh.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">AmrMesh</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

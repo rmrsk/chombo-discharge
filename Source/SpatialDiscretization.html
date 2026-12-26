@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Spatial discretization - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Axisymmetric coordinates" href="Axisymmetric.html" /><link rel="prev" title="KineticMonteCarlo" href="../Examples/KineticMonteCarlo.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Spatial discretization"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#cartesian-amr">Cartesian AMR</a></li>
+<li><a class="reference internal" href="#embedded-boundaries">Embedded boundaries</a></li>
+<li><a class="reference internal" href="#geometry-representation">Geometry representation</a><ul>
+<li><a class="reference internal" href="#constructive-solid-geometry-csg">Constructive solid geometry (CSG)</a></li>
+<li><a class="reference internal" href="#ebgeometry">EBGeometry</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#geometry-generation">Geometry generation</a><ul>
+<li><a class="reference internal" href="#chombo-approach"><code class="docutils literal notranslate"><span class="pre">Chombo</span></code> approach</a></li>
+<li><a class="reference internal" href="#chombo-discharge-pruning"><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> pruning</a></li>
+<li><a class="reference internal" href="#polyhedral-moments">Polyhedral moments</a><ul>
+<li><a class="reference internal" href="#grid-spacing-per-direction">Grid spacing per direction</a></li>
+<li><a class="reference internal" href="#one-sheet-to-a-cell">One sheet to a cell</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#mesh-generation">Mesh generation</a><ul>
+<li><a class="reference internal" href="#berger-rigoutsos-algorithm">Berger-Rigoutsos algorithm</a></li>
+<li><a class="reference internal" href="#tiled-mesh-refinement">Tiled mesh refinement</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#cell-refinement-philosophy">Cell refinement philosophy</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Spatial discretization</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="spatial-discretization">
+<span id="chap-spatialdiscretization"></span><h1>Spatial discretization<a class="headerlink" href="#spatial-discretization" title="Link to this heading">#</a></h1>
+<section id="cartesian-amr">
+<h2>Cartesian AMR<a class="headerlink" href="#cartesian-amr" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> uses Cartesian patch-based structured adaptive mesh refinement (AMR) provided by <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../ZZReferences.html#id82" title="P Colella, D T Graves, T J Ligocki, G Miller, D Modiano, P O Schwartz, B Van Straalen, J Pilliod, D Trebotich, M Barad, B Keen, A Nonaka, and C Shen. EBChombo software package for cartesian grid, embedded boundary applications. Technical Report, Lawrence Berkeley National Laboratory, 2004.">Colella <em>et al.</em>, 2004</a>]</span>.
+In patch-based AMR the domain is subdivided into a collection of hierarchically nested grid levels, see <a class="reference internal" href="#fig-patchbasedamr"><span class="std std-numref">Fig. 1</span></a>, where each grid level consists of a set of rectangular grid blocks.
+I.e., a <em>grid level</em> is composed of a union of grid patches sharing the same grid resolution, with the additional requirement that the patches on a grid level are <em>non-overlapping</em>.
+With AMR, such levels can be hierarchically nested; finer grid levels exist on top of coarser ones.
+In patch-based AMR there are only a few fundamental requirements on how such grids are constructed.
+For example, a refined grid level must exist completely within its parent (i.e., coarser) grid.
+In other words, grid levels <span class="math notranslate nohighlight">\(l-1\)</span> and <span class="math notranslate nohighlight">\(l+1\)</span> are spatially separated by a non-zero number of grid cells on level <span class="math notranslate nohighlight">\(l\)</span>.</p>
+<figure class="align-center" id="id6">
+<span id="fig-patchbasedamr"></span><a class="reference internal image-reference" href="../_images/PatchBasedAMR.png"><img alt="../_images/PatchBasedAMR.png" src="../_images/PatchBasedAMR.png" style="width: 60%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 1 </span><span class="caption-text">Cartesian patch-based refinement showing two grid levels.
+The fine-grid level lives on top of the coarse level, and consists of two patches (red and blue colors) with two layers of ghost cells (dashed lines and orange shaded region).</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The resolution on level <span class="math notranslate nohighlight">\(l+1\)</span> is typically finer than the resolution on level <span class="math notranslate nohighlight">\(l\)</span> by an integer (usually power of two).</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> only supports refinement factors of 2 and 4, with a few limitations for factor 4 refinement.</p>
+</div>
+</section>
+<section id="embedded-boundaries">
+<h2>Embedded boundaries<a class="headerlink" href="#embedded-boundaries" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> uses an embedded boundary (EB) formulation for describing complex geometries.
+With EBs, the Cartesian grid is directly intersected by the geometry.
+This is fundamentally different from unstructured grids where one generates a volume mesh that conforms to the surface mesh of the input geometry.
+Since EBs are directly intersected by the geometry, there is no fundamental need for a surface mesh for describing the geometry.
+Moreover, Cartesian EBs have a data layout which remains (almost) fully structured.
+The connectivity of neighboring grid cells is still trivially found by fundamental strides along the data rows/columns, which allows extending the efficiency of patch-based AMR to complex geometries.
+<a class="reference internal" href="#fig-complexpatches"><span class="std std-numref">Fig. 2</span></a> shows an example of patch-based grid refinement for a complex surface.</p>
+<figure class="align-center" id="id7">
+<span id="fig-complexpatches"></span><a class="reference internal image-reference" href="../_images/ComplexPatches.png"><img alt="../_images/ComplexPatches.png" src="../_images/ComplexPatches.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">Patch-based refinement (factor 4 between levels) of a complex surface. Each color shows a patch, which is a rectangular computational unit.</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Since EBs are directly intersected by the geometry, pathological cases can arise where coarsening of a grid cell leads to a coarser cell consisting of multiple volumes.
+One can easily envision this case by intersecting a thin body with a Cartesian grid, as shown in <a class="reference internal" href="#fig-multicells"><span class="std std-numref">Fig. 3</span></a>.
+This figure shows a thin body which is intersected by a Cartesian grid, and this grid is then coarsened.
+At the coarsened level, one of the grid cells has two cell fragments on opposite sides of the body.
+Such multi-valued cells (a.k.a <em>multi-cells</em>) are fundamentally important for EB applications when coarsening is involved.
+Note that there is no fundamental difference between single-cut and multi-cut grid cells.
+This distinction exists primarily due to the fact that if all grid cells were single-cut cells the entire EB data structure would fit in a Cartesian grid block (say, of <span class="math notranslate nohighlight">\(N_x \times N_y \times N_z\)</span> grid cells).
+However, because of multi-cells, EB data structures are not purely Cartesian.
+Data structures need to live on more complex graphs that describe the multi-cells and, furthermore, describe the cell connectivity between cut-cell volumes.
+Without multi-cells it would be impossible to describe most complex geometries, and it is extremely difficult to obtain performant geometric multigrid methods which intrinsically rely on this type of coarsening.</p>
+<figure class="align-center" id="id8">
+<span id="fig-multicells"></span><a class="reference internal image-reference" href="../_images/MultiCells.png"><img alt="../_images/MultiCells.png" src="../_images/MultiCells.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Example of how multi-valued cells occur during grid coarsening.
+Left: Original grid.
+Right: Coarsened grid where one grid cell is multi-valued.</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="geometry-representation">
+<span id="chap-geometryrepresentation"></span><h2>Geometry representation<a class="headerlink" href="#geometry-representation" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> uses (approximations to) signed distance functions (SDFs) for describing geometries.
+Signed distance fields are functions <span class="math notranslate nohighlight">\(f: \mathbb{R}^3\rightarrow \mathbb{R}\)</span> that describe the distance from the object.
+These functions are also <em>implicit functions</em>, i.e., <span class="math notranslate nohighlight">\(f\left(\mathbf{x}\right)=0\)</span> describes the surface of the object, <span class="math notranslate nohighlight">\(f\left(\mathbf{x}\right) &gt; 0\)</span> describes a point inside the object and <span class="math notranslate nohighlight">\(f\left(\mathbf{x}\right) &lt; 0\)</span> describes a point outside the object.</p>
+<p>Many EB applications only use the implicit function formulation, but <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> requires (an approximation to) the signed distance field for the following reasons:</p>
+<ol class="arabic simple">
+<li><p>The SDF can be used for robustly load balancing the geometry generation with orders of magnitude speedup over naive approaches.</p></li>
+<li><p>The SDF is useful for resolving particle collisions with boundaries, and permit mesh-less ray-tracing of computational particles.</p></li>
+</ol>
+<p>To illustrate the difference between an SDF and an implicit function, consider the implicit functions for a sphere at the origin with radius <span class="math notranslate nohighlight">\(R\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\begin{align}
+d_1\left(\mathbf{x}\right) &amp;= R - \left|\mathbf{x}\right|, \\
+d_2\left(\mathbf{x}\right) &amp;= R^2 - \mathbf{x}\cdot\mathbf{x}.
+\end{align}</div></div>
+<p>Here, only <span class="math notranslate nohighlight">\(d_1\left(\mathbf{x}\right)\)</span> is a signed distance function.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>, SDFs can be generated through analytic expressions, constructive solid geometry, or by supplying polygon tessellation.
+NURBS geometries are not supported.
+Fundamentally, all geometric objects are described using <code class="docutils literal notranslate"><span class="pre">BaseIF</span></code> objects from <code class="docutils literal notranslate"><span class="pre">Chombo</span></code>, see <a class="reference internal" href="ChomboBasics.html#chap-baseif"><span class="std std-ref">BaseIF</span></a>.</p>
+<section id="constructive-solid-geometry-csg">
+<h3>Constructive solid geometry (CSG)<a class="headerlink" href="#constructive-solid-geometry-csg" title="Link to this heading">#</a></h3>
+<p>Constructive solid geometry can be used to generate complex shapes from geometric primitives.
+For example, to describe the union between two SDFs <span class="math notranslate nohighlight">\(d_1\left(\mathbf{x}\right)\)</span> and <span class="math notranslate nohighlight">\(d_2\left(\mathbf{x}\right)\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[d\left(\mathbf{x}\right) = \textrm{min}\left(d_1\left(\mathbf{x}\right), d_2\left(\mathbf{x}\right)\right)\]</div>
+</div>
+<p>Note that the result is an implicit function but is <em>not</em> an SDF.
+However, the union typically approximates the signed distance field quite well near the surface.
+<code class="docutils literal notranslate"><span class="pre">Chombo</span></code> natively supports many ways of performing CSG.</p>
+</section>
+<section id="ebgeometry">
+<span id="chap-ebgeometry"></span><h3>EBGeometry<a class="headerlink" href="#ebgeometry" title="Link to this heading">#</a></h3>
+<p>While functions like <span class="math notranslate nohighlight">\(R - \left|\mathbf{x}\right|\)</span> are quick to compute, a polygon surface may consist of hundreds of thousands of primitives (e.g., triangles).
+Generating signed distance function from polygon tessellations is quite involved as it requires computing the signed distance to the closest feature, which can be a planar polygon (e.g., a triangle), edge, or a vertex.
+<code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> supports such functions through the <a class="reference external" href="https://github.com/EBGeometry/EBGeometry">EBGeometry</a> package.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The signed distance function for a polygon surface is only well-defined if it is manifold-2, i.e., it is watertight and does not self-intersect.</p>
+</div>
+<p>Searching through all features (faces, edge, vertices) is unacceptably slow, and <code class="docutils literal notranslate"><span class="pre">EBGeometry</span></code> therefore uses a bounding volume hierarchy for accelerating these searches.
+The bounding volume hierarchy is top-down constructed, using a root bounding volume (typically a cube) that encloses all triangles.
+Using heuristics, the root bounding volume is then subdivided into two separate bounding volumes that contain roughly half of the primitives each.
+The process is then recursed downwards until specified recursion criteria are met.
+Additional details are provided in the <a class="reference external" href="https://ebgeometry.github.io/EBGeometry/">EBGeometry documentation</a>.</p>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="../_images/Armadillo.png"><img alt="../_images/Armadillo.png" src="../_images/Armadillo.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Example of an SDF reconstruction and cut-cell grid from a surface tessellation in <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>.</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="geometry-generation">
+<span id="chap-geometrygeneration"></span><h2>Geometry generation<a class="headerlink" href="#geometry-generation" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">driver.geometry_generation</span></code> chooses one of three generators:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">polyhedral</span></code> (the default) locates the cut cells by pruning with the distance function and computes their moments from a reconstructed polyhedron (<a class="reference internal" href="#polyhedral-moments">Polyhedral moments</a>).
+It is the only generator for axisymmetric builds, grid spacings that differ between directions, and <code class="docutils literal notranslate"><span class="pre">mesh.max_sim_depth</span></code> finer than <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> locates the cut cells by pruning (<a class="reference internal" href="#chombo-discharge-pruning">chombo-discharge pruning</a>) and computes their moments as <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> does.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">chombo</span></code> is <code class="docutils literal notranslate"><span class="pre">Chombo</span></code>’s own serial generator (<a class="reference internal" href="#chombo-approach">Chombo approach</a>), kept for testing.</p></li>
+</ul>
+<p>The two pruning generators start on the level set by <code class="docutils literal notranslate"><span class="pre">driver.geometry_scan_level</span></code>.</p>
+<section id="chombo-approach">
+<h3><code class="docutils literal notranslate"><span class="pre">Chombo</span></code> approach<a class="headerlink" href="#chombo-approach" title="Link to this heading">#</a></h3>
+<p>The default geometry generation method in <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> is to locate cut-cells on the finest AMR level first and then generate the coarser levels cells through grid coarsening.
+This will look through all cells on the finest level, so for a domain which is effectively <span class="math notranslate nohighlight">\(N\times N\times N\)</span> cells there are <span class="math notranslate nohighlight">\(\mathcal{O}\left(N^3\right)\)</span> implicit function queries.
+In 2D, the complexity is <span class="math notranslate nohighlight">\(\mathcal{O}\left(N^2\right)\)</span>.
+However, as <span class="math notranslate nohighlight">\(N\)</span> becomes large, say <span class="math notranslate nohighlight">\(N=10^5\)</span>, geometric queries of this type quickly become a bottleneck and the algorithm becomes practically unusable.</p>
+</section>
+<section id="chombo-discharge-pruning">
+<h3><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> pruning<a class="headerlink" href="#chombo-discharge-pruning" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> uses the signed distance function to find the regions that hold cut cells before computing any of them, and to distribute that work among the ranks.
+This reduces the <span class="math notranslate nohighlight">\(\mathcal{O}\left(N^3\right)\)</span> cost of the <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> approach to <span class="math notranslate nohighlight">\(\mathcal{O}\left(N^2\right)\)</span>, proportional to the surface area rather than the volume.</p>
+<p>To understand this process, note that the SDF satisfies the Eikonal equation</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\begin{equation}
+\left|\nabla f\right| = 1,
+\end{equation}</div></div>
+<p>and so it is well-behaved for all <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>.
+The SDF can thus be used to prune large regions in space where cut-cells don’t exist.
+For example, consider a Cartesian grid patch with cell size <span class="math notranslate nohighlight">\(\Delta x\)</span> and cell-centered grid points <span class="math notranslate nohighlight">\(\mathbf{x}_{\mathbf{i}} = \left(\mathbf{i} + \mathbf{\frac{1}{2}}\right)\Delta x\)</span> where <span class="math notranslate nohighlight">\(\mathbf{i} \in \mathbb{Z}^3\)</span> are grid cells in the patch, as shown in <a class="reference internal" href="#fig-pruning"><span class="std std-numref">Fig. 5</span></a>.
+We know that cut cells do not exist in the grid patch if <span class="math notranslate nohighlight">\(\left|f\left(\mathbf{x}_{\mathbf{i}}\right)\right| &gt; \frac{\sqrt{3}\Delta x}{2}\)</span> for all <span class="math notranslate nohighlight">\(\mathbf{i}\)</span> in the patch.
+One can use this to perform a quick scan of the SDF on a <em>coarse</em> grid level first, for example on <span class="math notranslate nohighlight">\(l=0\)</span>, and recurse deeper into the grid hierarchy to locate cut-cells on the other levels.
+Typically, a level is decomposed into Cartesian subregions, and each subregion can be scanned independently of the other subregions, so the problem lends itself naturally to parallelization.
+By default, partitioning of subregions is done using a Morton curve.
+Subregions that can’t contain cut-cells are designated as <em>inside</em> or <em>outside</em>, depending on the sign of the SDF.
+There is no point in recursively refining these to look for cut-cells at finer grid levels, owing to the nature of the SDF they can be safely pruned from subsequent scans at finer levels.
+The subregions that did contain cut-cells are refined and decomposed into sub-subregions.
+This procedure recurses until <span class="math notranslate nohighlight">\(l=l_{\text{max}}\)</span>, at which point we have determined all sub-regions in space where cut-cells can exist (on each AMR level), and pruned the ones that don’t.
+This process is shown in <a class="reference internal" href="#fig-pruning"><span class="std std-numref">Fig. 5</span></a>.
+Once all the grid patches that contain cut-cells have been found, these patches are distributed (i.e., load balanced) to the various MPI ranks for computing the discrete grid information.</p>
+<figure class="align-center" id="id10">
+<span id="fig-pruning"></span><a class="reference internal image-reference" href="../_images/Pruning.png"><img alt="../_images/Pruning.png" src="../_images/Pruning.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 5 </span><span class="caption-text">Pruning cut-cells with the signed distance field.
+Red-colored grid patches are grid patches entirely contained inside the EB.
+Green-colored grid patches are entirely outside the EB, while blue-colored grid patches contain cut-cells.</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The pruning works for every function that does not overstate the distance to the surface, which holds for signed distance functions and, near the surface, for CSG compounds of them.
+Functions like <span class="math notranslate nohighlight">\(d\left(\mathbf{x}\right) = R^2 - \mathbf{x}\cdot\mathbf{x}\)</span>, which overstate it, can prune away cut cells.</p>
+</section>
+<section id="polyhedral-moments">
+<h3>Polyhedral moments<a class="headerlink" href="#polyhedral-moments" title="Link to this heading">#</a></h3>
+<p>The approaches above concern <em>where</em> the cut cells are.
+The polyhedral generator also changes what the moments of a cut cell are.
+<code class="docutils literal notranslate"><span class="pre">Chombo</span></code> computes the moments of a cut-cell by integrating the implicit function over the cell, which makes the face apertures third-order accurate.
+It never forms a surface: the moments are the primary object, and there is no geometry behind them from which they could be recomputed.
+The polyhedral method instead reconstructs a surface explicitly and <em>defines</em> the moments to be its integrals.</p>
+<p>The surface is built from two sets of values that no cell owns alone.
+The implicit function is evaluated at the cell corners, which the <span class="math notranslate nohighlight">\(2^D\)</span> cells meeting at a node share, and the parameter at which it changes sign is found on each cell edge, which the four cells meeting along it share.
+Two neighboring cells therefore reconstruct the same surface bit for bit rather than to within a tolerance, which is what makes a face aperture agree when it is computed from either side.
+From these, each cell face contributes the fluid part of that face, closed off by a straight chord between its crossings, and the interface contributes triangles spanning the loop those crossings form.
+Together they bound a closed polyhedron, and the volume fraction, the centroids, the apertures and the boundary area are exact integrals of it.</p>
+<p>The price is the chord.
+Where <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> integrates the arc the interface really follows, this integrates the straight line between its endpoints, so the apertures drop from third order to second on curved geometry.
+Two cases are unaffected: a planar interface, where the chord <em>is</em> the interface, and two dimensions, where the interface inside a cut-cell genuinely is the straight line between its two crossings and nothing is being approximated at all.</p>
+<p>What is gained is that the moments are the moments of a body, and so they satisfy the relations that are applied to them.
+The divergence theorem on a constant field,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\begin{equation}
+\sum_{d}\left(\alpha_{d,\text{hi}} - \alpha_{d,\text{lo}}\right)\mathbf{e}_d = a_B\mathbf{n},
+\end{equation}</div></div>
+<p>holds to rounding for every cut-cell rather than approximately, which matters because it is the relation <code class="docutils literal notranslate"><span class="pre">PolyGeom</span></code> uses to derive the boundary area and normal from the apertures.
+More importantly for what this is intended to support, the eight cells of a subdivided body sum back to the body they came from exactly, so refinement of a single cut-cell becomes a partition rather than a reconstruction.</p>
+<p>Almost everything else is left as <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> has it: the graph, and the classification of every cell the surface enters as a single sheet.
+The exception is a cell the surface enters as more than one sheet, described below, so a run with <code class="docutils literal notranslate"><span class="pre">polyhedral</span></code> has the same cut-cell topology as one without it except in those cells.
+A cell whose reconstructed polyhedron fails to close stops the run rather than being approximated.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On curved geometry, results from <code class="docutils literal notranslate"><span class="pre">polyhedral</span></code> differ from those of the other generators, since the moments differ.</p>
+</div>
+<section id="grid-spacing-per-direction">
+<h4>Grid spacing per direction<a class="headerlink" href="#grid-spacing-per-direction" title="Link to this heading">#</a></h4>
+<p>The polyhedral method also generates the geometry on grids whose spacing differs between directions, and it is the only method that does: with the others the run stops if the spacing is not the same in every direction.
+The surface is reconstructed in the unit cell as before, from the implicit function evaluated at the physical positions of the corners and along the physical edges.
+Volume fractions, apertures and their centroids are unchanged by a stretch of the cell along the axes, so they keep their meaning.
+The boundary area and normal are not, and are computed from the physical face areas instead.
+By the divergence theorem, a constant field has zero divergence over the cell only if</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\begin{equation}
+\frac{a_B\mathbf{n}}{V} = -\sum_{d}\frac{\alpha_{d,\text{hi}} - \alpha_{d,\text{lo}}}{\Delta x_d}\mathbf{e}_d,
+\end{equation}</div></div>
+<p>where <span class="math notranslate nohighlight">\(V\)</span> is the volume of the cell and <span class="math notranslate nohighlight">\(a_B\)</span> the physical boundary area.
+The normal <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> is the physical unit normal.
+The boundary area is stored in units of the area of a face normal to <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(\Delta y\Delta z\)</span> in 3D and <span class="math notranslate nohighlight">\(\Delta y\)</span> in 2D, so that the stored area divided by <span class="math notranslate nohighlight">\(\Delta x\)</span> is the boundary area per unit volume.
+With the same spacing in every direction this is the boundary area <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> stores.
+The boundary centroid weights the pieces of the interface in a cell by their physical areas.</p>
+<p>Positions relative to a cell, such as the boundary centroid, stay in the unit cell.
+A test of which side of the EB such a position lies on uses the normal of the same plane in the unit cell, with components <span class="math notranslate nohighlight">\(n_d\Delta x_d\)</span>, normalized (<code class="docutils literal notranslate"><span class="pre">Location::unitCellNormal</span></code>).
+This includes the selection of neighbors for least squares stencils, the merging of small cells in state redistribution, and the drawing of random positions in cut-cells.</p>
+<p>The elliptic operators use the spacing of each direction in the regular stencils and on the domain faces, and the boundary area divided by <span class="math notranslate nohighlight">\(\Delta x\)</span> on the EB.
+Physical areas of the EB, for example for surface charge and currents, are the stored boundary area times <span class="math notranslate nohighlight">\(\Delta y\Delta z\)</span> in 3D and <span class="math notranslate nohighlight">\(\Delta y\)</span> in 2D.</p>
+</section>
+<section id="one-sheet-to-a-cell">
+<h4>One sheet to a cell<a class="headerlink" href="#one-sheet-to-a-cell" title="Link to this heading">#</a></h4>
+<p>A cut-cell is meant to hold one sheet of interface, and the fluid on one side of it.
+A feature thinner than a cell breaks that: a plate through the middle of a cell, or two wires passing through it, puts two sheets into one cell, and the corner values and edge crossings carry too little to say what the feature is.
+<code class="docutils literal notranslate"><span class="pre">Chombo</span></code> makes such a cell a single volume covering two disconnected pieces of fluid, which lets fluid pass straight through a barrier that should stop it.
+The polyhedral method fills the cell instead, on any level where no finer level describes it, which keeps the cell single-valued and keeps the barrier a barrier.
+A regular neighbor of a filled cell is kept as a cut-cell holding the whole of itself, as <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> does next to a covered cell.
+Such features resolve themselves once the mesh is fine enough to see them, so refinement is the remedy and filling is what happens where there is none left.</p>
+<p>A second case needs no filling.
+A cell holding a single sheet can still lose it when it is cut into finer cells.
+Where the fan of triangles that makes up its interface folds sharply, a child cell can hold its fluid in two pieces, and that child’s own children are then not joined through their faces.
+The mesh generator finds such cells as it builds the geometry: every cut-cell of a box that no other rule refines is cut, phase by phase, down to <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code>, and a box holding a cell that falls apart on the way is refined.
+The finer cells are then rebuilt from the implicit function, where the fold is no longer there.
+This is always on.</p>
+<p>Refinement cannot remove such a cell on <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code> itself, since nothing finer is built from the implicit function.
+A simulation whose <code class="docutils literal notranslate"><span class="pre">mesh.max_sim_depth</span></code> is finer than <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code> cuts its finest cut-cells from those of <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code>, and is warned about this once when it starts.
+Whether any cell would still lose its single-valuedness when cut to a given ratio finer than <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code> can be checked with</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"geometry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"polyhedral"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"split_check_refinement"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"unresolved_cells"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warn"</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="3"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">split_check_refinement</span></code> is the ratio to check, a power of two, and 1, the default, skips the check.
+<code class="docutils literal notranslate"><span class="pre">unresolved_cells</span></code> says what is done with a failing cell: <code class="docutils literal notranslate"><span class="pre">&quot;warn&quot;</span></code>, the only choice, reports it and carries on.
+The check names the failing cells and asks for a higher geometric resolution.
+The check costs a subdivision of every cut-cell whose interface is not planar, typically two to three times the cost of building the geometry, which is why it is off by default.</p>
+</section>
+</section>
+</section>
+<section id="mesh-generation">
+<span id="chap-meshgeneration"></span><h2>Mesh generation<a class="headerlink" href="#mesh-generation" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> supports two grid generation algorithms:</p>
+<ol class="arabic simple">
+<li><p>The classical Berger-Rigoutsos algorithm <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../ZZReferences.html#id38" title="Marsha Berger and Isidore Rigoutsos. An Algorithm for Point Clustering and Grid Generation. IEEE Transactions on Systems, Man and Cybernetics, 1991. doi:10.1109/21.120081.">Berger and Rigoutsos, 1991</a>]</span>.</p></li>
+<li><p>A <em>tiled</em> algorithm <span class="bibtex-citation" id="id4">[<a class="reference internal" href="../ZZReferences.html#id164" title="Brian T.N. Gunney and Robert W. Anderson. Advances in patch-based adaptive mesh refinement scalability. Journal of Parallel and Distributed Computing, 2016. doi:10.1016/j.jpdc.2015.11.005.">Gunney and Anderson, 2016</a>]</span>.</p></li>
+</ol>
+<p>Both algorithms work by taking a set of flagged cells on each grid level and generating new boxes that cover the flags.
+Only <em>properly nested</em> grids are generated, in which case two grid levels <span class="math notranslate nohighlight">\(l-1\)</span> and <span class="math notranslate nohighlight">\(l+1\)</span> are separated by a non-zero number of grid cells on level <span class="math notranslate nohighlight">\(l\)</span>.
+This requirement is not fundamentally required for quadtree and octree grids, but is nevertheless usually imposed.
+For patch based AMR, the rationale for this requirement is that stencils on level <span class="math notranslate nohighlight">\(l+1\)</span> should only reach into grid cells on levels <span class="math notranslate nohighlight">\(l\)</span> and <span class="math notranslate nohighlight">\(l+1\)</span>, which greatly simplifies the definition of numerical stencils on each level.
+For example, ghost cells on level <span class="math notranslate nohighlight">\(l+1\)</span> can then be interpolated from data only on levels <span class="math notranslate nohighlight">\(l\)</span> and <span class="math notranslate nohighlight">\(l+1\)</span>.</p>
+<section id="berger-rigoutsos-algorithm">
+<h3>Berger-Rigoutsos algorithm<a class="headerlink" href="#berger-rigoutsos-algorithm" title="Link to this heading">#</a></h3>
+<p>The Berger-Rigoutsos grid algorithm is implemented in <code class="docutils literal notranslate"><span class="pre">Chombo</span></code> and can be called by <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>.
+The classical Berger-Rigoutsos algorithm is inherently serial in the sense that it collects the flagged cells onto each MPI rank and then generates the boxes, see <span class="bibtex-citation" id="id5">[<a class="reference internal" href="../ZZReferences.html#id38" title="Marsha Berger and Isidore Rigoutsos. An Algorithm for Point Clustering and Grid Generation. IEEE Transactions on Systems, Man and Cybernetics, 1991. doi:10.1109/21.120081.">Berger and Rigoutsos, 1991</a>]</span> for implementation details.
+Typically, it is not used at large scale in 3D due to its memory consumption.</p>
+<figure class="align-center" id="id11">
+<span id="brmeshrefine"></span><a class="reference internal image-reference" href="../_images/BRMeshRefine.png"><img alt="../_images/BRMeshRefine.png" src="../_images/BRMeshRefine.png" style="width: 25%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 6 </span><span class="caption-text">Classical cartoon of patch-based refinement. Bold lines indicate entire grid blocks.</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="tiled-mesh-refinement">
+<h3>Tiled mesh refinement<a class="headerlink" href="#tiled-mesh-refinement" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> also supports a tiled algorithm where the grid boxes on each block are generated according to a predefined tiled pattern.
+If a tile contains a single tag, the entire tile is flagged for refinement.
+The tile size is set by <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code>.
+The tiled algorithm produces grids that are visually similar to octrees, but is slightly more general since it also supports refinement factors other than 2 and is not restricted to domain extensions that are an integer factor of 2 (e.g. <span class="math notranslate nohighlight">\(2^{10}\)</span> cells in each direction).
+Moreover, the algorithm is extremely fast and has low memory consumption even at large scales.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">mesh.max_block_size</span></code> is larger than <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code> the flagged tiles are subsequently <em>merged</em> into fewer, larger, possibly anisotropic boxes, where no box exceeds <code class="docutils literal notranslate"><span class="pre">mesh.max_block_size</span></code> in any direction.
+The merging is a recursive longest-axis bisection (a KD-tree, i.e. Berger-Rigoutsos applied to the tile grid), splitting at empty gaps in the tag pattern: it is a deterministic function of the (globally consistent) tiles and a fixed splitting rule, so every MPI rank produces the same boxes.
+Because every box remains a union of aligned <code class="docutils literal notranslate"><span class="pre">min_block_size</span></code> tiles, the point-to-box lookup used by the particle infrastructure stays <span class="math notranslate nohighlight">\(\mathcal{O}(1)\)</span>.
+When <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code> equals <code class="docutils literal notranslate"><span class="pre">mesh.max_block_size</span></code> no merging is performed and the result is one box per tile, which is the most common configuration.</p>
+<p>Grid generation is <em>top-down</em> over a grid of super-tiles (a super-tile being one <code class="docutils literal notranslate"><span class="pre">mesh.max_block_size</span></code> block of tiles): a fully-tagged super-tile becomes a single box directly, and individual <code class="docutils literal notranslate"><span class="pre">mesh.min_block_size</span></code> tiles are materialized only inside partially-tagged super-tiles, i.e. at the boundary of the refined region.
+The intermediate data that is gathered across MPI ranks therefore scales with the refined <em>surface</em> (plus the number of boxes), not the refined <em>volume</em>, which keeps the memory footprint low even when refining very large regions.</p>
+<figure class="align-center" id="id12">
+<span id="tiledmeshrefine"></span><a class="reference internal image-reference" href="../_images/TiledMeshRefine.png"><img alt="../_images/TiledMeshRefine.png" src="../_images/TiledMeshRefine.png" style="width: 25%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 7 </span><span class="caption-text">Classical cartoon of tiled patch-based refinement. Bold lines indicate entire grid blocks.</span><a class="headerlink" href="#id12" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="cell-refinement-philosophy">
+<span id="chap-refinementphilosophy"></span><h2>Cell refinement philosophy<a class="headerlink" href="#cell-refinement-philosophy" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> can flag cells for refinement using various methods:</p>
+<ol class="arabic simple">
+<li><p>Refine all embedded boundaries down to a specified refinement level. See <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a>.</p></li>
+<li><p>Refine embedded boundaries based on estimations of the surface curvature in the cut-cells. See <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a>.</p></li>
+<li><p>Manually add refinement flags (by specifying boxes where cells will be refined). See <a class="reference internal" href="CellTagger.html#chap-celltagger"><span class="std std-ref">CellTagger</span></a>.</p></li>
+<li><p>Physics-based or data-based refinement where the user fetches data from solver classes (e.g., discretization errors, the electric field) and uses that for refinement. See <a class="reference internal" href="CellTagger.html#chap-celltagger"><span class="std std-ref">CellTagger</span></a>.</p></li>
+</ol>
+<p>The first two cases are covered by the <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a> class in <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code>.
+In the first case <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a> refines the embedded boundaries to the levels set by <code class="docutils literal notranslate"><span class="pre">driver.refine_electrodes</span></code> and <code class="docutils literal notranslate"><span class="pre">driver.refine_dielectrics</span></code>.
+In the second case, the <a class="reference internal" href="Driver.html#chap-driver"><span class="std std-ref">Driver</span></a> visits every cut cell and compares its normal with those of the cut cells within two cells of it.
+Given two unit normals <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{n}^\prime\)</span>, the cell is refined if</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{n}\cdot\mathbf{n}^\prime &lt; \cos\theta_c,\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\theta_c\)</span> is the threshold angle <code class="docutils literal notranslate"><span class="pre">driver.refine_angles</span></code> (30 degrees by default).</p>
+<p>The geometry itself is resolved by the same test: when it is generated, a box holding the surface is split into finer boxes where neighboring normals turn by more than the angle.
+The geometry has its own angle, <code class="docutils literal notranslate"><span class="pre">geometry.refine_angles</span></code>, which is 5 degrees unless the case sets it:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"geometry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"refine_angles"</span><span class="p">:</span><span class="w"> </span><span class="mf">45.0</span><span class="w"> </span><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>The angle is in degrees, and does not depend on <code class="docutils literal notranslate"><span class="pre">driver.refine_angles</span></code>.</p>
+<p>A larger angle than the Driver’s makes the geometry cheaper to generate.
+Where the Driver then refines further than the geometry was resolved, the finer cells are cut from the coarser cells’ polyhedra rather than from the implicit function.
+The surface there is therefore no more accurate than on the level where the geometry stopped, and cutting the cells costs time when the grids are made.
+A smaller angle, such as the default, resolves the geometry finer than the Driver refines, which costs time and memory when the geometry is generated.</p>
+<p>Multi-valued cells are refined as well.
+Where, and how far, these geometric tags refine can be restricted with boxes in physical space, each with a depth:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"geometry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"tag_boxes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span data-line="3"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"lo"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"hi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"depth"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">},</span>
+</span><span data-line="4"><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"lo"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.1</span><span class="p">],</span><span class="w"> </span><span class="nt">"hi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">],</span><span class="w"> </span><span class="nt">"depth"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">}</span>
+</span><span data-line="5"><span class="w">  </span><span class="p">]</span>
+</span><span data-line="6"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>Here geometric tags refine at most 2 levels inside the first box, and 5 inside the second; an empty list (the default) restricts nothing.
+The corners have three components, the third of which is ignored in 2D, and every high corner must lie above its low corner in each direction.
+A geometric tag on level <span class="math notranslate nohighlight">\(l\)</span> is kept only if <span class="math notranslate nohighlight">\(l\)</span> is less than the depth at the tag’s cell center.
+Where boxes overlap, the largest depth among them applies.
+Outside every box the depth is zero, so geometric tags do not refine there at all; without any boxes they are not restricted.
+The tags are restricted before they are grown by <code class="docutils literal notranslate"><span class="pre">driver.grow_geo_tags</span></code>.
+The refinement domain of the <code class="docutils literal notranslate"><span class="pre">.ebg</span></code> file limits the depth further, and a cell takes the smaller of the two, see <a class="reference internal" href="ComputationalGeometry.html#chap-ebgfile"><span class="std std-ref">Geometries from .ebg files</span></a>.
+With polyhedral geometry generation the geometry is restricted too: a box that holds a surface only because <code class="docutils literal notranslate"><span class="pre">driver.refine_electrodes</span></code> or <code class="docutils literal notranslate"><span class="pre">driver.refine_dielectrics</span></code> reaches it is split only where the depth lets the tags refine one of its cut cells.
+Every cut cell of the box counts, so a surface that shares a box with one the tags refine further can be resolved finer than its own depth, never coarser.
+Boxes split for the angle, for a cell edge the surface crosses twice, or for a cell that falls into more than one piece are still split to <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code>.
+The other generators resolve the geometry to <code class="docutils literal notranslate"><span class="pre">mesh.max_eb_depth</span></code> along every surface whatever the depth.</p>
+<p>The other two cases are more complicated, and are covered by the <a class="reference internal" href="CellTagger.html#chap-celltagger"><span class="std std-ref">CellTagger</span></a> classes.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="../Examples/KineticMonteCarlo.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">KineticMonteCarlo</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="Axisymmetric.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Axisymmetric coordinates</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

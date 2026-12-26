@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Axisymmetric coordinates - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Particles" href="Particles.html" /><link rel="prev" title="Spatial discretization" href="SpatialDiscretization.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Axisymmetric coordinates"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/BrownianWalkerModel.html">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Applications/GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#building">Building</a></li>
+<li><a class="reference internal" href="#conventions">Conventions</a></li>
+<li><a class="reference internal" href="#discretization">Discretization</a><ul>
+<li><a class="reference internal" href="#boundary-conditions-on-the-axis">Boundary conditions on the axis</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#particles">Particles</a></li>
+<li><a class="reference internal" href="#monte-carlo-photons">Monte Carlo photons</a></li>
+<li><a class="reference internal" href="#output">Output</a></li>
+<li><a class="reference internal" href="#limitations">Limitations</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Axisymmetric coordinates</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="axisymmetric-coordinates">
+<span id="chap-axisymmetric"></span><h1>Axisymmetric coordinates<a class="headerlink" href="#axisymmetric-coordinates" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> can be compiled for axisymmetric problems in cylindrical <span class="math notranslate nohighlight">\((r, z)\)</span> coordinates.
+The computational domain is a two-dimensional box in <span class="math notranslate nohighlight">\((r, z)\)</span>, and every cell stands for the ring that it sweeps out when it is rotated about the axis <span class="math notranslate nohighlight">\(r = 0\)</span>.</p>
+<section id="building">
+<h2>Building<a class="headerlink" href="#building" title="Link to this heading">#</a></h2>
+<p>Axisymmetric builds use <code class="docutils literal notranslate"><span class="pre">DIM=RZ</span></code> on the <code class="docutils literal notranslate"><span class="pre">make</span></code> command line, e.g.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">make<span class="w"> </span>-s<span class="w"> </span>-j8<span class="w"> </span><span class="nv">OPT</span><span class="o">=</span>HIGH<span class="w"> </span><span class="nv">DEBUG</span><span class="o">=</span>FALSE<span class="w"> </span><span class="nv">MPI</span><span class="o">=</span>TRUE<span class="w"> </span><span class="nv">DIM</span><span class="o">=</span>RZ
+</span></pre></div>
+</div>
+<p>Chombo is then compiled in two dimensions, and <code class="docutils literal notranslate"><span class="pre">chombo-discharge</span></code> is compiled with the macro <code class="docutils literal notranslate"><span class="pre">CD_RZ</span></code>.
+The executables and libraries get the suffix <code class="docutils literal notranslate"><span class="pre">.RZ</span></code> in their names, so that axisymmetric and Cartesian builds do not overwrite each other, and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install</span></code> installs the binary as <code class="file docutils literal notranslate"><span class="pre">dischargerz.ex</span></code>.
+Cases for this binary have <code class="docutils literal notranslate"><span class="pre">&quot;dim&quot;:</span> <span class="pre">&quot;RZ&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">discharge</span> <span class="pre">run</span></code> chooses it from that key (see <a class="reference internal" href="../Cases/Running.html#chap-control"><span class="std std-ref">Running cases</span></a>).
+<code class="docutils literal notranslate"><span class="pre">DIM=RZ</span></code> must be given on the command line, and cannot be set in <code class="docutils literal notranslate"><span class="pre">Make.defs.local</span></code>.</p>
+</section>
+<section id="conventions">
+<h2>Conventions<a class="headerlink" href="#conventions" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The first coordinate is the radius <span class="math notranslate nohighlight">\(r\)</span> and the second the axial coordinate <span class="math notranslate nohighlight">\(z\)</span>.
+Vectors such as the electric field have the components <span class="math notranslate nohighlight">\((E_r, E_z)\)</span>.</p></li>
+<li><p>The domain must lie at <span class="math notranslate nohighlight">\(r \geq 0\)</span>, i.e. <code class="docutils literal notranslate"><span class="pre">mesh.lo_corner</span></code> must have a non-negative first component.
+A domain that starts at <span class="math notranslate nohighlight">\(r = 0\)</span> has the symmetry axis as its low <span class="math notranslate nohighlight">\(r\)</span> boundary.
+A domain that starts at <span class="math notranslate nohighlight">\(r &gt; 0\)</span> is hollow.</p></li>
+<li><p>Geometries are bodies of revolution about the axis.
+The implicit functions are evaluated in <span class="math notranslate nohighlight">\((r, z)\)</span>, e.g. a sphere centered on the axis is a circle centered at <span class="math notranslate nohighlight">\((0, z_0)\)</span>.</p></li>
+<li><p>The embedded boundary is generated with <code class="docutils literal notranslate"><span class="pre">driver.geometry_generation</span></code> set to <code class="docutils literal notranslate"><span class="pre">&quot;polyhedral&quot;</span></code>, which computes the cut-cell volumes, areas and centroids with the radius as a weight.
+The other geometry generators are refused.</p></li>
+</ul>
+</section>
+<section id="discretization">
+<h2>Discretization<a class="headerlink" href="#discretization" title="Link to this heading">#</a></h2>
+<p>All finite-volume operators use the physical cell volumes <span class="math notranslate nohighlight">\(2\pi r_c\Delta r\Delta z\)</span> and face areas <span class="math notranslate nohighlight">\(2\pi r_f\Delta z\)</span> (radial faces) and <span class="math notranslate nohighlight">\(2\pi r_c\Delta r\)</span> (axial faces), with the corresponding radius-weighted volume and area fractions in cut cells.
+They are collected in the <code class="docutils literal notranslate"><span class="pre">Measure</span></code> namespace (<code class="docutils literal notranslate"><span class="pre">Source/Utilities/CD_Measure.H</span></code>), which also gives the Cartesian values in Cartesian builds.
+Faces on the axis have zero area, so no flux crosses the axis whatever the boundary condition says.
+Coarsening, interpolation between levels, refluxing and cut-cell redistribution are weighted by the radius, so that they conserve the physical mass.</p>
+<section id="boundary-conditions-on-the-axis">
+<h3>Boundary conditions on the axis<a class="headerlink" href="#boundary-conditions-on-the-axis" title="Link to this heading">#</a></h3>
+<p>When <code class="docutils literal notranslate"><span class="pre">mesh.lo_corner</span></code> puts <span class="math notranslate nohighlight">\(r = 0\)</span> on the low side of the domain, that side is the axis, and the solvers do not use <code class="docutils literal notranslate"><span class="pre">bc.x.lo</span></code> there.</p>
+<ul class="simple">
+<li><p>The field solver and the Eddington SP1 radiative transfer solver apply a homogeneous Neumann condition on the axis, which makes the solution symmetric across it.</p></li>
+<li><p>For the convection-diffusion-reaction solvers the axis faces have zero area, so no condition is needed.</p></li>
+</ul>
+<p>A domain whose low side in <span class="math notranslate nohighlight">\(r\)</span> is away from the axis (a hollow domain) takes <code class="docutils literal notranslate"><span class="pre">bc.x.lo</span></code> as usual.</p>
+</section>
+</section>
+<section id="particles">
+<h2>Particles<a class="headerlink" href="#particles" title="Link to this heading">#</a></h2>
+<p>A computational particle at <span class="math notranslate nohighlight">\((r, z)\)</span> stands for a ring, and its weight is the number of physical particles on the ring.
+Particles move in three dimensions: a particle is placed at <span class="math notranslate nohighlight">\((r, 0, z)\)</span>, moved, and projected back onto <span class="math notranslate nohighlight">\((r, z)\)</span> by <span class="math notranslate nohighlight">\(r' = \sqrt{x^2 + y^2}\)</span>.
+Diffusion steps are three-dimensional Gaussian displacements, so that there is no drift term that is singular on the axis, and a particle never gets a negative radius.
+A step that carries a particle through <span class="math notranslate nohighlight">\(r = 0\)</span> continues on the other side of the axis, at the radius <span class="math notranslate nohighlight">\(|r|\)</span>, so that the axis never absorbs particles.</p>
+<p>Deposition onto the mesh divides by the physical cell volumes.
+The part of a CIC or TSC cloud that lies beyond the axis is deposited into the cell mirrored about it, as at every other domain face.
+With planar cloud weights this would put too much into the cells next to the axis: for a uniform density, about 9% too much into the axis cell with CIC and 17% with TSC.
+A small share of each cloud is therefore moved outward across every radial face, by the amount that makes the deposit of a uniform density exact in every cell.
+The clouds still sum to the particle weight.
+Interpolation reads the cells mirrored about the axis, where the radial component of a vector changes sign, so that linear fields are interpolated exactly up to the axis.
+All the cut-cell deposition methods are available, including <code class="docutils literal notranslate"><span class="pre">mirror</span></code>.
+The mirror image is reflected across the embedded boundary in <span class="math notranslate nohighlight">\((r, z)\)</span>, and its weight is multiplied by <span class="math notranslate nohighlight">\(r'/r\)</span>, the ratio of the image radius to the particle radius, because the volume element is <span class="math notranslate nohighlight">\(2\pi r\,dr\,dz\)</span>.</p>
+<p>Particles that are drawn in a region, e.g. as initial data, are uniform in the three-dimensional volume of that region.
+A box in <span class="math notranslate nohighlight">\((r, z)\)</span> is the body of revolution of the box, and a sphere or a Gaussian blob centered at <span class="math notranslate nohighlight">\((r_0, z_0)\)</span> is the three-dimensional one centered at <span class="math notranslate nohighlight">\((r_0, 0, z_0)\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since every computational particle off the axis stands for a ring, a stochastic fluctuation off the axis is a ring too.
+In particle simulations such as <code class="docutils literal notranslate"><span class="pre">ItoKMC</span></code>, fluctuations in ionization and photoionization can therefore grow into ring-shaped structures off the axis, where a three-dimensional simulation would grow a localized branch.
+This is a property of the stochastic model in axisymmetric coordinates, and increasing the number of computational particles or photons does not remove it.
+Use a fluid model such as <code class="docutils literal notranslate"><span class="pre">CdrPlasma</span></code> when a deterministic solution with suppressed fluctuations is wanted, and a three-dimensional particle simulation to study stochastic branching.</p>
+</div>
+</section>
+<section id="monte-carlo-photons">
+<h2>Monte Carlo photons<a class="headerlink" href="#monte-carlo-photons" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">McPhoto</span></code> photons are drawn in a random direction in three dimensions and fly in a straight line from <span class="math notranslate nohighlight">\((r, 0, z)\)</span>.
+Their path projects onto a curve in <span class="math notranslate nohighlight">\((r, z)\)</span>, and the domain and embedded boundaries are crossed where that curve crosses them.
+The crossings with the embedded boundaries are found by marching along the straight line in steps of the distance to the boundary (<code class="docutils literal notranslate"><span class="pre">intersection_alg</span></code> set to <code class="docutils literal notranslate"><span class="pre">&quot;raycast&quot;</span></code>, the default), or by bisection (<code class="docutils literal notranslate"><span class="pre">&quot;bisection&quot;</span></code>).
+That distance, for a body of revolution, is the distance in <span class="math notranslate nohighlight">\((r, z)\)</span> from the projected point.
+In transient mode a photon carries its azimuthal velocity <span class="math notranslate nohighlight">\(v_\theta\)</span> as well as <span class="math notranslate nohighlight">\((v_r, v_z)\)</span>.
+After each step it is placed at azimuth zero again, and its velocity is resolved along the new radial and azimuthal directions.</p>
+</section>
+<section id="output">
+<h2>Output<a class="headerlink" href="#output" title="Link to this heading">#</a></h2>
+<p>Plot files are written in <span class="math notranslate nohighlight">\((r, z)\)</span>.
+Axisymmetric plot and checkpoint files record the coordinate system, and a restart from a file written with the other coordinate system is refused.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">state</span></code> redistribution in the convection-diffusion-reaction solvers (<code class="docutils literal notranslate"><span class="pre">which_redistribution</span></code>) is not supported, and stops the run.</p></li>
+</ul>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="SpatialDiscretization.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Spatial discretization</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="Particles.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Particles</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>

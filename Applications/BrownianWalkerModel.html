@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Brownian walker - chombo-discharge documentation</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Radiative transfer" href="RadiativeTransferModel.html" /><link rel="prev" title="Advection-diffusion model" href="AdvectionDiffusionModel.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"dark");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=ad592e98" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=bfd4d5b0" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Brownian walker"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>chombo-discharge</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../GettingStarted/Installation.html">Install</a></li><li class="link"><a href="../Examples/Examples.html">Examples</a></li><li class="link"><a href="../doxygen/html/index.html">API reference</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/FirstCase.html">Running a first case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/WritingACase.html">Writing a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Models.html">The models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GettingStarted/Glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Documentation.html">Using this documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Base/Acknowledgements.html">Acknowledgements</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Cases</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/CaseFile.html">The case file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Functions.html">Functions and expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Variables.html">Variables, derived variables and diagnostics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Taggers.html">Refining the grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Running.html">Running cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Cases/Restarting.html">Restarting simulations</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CaseBlocks.html">Case blocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/TimeSteppers.html">Time steppers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/PlasmaModels.html">Plasma models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/CellTaggers.html">Cell taggers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Reference/Operators.html">Functions and constants of expressions</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Examples/Examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/AdvectionDiffusion.html">AdvectionDiffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/BrownianWalker.html">BrownianWalker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/CdrPlasma.html">CdrPlasma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/DischargeInception.html">DischargeInception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/Electrostatics.html">Electrostatics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/ItoKMC.html">ItoKMC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Examples/KineticMonteCarlo.html">KineticMonteCarlo</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: numerics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/SpatialDiscretization.html">Spatial discretization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Axisymmetric.html">Axisymmetric coordinates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Particles.html">Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/LinearSolvers.html">Linear solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/VV.html">Verification and validation</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: solvers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/CDR.html">Convection-Diffusion-Reaction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Electrostatics.html">Electrostatic solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/Ito.html">Îto diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/KineticMonteCarlo.html">Kinetic Monte Carlo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/MeshODESolver.html">Mesh ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/RTE.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/SurfaceODESolver.html">Surface ODE solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Solvers/TracerParticles.html">Tracer particles</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Ideas: models</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="CdrPlasmaModel.html">CDR plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ItoKMC.html">Îto-KMC plasma model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DischargeInceptionModel.html">Discharge inception model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ElectrostaticsModel.html">Electrostatics model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="AdvectionDiffusionModel.html">Advection-diffusion model</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Brownian walker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="RadiativeTransferModel.html">Radiative transfer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TracerParticleModel.html">Tracer particle model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MeshODEModel.html">Mesh ODE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GeometryModel.html">Geometry</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">The library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Source/DesignOverview.html">Design overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/RunTime.html">How a run works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ChomboBasics.html"><code class="docutils literal notranslate"><span class="pre">Chombo-3</span></code> basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/MeshData.html">Mesh data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Driver.html">Driver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/AmrMesh.html">AmrMesh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/Realm.html">Realm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/ComputationalGeometry.html">ComputationalGeometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/TimeStepper.html">TimeStepper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Source/CellTagger.html">CellTagger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Options.html">Options and cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Registries.html">Registries and adding classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Variables.html">Publishing variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Library/Expressions.html">Expressions in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/DataParser.html">Data parsing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LookupTable.html">LookupTable1D</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/RandomNumbers.html">Random numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Utilities/LeastSquares.html">Least squares</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Contributions.html">Contributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/CodeStandard.html">Code standard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Contrib/Testing.html">Code testing</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Bibliography</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ZZReferences.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#initial-data">Initial data</a></li>
+<li><a class="reference internal" href="#transport-specification">Transport specification</a></li>
+<li><a class="reference internal" href="#time-stepping">Time stepping</a></li>
+<li><a class="reference internal" href="#superparticle-handling">Superparticle handling</a></li>
+<li><a class="reference internal" href="#solver-configuration">Solver configuration</a></li>
+<li><a class="reference internal" href="#setting-up-a-new-problem">Setting up a new problem</a></li>
+<li><a class="reference internal" href="#examples">Examples</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">chombo-discharge</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Brownian walker</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="brownian-walker">
+<span id="chap-brownianwalkermodel"></span><h1>Brownian walker<a class="headerlink" href="#brownian-walker" title="Link to this heading">#</a></h1>
+<p>The Brownian walker model runs a single microscopic drift-diffusion using the <a class="reference internal" href="../Solvers/Ito.html#chap-itosolver"><span class="std std-ref">ItoSolver</span></a>, where the underlying transport kernel is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[d\mathbf{X} = \mathbf{V}dt + \sqrt{2Ddt}\mathbf{W}\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> is the spatial position of a particle, <span class="math notranslate nohighlight">\(\mathbf{V}\)</span> is the drift velocity and <span class="math notranslate nohighlight">\(D\)</span> is the diffusion coefficient <em>in the continuum limit</em>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Source code is located in <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Physics/BrownianWalker</span></code>.</p>
+</div>
+<p>The model consists of the following implementation files:</p>
+<ul class="simple">
+<li><p><code class="file docutils literal notranslate"><span class="pre">CD_BrownianWalkerStepper.H/cpp</span></code> which implements <a class="reference internal" href="../Source/TimeStepper.html#chap-timestepper"><span class="std std-ref">TimeStepper</span></a>.</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">CD_BrownianWalkerSpecies.H/cpp</span></code> which implements initial conditions through <a class="reference internal" href="../Solvers/Ito.html#chap-itospecies"><span class="std std-ref">ItoSpecies</span></a>.</p></li>
+</ul>
+<section id="initial-data">
+<h2>Initial data<a class="headerlink" href="#initial-data" title="Link to this heading">#</a></h2>
+<p>The initial particles are drawn from a Gaussian distribution with radius <code class="docutils literal notranslate"><span class="pre">blob_radius</span></code> and center <code class="docutils literal notranslate"><span class="pre">blob_center</span></code>, and each has unit weight.
+Their number is <code class="docutils literal notranslate"><span class="pre">num_particles</span></code>. These three options have no default, so a case must give them.</p>
+</section>
+<section id="transport-specification">
+<h2>Transport specification<a class="headerlink" href="#transport-specification" title="Link to this heading">#</a></h2>
+<p>The default velocity field for this class is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}v_x &amp;= -r\omega\sin\theta, \\
+v_y &amp;=  r\omega\cos\theta, \\
+v_z &amp;= 0,\end{split}\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(r = \sqrt{x^2 + y^2}\)</span>, <span class="math notranslate nohighlight">\(\tan\theta = \frac{y}{x}\)</span>.
+I.e. the flow field is a solid-body rotation about the <span class="math notranslate nohighlight">\(z\)</span>-axis.
+The particle mobility is one, so this field is the particle drift velocity.
+The diffusion coefficient is the constant <code class="docutils literal notranslate"><span class="pre">diffco</span></code>, which has no default.</p>
+<p>The velocity field can also be made spatially constant by setting <code class="docutils literal notranslate"><span class="pre">stepper.velocity_field</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;constant&quot;</span></code>, in which case the field is read from <code class="docutils literal notranslate"><span class="pre">stepper.constant_velocity</span></code> (one component per coordinate direction, always three of them):</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nt">"stepper"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="2"><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BrownianWalker"</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">  </span><span class="nt">"velocity_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"constant"</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">  </span><span class="nt">"constant_velocity"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span>
+</span><span data-line="5"><span class="p">}</span>
+</span></pre></div>
+</div>
+<p>A constant field translates the entire population rigidly, which is useful when the population itself, rather than the flow, is what is under study.</p>
+<p>To adjust the velocity field or diffusion coefficients, adjust the configuration options given in <a class="reference internal" href="#chap-brownianwalkerconfiguration"><span class="std std-ref">Solver configuration</span></a>.</p>
+</section>
+<section id="time-stepping">
+<h2>Time stepping<a class="headerlink" href="#time-stepping" title="Link to this heading">#</a></h2>
+<p>Time stepping in this module is performed using a simple Euler-Maruyama scheme, i.e.,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathbf{X}^{k+1} = \mathbf{X}^{k} + \mathbf{V}\Delta t + \sqrt{2D\Delta t}\mathbf{W}\]</div>
+</div>
+<p>Particles are then remapped to the grid, those that crossed the EB are removed, the superparticles are rebuilt, and the particles are deposited on the mesh.</p>
+<p>The time step is <code class="docutils literal notranslate"><span class="pre">stepper.cfl</span></code> (1 by default) times the particle time step of the <a class="reference internal" href="../Solvers/Ito.html#chap-itosolver"><span class="std std-ref">ItoSolver</span></a>, evaluated over all particles:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\Delta t = \left[\sum_i\frac{\left|V_i\right|}{\Delta x_i} + 2D\sum_i\frac{1}{\Delta x_i^2}\right]^{-1},\]</div>
+</div>
+<p>with the advective or diffusive term dropped when advection or diffusion is switched off.</p>
+</section>
+<section id="superparticle-handling">
+<h2>Superparticle handling<a class="headerlink" href="#superparticle-handling" title="Link to this heading">#</a></h2>
+<p>Superparticle handling in this module occurs via <a class="reference internal" href="../Solvers/Ito.html#chap-itosolver"><span class="std std-ref">ItoSolver</span></a>, so the user needs to specify the superparticle algorithm through the <a class="reference internal" href="../Solvers/Ito.html#chap-itosolver"><span class="std std-ref">ItoSolver</span></a> configuration options.
+The target <em>number</em> of superparticles per cell is set on the solver, through <code class="docutils literal notranslate"><span class="pre">stepper.ito.*.particles_per_cell</span></code>, which must be positive.
+Setting <code class="docutils literal notranslate"><span class="pre">stepper.ito.*.merge_method</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> turns superparticle handling off.</p>
+</section>
+<section id="solver-configuration">
+<span id="chap-brownianwalkerconfiguration"></span><h2>Solver configuration<a class="headerlink" href="#solver-configuration" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">BrownianWalkerStepper</span></code> class is configured in the <code class="docutils literal notranslate"><span class="pre">stepper</span></code> block of the case file, with <code class="docutils literal notranslate"><span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;BrownianWalker&quot;</span></code>.
+Its options are listed with their defaults in <a class="reference internal" href="../Reference/TimeSteppers.html#chap-referencebrownianwalker"><span class="std std-ref">BrownianWalker</span></a>, and are declared in <code class="docutils literal notranslate"><span class="pre">BrownianWalkerStepper::baseOptions</span></code> (see <a class="extlink-doxy reference external" href="https://chombo-discharge.github.io/chombo-discharge/doxygen/html/classPhysics_1_1BrownianWalker_1_1BrownianWalkerStepper.html">BrownianWalkerStepper</a>).
+The main choices are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ito</span></code> and <code class="docutils literal notranslate"><span class="pre">tagger</span></code>: the Ito solver and the (optional) cell tagger.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">advection</span></code> and <code class="docutils literal notranslate"><span class="pre">diffusion</span></code>: whether the particles drift and diffuse.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">velocity_field</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;rotational&quot;</span></code> (rotation about the <span class="math notranslate nohighlight">\(z\)</span>-axis with angular velocity <code class="docutils literal notranslate"><span class="pre">omega</span></code>) or <code class="docutils literal notranslate"><span class="pre">&quot;constant&quot;</span></code> (the velocity <code class="docutils literal notranslate"><span class="pre">constant_velocity</span></code>), and <code class="docutils literal notranslate"><span class="pre">diffco</span></code>, the diffusion coefficient.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_particles</span></code>, <code class="docutils literal notranslate"><span class="pre">blob_radius</span></code> and <code class="docutils literal notranslate"><span class="pre">blob_center</span></code>: the initial particles, drawn from a Gaussian blob.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cfl</span></code>: the CFL number of the time step.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">load_balance</span></code> and <code class="docutils literal notranslate"><span class="pre">which_balance</span></code>: load balancing of the solver’s realm (on by default), with loads estimated from the mesh or the particles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">realm</span></code>, <code class="docutils literal notranslate"><span class="pre">verify_conservation</span></code> and <code class="docutils literal notranslate"><span class="pre">verbosity</span></code>: the solver realm, a check that the particle weight is conserved, and diagnostic output.</p></li>
+</ul>
+<p>Setting <code class="docutils literal notranslate"><span class="pre">&quot;plot_particles&quot;:</span> <span class="pre">true</span></code> in <code class="docutils literal notranslate"><span class="pre">stepper</span></code> will additionally write the bulk particles to an H5Part file on every plot step.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">BrownianWalkerStepper</span></code> takes its class name and its table of options as constructor arguments.
+A class deriving from <code class="docutils literal notranslate"><span class="pre">BrownianWalkerStepper</span></code> can therefore pass its own name and a table that extends <code class="docutils literal notranslate"><span class="pre">BrownianWalkerStepper::baseOptions</span></code>, and have every option – the inherited ones and the ones it adds – read from the <code class="docutils literal notranslate"><span class="pre">stepper</span></code> block and checked under its own <code class="docutils literal notranslate"><span class="pre">type</span></code>.
+<code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Examples/BrownianWalker/ParticleMerge</span></code> does this.</p>
+</div>
+</section>
+<section id="setting-up-a-new-problem">
+<h2>Setting up a new problem<a class="headerlink" href="#setting-up-a-new-problem" title="Link to this heading">#</a></h2>
+<p>Start a case directory from the template of the module:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">discharge<span class="w"> </span>new<span class="w"> </span>BrownianWalker<span class="w"> </span>mycase
+</span></pre></div>
+</div>
+<p>The template, <code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Physics/BrownianWalker/Templates/case.json</span></code>, sets the options of <code class="docutils literal notranslate"><span class="pre">BrownianWalker</span></code> that have no default, and the ones whose value differs from the default, together with the files it refers to.
+Check it and run it as in <a class="reference internal" href="../GettingStarted/FirstCase.html#chap-firstcase"><span class="std std-ref">Running a first case</span></a>. Every option is listed in <a class="reference internal" href="../Reference/TimeSteppers.html#chap-referencebrownianwalker"><span class="std std-ref">BrownianWalker</span></a>.</p>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="file docutils literal notranslate"><span class="pre">$DISCHARGE_HOME/Exec/Examples/BrownianWalker/ParticleMerge</span></code> derives a stepper from <code class="docutils literal notranslate"><span class="pre">BrownianWalkerStepper</span></code> that reseeds particles before every step, and reports what the superparticle merge does to a population that is already correct.</p></li>
+</ul>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="AdvectionDiffusionModel.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Advection-diffusion model</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="RadiativeTransferModel.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Radiative transfer</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2022, SINTEF Energy Research</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/chombo-discharge/chombo-discharge" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
+</html>
